@@ -37,13 +37,9 @@ export const clients: Client[] = [
   { name: "Tarasafe", logo: "/clients/tarasafe.svg", height: 26, source: "tarasafe.com", verified: true },
   { name: "Masoom Group", logo: "/clients/masoom.png", height: 46, source: "masoom.in", verified: true },
   { name: "Arenco Group", logo: "/clients/arenco.svg", height: 46, source: "supplied by Mohan's team", verified: true },
-  {
-    name: "Global Development Initiative (GDi)",
-    logo: "/clients/gdi.svg",
-    height: 38,
-    source: "supplied by Mohan's team",
-    verified: true,
-  },
+  // Corrected by the founder on 2026-11-27: the client is GDi Partners, not
+  // Global Development Initiative (the earlier logo was the wrong company).
+  { name: "GDi Partners", logo: "/clients/gdi-partners.png", height: 36, source: "gdipartners.in", verified: true },
   { name: "VSM Software", logo: "/clients/vsm.svg", height: 36, source: "supplied by Mohan's team", verified: true },
   { name: "Examly", logo: "/clients/examly.svg", height: 30, source: "supplied by Mohan's team", verified: true },
   { name: "Noble Bioresources", logo: "/clients/noble.svg", height: 37, source: "supplied by Mohan's team", verified: true },
