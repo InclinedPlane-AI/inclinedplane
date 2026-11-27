@@ -47,4 +47,7 @@ export const clients: Client[] = [
   { name: "VSM Software", logo: "/clients/vsm.svg", height: 36, source: "supplied by Mohan's team", verified: true },
   { name: "Examly", logo: "/clients/examly.svg", height: 30, source: "supplied by Mohan's team", verified: true },
   { name: "Noble Bioresources", logo: "/clients/noble.svg", height: 37, source: "supplied by Mohan's team", verified: true },
+  // Added at the founder's request on 2026-11-27. Logo from Wikipedia
+  // (File:Greaves_Cotton.svg; greavescotton.com blocks downloads).
+  { name: "Greaves Cotton", logo: "/clients/greaves.svg", height: 20, source: "en.wikipedia.org", verified: false },
 ];

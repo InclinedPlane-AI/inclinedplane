@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
  */
 function LogoItem({ c, decorative }: { c: (typeof clients)[number]; decorative: boolean }) {
   return (
-    <li className="flex h-[72px] shrink-0 items-center justify-center px-7 sm:h-[88px] sm:px-10">
+    <li className="flex h-[60px] shrink-0 items-center justify-center px-6 sm:h-[72px] sm:px-9">
       {c.logo ? (
         <img
           src={c.logo}
@@ -46,7 +46,7 @@ export function ClientMarquee() {
   // ~3.6s per logo keeps the pace calm regardless of how many clients there are.
   const duration = `${Math.max(24, shown.length * 3.6)}s`;
   return (
-    <div className="ip-marquee overflow-hidden border-y border-white/15" style={{ "--ip-marquee-duration": duration } as React.CSSProperties}>
+    <div className="ip-marquee overflow-hidden" style={{ "--ip-marquee-duration": duration } as React.CSSProperties}>
       <div className="ip-marquee-track flex w-max">
         <ul aria-label="Clients" className="m-0 flex list-none items-center p-0">
           {shown.map((c) => (
@@ -64,8 +64,10 @@ export function ClientMarquee() {
 }
 
 /**
- * The "Trusted by" band: its own black section (a deliberate dark moment),
+ * The "Trusted by" band: a single slim black strip (a deliberate dark moment),
  * placed right after the homepage proof strip and on /case-studies.
+ * The label sits at the page's left edge; the logos scroll to the right edge.
+ * Founder asked for "just one strip" on 2026-11-27 (heading and intro removed).
  * Renders nothing in production until at least one logo is verified.
  */
 export function TrustedBy() {
@@ -74,31 +76,22 @@ export function TrustedBy() {
   const anyUnverified = shown.some((c) => !c.verified);
   return (
     <section aria-label="Trusted by" className="bg-black text-white">
-      <div className="ip-container pt-[clamp(56px,7vw,96px)]">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
-          <div className="max-w-[720px]">
-            <Label dot onDark className="mb-4">
-              Trusted by
-            </Label>
-            <h2 className="m-0 text-[clamp(28px,3.4vw,42px)] font-semibold leading-[1.1] tracking-[-0.02em]">
-              Companies we’ve engineered data foundations for.
-            </h2>
-          </div>
-          <div className="flex max-w-[360px] flex-col gap-3">
-            <p className="m-0 text-[16px] leading-[1.55] text-ip-on-dark">
-              Across manufacturing, consumer goods, retail, hospitality and education.
-            </p>
-            {anyUnverified && (
-              <span className="flex flex-wrap items-center gap-2 text-[13px] text-ip-on-dark">
-                <VerifyBadge /> Confirm each client’s permission before launch
-              </span>
-            )}
-          </div>
+      <div className="flex flex-col sm:flex-row sm:items-center">
+        <div
+          className="flex shrink-0 flex-wrap items-center gap-3 pr-[var(--ip-gutter)] pt-5 sm:border-r sm:border-white/15 sm:py-0 sm:pr-8"
+          style={{
+            paddingLeft: "max(var(--ip-gutter), calc((100vw - var(--ip-max)) / 2 + var(--ip-gutter)))",
+          }}
+        >
+          <Label dot onDark className="m-0 whitespace-nowrap">
+            Trusted by
+          </Label>
+          {anyUnverified && <VerifyBadge />}
+        </div>
+        <div className="min-w-0 flex-1">
+          <ClientMarquee />
         </div>
       </div>
-      {/* Full-bleed: runs edge to edge, outside the page container */}
-      <ClientMarquee />
-      <div className="h-[clamp(56px,7vw,96px)]" aria-hidden="true" />
     </section>
   );
 }
