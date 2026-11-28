@@ -5,7 +5,7 @@
  * mid CTA → Build/Activate → tools → case studies → industries → CEO note →
  * final CTA. The incline's rise-in is the page's one orchestrated motion.
  */
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { site } from "@/content/site";
 import { capabilityById } from "@/content/capabilities";
 import { industries } from "@/content/industries";
@@ -13,7 +13,7 @@ import { flags } from "@/content/flags";
 import { SHOW_UNVERIFIED } from "@/content/verify";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { TrustedBy, Testimonials } from "@/components/site/social";
-import { InclineHome } from "@/components/site/Incline";
+import { InclineHome, InclineHomeSlash, InclineRows } from "@/components/site/Incline";
 import { Label, SectionIntro, Verified, VerifyBadge, buttonClass } from "@/components/site/primitives";
 import {
   BookCta,
@@ -32,6 +32,9 @@ import { caseEntries } from "@/components/site/cases/caseData";
 const Index = () => {
   const build = capabilityById.build;
   const activate = capabilityById.activate;
+  // DESIGN TRIAL (2026-11-28): /?caps=slash or /?caps=rows; removed once one is picked.
+  const [params] = useSearchParams();
+  const capsDesign = params.get("caps");
 
   return (
     <SiteLayout
@@ -77,13 +80,13 @@ const Index = () => {
       {/* How we build: the incline */}
       <section id="approach" className="bg-ip-grey">
         <div className="ip-container ip-section">
-          <SectionIntro label="How we build" title="Four capabilities, one path to production AI.">
+          <SectionIntro label="The incline" title="Four capabilities, one path to production AI.">
             <p className="m-0">
               AI is only as good as the data underneath it. We take enterprises up the incline, from fragmented data to trusted, contextualized foundations that AI agents can act on.
             </p>
             <p className="m-0 font-medium text-black">{site.sequenceLine}</p>
           </SectionIntro>
-          <InclineHome />
+          {capsDesign === "slash" ? <InclineHomeSlash /> : capsDesign === "rows" ? <InclineRows /> : <InclineHome />}
           <p className="mt-6 mb-0 text-[14px] text-ip-muted">
             <Link to="/capabilities" className="ip-link text-[15px]">
               Explore the four capabilities
