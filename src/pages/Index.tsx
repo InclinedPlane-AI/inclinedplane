@@ -52,11 +52,12 @@ const Index = () => {
     >
       {/* Hero */}
       <section id="top" className="bg-white">
-        <div className="ip-container pt-[clamp(56px,8vw,104px)] pb-[clamp(48px,6vw,80px)]">
+        <div className="ip-container pt-[clamp(40px,4.4vw,64px)] pb-10">
           <Label dot className="mb-7">
             {site.tagline}
           </Label>
-          <h1 className="ip-h1 m-0 max-w-[1000px]">{site.headline}</h1>
+          {/* Max size 72px (ip-h1 is 78px): -8% so the pattern strip peeks above the fold */}
+          <h1 className="ip-h1 m-0 max-w-[1000px] text-[clamp(40px,5.8vw,72px)]">{site.headline}</h1>
           <div className="mt-9 flex flex-wrap items-end justify-between gap-x-12 gap-y-7">
             <p className="ip-lead m-0 max-w-[600px]">{site.supportingLine}</p>
             <div className="flex flex-wrap gap-3.5">
@@ -69,28 +70,30 @@ const Index = () => {
           </div>
         </div>
         {/* Recent results: neutral (no orange) so the assessment button stays the main action */}
-        <div className="ip-container pb-[clamp(40px,5vw,64px)]">
+        <div className="ip-container pb-8">
           <div
             role="region"
             aria-label="Recent results"
-            className="grid border-t border-ip-rule-strong md:grid-cols-[minmax(170px,auto)_1fr_1fr]"
+            className="grid border-t border-ip-rule-strong md:grid-cols-[minmax(150px,auto)_1fr_1fr]"
           >
-            <Label className="py-5 md:py-7 md:pr-8">Recent results</Label>
+            <Label className="py-3 md:self-center md:py-0 md:pr-8">Recent results</Label>
             {recentResults.map((r) => (
               <div
                 key={r.caseStudyId}
-                className="flex flex-col gap-1.5 border-t border-ip-rule py-5 md:border-l md:border-t-0 md:px-8 md:py-7"
+                className="flex flex-col gap-0.5 border-t border-ip-rule py-3 md:border-l md:border-t-0 md:px-7 md:py-2.5"
               >
                 <p className="ip-label-sm m-0">{r.label}</p>
-                <p className="m-0 text-[22px] font-semibold leading-[1.2] tracking-[-0.01em] text-black">{r.figure}</p>
-                <p className="m-0 text-[15px] leading-[1.5] text-ip-body">{r.line}</p>
-                <Link
-                  to={`/case-studies/${r.caseStudyId}`}
-                  aria-label={`Case study: ${r.figure}`}
-                  className="ip-link mt-1 self-start text-[15px]"
-                >
-                  Case study →
-                </Link>
+                <p className="m-0 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <span className="text-[19px] font-semibold leading-[1.3] tracking-[-0.01em] text-black">{r.figure}</span>
+                  <Link
+                    to={`/case-studies/${r.caseStudyId}`}
+                    aria-label={`Case study: ${r.figure}`}
+                    className="ip-link text-[14px]"
+                  >
+                    Case study →
+                  </Link>
+                </p>
+                <p className="m-0 text-[13px] leading-[1.45] text-ip-body">{r.line}</p>
               </div>
             ))}
           </div>
