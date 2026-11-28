@@ -95,6 +95,23 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Case studies: moved up from below Tools at the founder's request (2026-11-28) */}
+      <section id="work" className="bg-white border-b border-ip-rule">
+        <div className="ip-container ip-section">
+          <SectionIntro label="Case studies" title="Proven at enterprise scale.">
+            <p className="m-0">A multi-ERP platform for a FTSE-listed group, and a governed finance layer an AI assistant can use. Client names withheld.</p>
+          </SectionIntro>
+          <div className="flex flex-col gap-6">
+            {featuredCaseStudyIds().map((id) => (
+              <FeaturedCaseStudy key={id} id={id} />
+            ))}
+          </div>
+          <Link to="/case-studies" className="ip-link mt-7 inline-flex min-h-[44px] items-center text-base">
+            All {caseEntries.length} case studies
+          </Link>
+        </div>
+      </section>
+
       <CapabilityFeature cap={capabilityById.contextualize} ctaLabel="Explore Context Engineering" />
 
       <CapabilityFeature cap={capabilityById.enable} tone="grey" ctaLabel="Explore AI Readiness">
@@ -156,25 +173,6 @@ const Index = () => {
             <p className="m-0">Organized the same way we build, from the cloud up to the agents your teams talk to.</p>
           </SectionIntro>
           <ToolsTable />
-        </div>
-      </section>
-
-      {/* Case studies */}
-      <section id="work" className="bg-white">
-        <div className="ip-container ip-section !pt-0">
-          <div className="border-t border-ip-rule pt-[var(--ip-section-y)]">
-            <SectionIntro label="Case studies" title="Proven at enterprise scale.">
-              <p className="m-0">A multi-ERP platform for a FTSE-listed group, and a governed finance layer an AI assistant can use. Client names withheld.</p>
-            </SectionIntro>
-            <div className="flex flex-col gap-6">
-              {featuredCaseStudyIds().map((id) => (
-                <FeaturedCaseStudy key={id} id={id} />
-              ))}
-            </div>
-            <Link to="/case-studies" className="ip-link mt-7 inline-flex min-h-[44px] items-center text-base">
-              All {caseEntries.length} case studies
-            </Link>
-          </div>
         </div>
       </section>
 
