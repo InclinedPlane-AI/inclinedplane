@@ -187,3 +187,23 @@ export const legalNav: NavItem[] = [
   { label: "Terms", to: "/terms" },
   { label: "Cookies", to: "/cookies" },
 ];
+
+/**
+ * "Recent results" bar under the homepage hero (founder request, 2026-11-28).
+ * Figures come from the two featured case studies; keep them in step with
+ * caseStudyMeta / caseStudyDetails if those change.
+ */
+export const recentResults: { label: string; figure: string; line: string; caseStudyId: string }[] = [
+  {
+    label: "EMEA industrial manufacturer",
+    figure: "20 dashboards → 1 report",
+    line: "One sales view across 25 to 30 companies on 5+ ERPs.",
+    caseStudyId: "erp-unification",
+  },
+  {
+    label: "Manufacturer, finance",
+    figure: "4 unsafe metrics blocked",
+    line: "Finance logic governed before AI could use it.",
+    caseStudyId: "governed-finance-semantic-layer",
+  },
+];

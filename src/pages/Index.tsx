@@ -1,12 +1,13 @@
 /**
  * Home — the founder's homepage design, ported into the codebase and refined
  * (brief §7.1). Structure, in the founder's order:
- * hero → proof strip → the incline → Contextualize → Enable + IncLever →
- * mid CTA → Build/Activate → tools → case studies → industries → CEO note →
- * final CTA. The incline's rise-in is the page's one orchestrated motion.
+ * hero (+ recent results) → proof strip + client logos → the incline →
+ * Contextualize → Enable + IncLever → mid CTA → Build/Activate → case studies
+ * → testimonials → industries → tools → CEO note → final CTA (order set by the
+ * founder, 2026-11-28). The incline's rise-in is the page's one orchestrated motion.
  */
 import { Link, useSearchParams } from "react-router-dom";
-import { site } from "@/content/site";
+import { recentResults, site } from "@/content/site";
 import { capabilityById } from "@/content/capabilities";
 import { industries } from "@/content/industries";
 import { flags } from "@/content/flags";
@@ -18,6 +19,7 @@ import { Label, SectionIntro, Verified, VerifyBadge, buttonClass } from "@/compo
 import {
   BookCta,
   CapabilityFeature,
+  CaseStudyCard,
   CtaBand,
   FinalCta,
   IncleverCard,
@@ -35,6 +37,9 @@ const Index = () => {
   // DESIGN TRIAL (2026-11-28): /?caps=slash or /?caps=rows; removed once one is picked.
   const [params] = useSearchParams();
   const capsDesign = params.get("caps");
+  // Smaller cards under the featured two: the next three case studies by order
+  // (currently lead time, edible oil producer, retail manufacturing chain).
+  const moreCaseIds = caseEntries.filter((e) => !e.meta.featured).slice(0, 3).map((e) => e.id);
 
   return (
     <SiteLayout
@@ -61,6 +66,33 @@ const Index = () => {
               </Link>
               <Reassure className="basis-full" />
             </div>
+          </div>
+        </div>
+        {/* Recent results: neutral (no orange) so the assessment button stays the main action */}
+        <div className="ip-container pb-[clamp(40px,5vw,64px)]">
+          <div
+            role="region"
+            aria-label="Recent results"
+            className="grid border-t border-ip-rule-strong md:grid-cols-[minmax(170px,auto)_1fr_1fr]"
+          >
+            <Label className="py-5 md:py-7 md:pr-8">Recent results</Label>
+            {recentResults.map((r) => (
+              <div
+                key={r.caseStudyId}
+                className="flex flex-col gap-1.5 border-t border-ip-rule py-5 md:border-l md:border-t-0 md:px-8 md:py-7"
+              >
+                <p className="ip-label-sm m-0">{r.label}</p>
+                <p className="m-0 text-[22px] font-semibold leading-[1.2] tracking-[-0.01em] text-black">{r.figure}</p>
+                <p className="m-0 text-[15px] leading-[1.5] text-ip-body">{r.line}</p>
+                <Link
+                  to={`/case-studies/${r.caseStudyId}`}
+                  aria-label={`Case study: ${r.figure}`}
+                  className="ip-link mt-1 self-start text-[15px]"
+                >
+                  Case study →
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
         <img
@@ -95,24 +127,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Case studies: moved up from below Tools at the founder's request (2026-11-28) */}
-      <section id="work" className="bg-white border-b border-ip-rule">
-        <div className="ip-container ip-section">
-          <SectionIntro label="Case studies" title="Proven at enterprise scale.">
-            <p className="m-0">A multi-ERP platform for a FTSE-listed group, and a governed finance layer an AI assistant can use. Client names withheld.</p>
-          </SectionIntro>
-          <div className="flex flex-col gap-6">
-            {featuredCaseStudyIds().map((id) => (
-              <FeaturedCaseStudy key={id} id={id} />
-            ))}
-          </div>
-          <Link to="/case-studies" className="ip-link mt-7 inline-flex min-h-[44px] items-center text-base">
-            All {caseEntries.length} case studies
-          </Link>
-        </div>
-      </section>
-
-      <CapabilityFeature cap={capabilityById.contextualize} ctaLabel="Explore Context Engineering" />
+      <CapabilityFeature cap={capabilityById.contextualize} ctaLabel="Explore Context Engineering" proofAsLink />
 
       <CapabilityFeature cap={capabilityById.enable} tone="grey" ctaLabel="Explore AI Readiness">
         {flags.agentNeutrality && (
@@ -166,13 +181,25 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Tools and platforms */}
-      <section id="tools" className="bg-white border-t border-ip-rule">
+      {/* Case studies: two featured (with diagrams) + a row of smaller cards */}
+      <section id="work" className="bg-white">
         <div className="ip-container ip-section">
-          <SectionIntro label="Tools and platforms" title="We work with the stack you already have." titleClass="text-[clamp(30px,3.6vw,44px)] leading-[1.1] font-semibold tracking-[-0.02em]">
-            <p className="m-0">Organized the same way we build, from the cloud up to the agents your teams talk to.</p>
+          <SectionIntro label="Case studies" title="Proven at enterprise scale.">
+            <p className="m-0">A multi-ERP platform for a FTSE-listed group, and a governed finance layer an AI assistant can use. Client names withheld.</p>
           </SectionIntro>
-          <ToolsTable />
+          <div className="flex flex-col gap-6">
+            {featuredCaseStudyIds().map((id) => (
+              <FeaturedCaseStudy key={id} id={id} />
+            ))}
+          </div>
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {moreCaseIds.map((id) => (
+              <CaseStudyCard key={id} id={id} />
+            ))}
+          </div>
+          <Link to="/case-studies" className="ip-link mt-7 inline-flex min-h-[44px] items-center text-base">
+            All {caseEntries.length} case studies
+          </Link>
         </div>
       </section>
 
@@ -194,6 +221,16 @@ const Index = () => {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Tools and platforms */}
+      <section id="tools" className="bg-white border-t border-ip-rule">
+        <div className="ip-container ip-section">
+          <SectionIntro label="Tools and platforms" title="We work with the stack you already have." titleClass="text-[clamp(30px,3.6vw,44px)] leading-[1.1] font-semibold tracking-[-0.02em]">
+            <p className="m-0">Organized the same way we build, from the cloud up to the agents your teams talk to.</p>
+          </SectionIntro>
+          <ToolsTable />
         </div>
       </section>
 
