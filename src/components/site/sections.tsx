@@ -215,7 +215,20 @@ export function ProofStrip() {
 
 /* ------------------------------------------------------------ Expanded capability (home) */
 
-export function CapabilityFeature({ cap, tone = "white", children, ctaLabel }: { cap: Capability; tone?: "white" | "grey"; children?: ReactNode; ctaLabel: string }) {
+export function CapabilityFeature({
+  cap,
+  tone = "white",
+  children,
+  ctaLabel,
+  proofAsLink = false,
+}: {
+  cap: Capability;
+  tone?: "white" | "grey";
+  children?: ReactNode;
+  ctaLabel: string;
+  /** Show the proof as one short text link instead of the bordered card. */
+  proofAsLink?: boolean;
+}) {
   const proofLinked = cap.proof.caseStudyIds[0];
   return (
     <section id={cap.id === "contextualize" ? "context" : "readiness"} className={cn(tone === "grey" ? "bg-ip-grey" : "bg-white border-b border-ip-rule")}>
@@ -252,6 +265,17 @@ export function CapabilityFeature({ cap, tone = "white", children, ctaLabel }: {
             <p className="ip-label-sm m-0 mb-2">Outcome</p>
             <p className="m-0 text-[17px] leading-[1.5]">{cap.outcome}</p>
           </div>
+          {proofAsLink && proofLinked ? (
+            <Verified item={cap.proof} badge={false}>
+              <p className="m-0 flex flex-wrap items-center gap-2 border-t border-ip-rule-strong pt-[18px] text-[16px] leading-[1.5]">
+                <span className="ip-label-sm">Proof</span>
+                {!cap.proof.verified && <VerifyBadge />}
+                <Link to={`/case-studies/${proofLinked}`} className="ip-link">
+                  Governed finance layer case study →
+                </Link>
+              </p>
+            </Verified>
+          ) : (
           <Verified item={cap.proof} badge={false}>
             <div className="rounded-lg border border-ip-rule-strong border-t-4 border-t-ip-orange bg-white p-[18px]">
               <p className="ip-label-sm m-0 mb-2 flex items-center gap-2">
@@ -267,6 +291,7 @@ export function CapabilityFeature({ cap, tone = "white", children, ctaLabel }: {
               </p>
             </div>
           </Verified>
+          )}
         </div>
         {children}
       </div>

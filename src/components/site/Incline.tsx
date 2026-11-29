@@ -114,6 +114,108 @@ export function InclineHome() {
   );
 }
 
+/*
+ * DESIGN TRIAL (2026-11-28, Keerthana): two alternative homepage treatments,
+ * drawn from the brand ID Manual 2026 (palette tints, forward-slash angle,
+ * brochure's numbered-layers table). Previewed with /?caps=slash and
+ * /?caps=rows; the one she doesn't pick is removed before her PR.
+ */
+const BRAND_FILL: Record<StepId, string> = {
+  build: "bg-[#d1d2d4] text-black", // brand light grey
+  contextualize: "bg-[#fbb157] text-black", // brand medium orange
+  enable: "bg-ip-orange text-black", // brand orange
+  activate: "bg-black text-white",
+};
+const SLASH_HEIGHTS = ["md:min-h-[250px]", "md:min-h-[282px]", "md:min-h-[314px]", "md:min-h-[346px]"];
+/** Top edge cut at a rising angle, echoing the logomark's forward slash. */
+const SLASH_CLIP = { clipPath: "polygon(0 32px, 100% 0, 100% 100%, 0 100%)" } as CSSProperties;
+
+export function InclineHomeSlash() {
+  const { ref, state } = useRiseIn<HTMLDivElement>();
+  return (
+    <div ref={ref} role="list" aria-label="The four capabilities" className="flex flex-col gap-2 md:flex-row md:items-end">
+      {capabilities.map((c, i) => {
+        const dark = c.tone === "black";
+        return (
+          <div
+            role="listitem"
+            key={c.id}
+            style={{ ...SLASH_CLIP, ...riseStyle(state, i) }}
+            className={cn(
+              "group relative box-border flex flex-col gap-2 rounded-b-lg px-5 pb-5 pt-12 md:ml-0 md:flex-1",
+              INDENT[i],
+              SLASH_HEIGHTS[i],
+              BRAND_FILL[c.id],
+            )}
+          >
+            <span className={cn("ip-label", dark ? "!text-ip-on-dark" : "!text-black")}>
+              {String(i + 1).padStart(2, "0")} / {c.step}
+            </span>
+            <Link
+              to={c.path}
+              className="text-[20px] font-semibold leading-[1.2] no-underline decoration-1 underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:underline"
+            >
+              {c.name}
+            </Link>
+            <span className={cn("text-[14px] leading-[1.5]", dark ? "text-ip-on-dark" : "text-black")}>{c.short}</span>
+            {c.id === "enable" && <IncleverPill />}
+            <span
+              className={cn(
+                "mt-auto border-t pt-3 text-[13px] leading-[1.45]",
+                dark ? "border-white/25 text-ip-on-dark" : "border-black/20 text-black/80",
+              )}
+            >
+              {c.outcome}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export function InclineRows() {
+  return (
+    <div role="list" aria-label="The four capabilities" className="border-t-2 border-black">
+      <div aria-hidden="true" className="hidden grid-cols-[200px_1.2fr_1fr] gap-10 border-b border-ip-rule-strong py-3 md:grid">
+        <span className="ip-label-sm">Step</span>
+        <span className="ip-label-sm">Capability</span>
+        <span className="ip-label-sm">What you get</span>
+      </div>
+      {capabilities.map((c, i) => (
+        <div
+          role="listitem"
+          key={c.id}
+          className="group relative grid gap-4 border-b border-ip-rule-strong py-7 transition-colors duration-150 hover:bg-white md:grid-cols-[200px_1.2fr_1fr] md:items-center md:gap-10 md:px-0"
+        >
+          <div className="flex items-end gap-4">
+            <span
+              aria-hidden="true"
+              className={cn("block w-3 rounded-[3px]", BRAND_FILL[c.id])}
+              style={{ height: 20 + i * 14 }}
+            />
+            <div className="flex flex-col gap-1">
+              <span className="text-[40px] font-semibold leading-none tracking-[-0.02em]">{String(i + 1).padStart(2, "0")}</span>
+              <span className="ip-label">{c.step}</span>
+            </div>
+          </div>
+          <div className="flex flex-col gap-2">
+            <Link
+              to={c.path}
+              className="text-[22px] font-semibold leading-[1.2] text-black no-underline decoration-1 underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:underline"
+            >
+              {c.name}
+            </Link>
+            <span className="text-[15px] leading-[1.5] text-ip-body">{c.short}</span>
+            {c.id === "enable" && <IncleverPill />}
+          </div>
+          <p className="m-0 text-[15px] leading-[1.5] text-black">{c.outcome}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function InclineInteractive({ initial = "contextualize" as StepId }: { initial?: StepId }) {
   const [selected, setSelected] = useState<StepId>(initial);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
