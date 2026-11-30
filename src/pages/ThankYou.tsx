@@ -48,8 +48,8 @@ const ThankYou = () => {
   return (
     <SiteLayout
       seo={{
-        title: "You’re booked: AI Data Readiness Assessment",
-        description: "Your AI Data Readiness Assessment is booked. What happens next, and three optional questions to make the call count.",
+        title: "You’re booked: AI Data Readiness Review",
+        description: "Your AI Data Readiness Review is booked. What happens next, and three optional questions to make the call count.",
         path: "/assessment/thank-you",
         noIndex: true,
       }}
@@ -57,7 +57,7 @@ const ThankYou = () => {
       <section className="border-b border-ip-rule bg-white">
         <div className="ip-container pt-[clamp(48px,7vw,96px)] pb-[clamp(40px,5vw,72px)]">
           <Label dot className="mb-6">
-            AI Data Readiness Assessment
+            AI Data Readiness Review
           </Label>
           <h1 className="ip-h1-page m-0">You’re booked.</h1>
           <p className="ip-lead mt-6 mb-0 max-w-[640px]">

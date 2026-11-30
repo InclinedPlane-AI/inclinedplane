@@ -17,7 +17,7 @@ import { NextSteps } from "@/components/site/NextSteps";
 import { cn } from "@/lib/utils";
 
 const ladder = [
-  { stage: "Conversation", offer: "AI data readiness conversation", detail: "45 minutes, free. A senior engineer reviews where your data stands.", show: true },
+  { stage: "Review", offer: "AI Data Readiness Review", detail: "30 minutes, free. A senior engineer reviews where your data stands.", show: true },
   {
     stage: "Entry",
     offer: "AI Data Readiness Assessment",
@@ -156,7 +156,7 @@ const Capabilities = () => (
       steps={[
         { kicker: "Solutions", title: "IncLever and PipelineIQ, with demos", body: "The accelerators that make the work faster and keep watch afterward.", to: "/products" },
         { kicker: "Proof", title: "Case studies", body: "Delivered projects, filterable by capability and industry.", to: "/case-studies" },
-        { kicker: "Start here", title: "The AI Data Readiness Assessment", body: "What the free 45-minute conversation and the full assessment cover.", to: "/assessment" },
+        { kicker: "Start here", title: "The AI Data Readiness Review", body: "What the free 30-minute review and the full assessment cover.", to: "/assessment" },
       ]}
     />
 

@@ -26,7 +26,7 @@ A recommended order, not a strict sequence. Most organizations work on several a
 
 ## Start here
 
-- [AI Data Readiness Assessment](https://inclinedplane.com/assessment): a 45-minute assessment of data quality, context, access and governance against what AI agents need.
+- [AI Data Readiness Review](https://inclinedplane.com/assessment): a free 30-minute review of data quality, context, access and governance against what AI agents need. No data access needed. A fixed-scope AI Data Readiness Assessment can follow.
 
 ## Learn (definitions and explainers)
 

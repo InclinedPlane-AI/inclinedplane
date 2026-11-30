@@ -422,17 +422,17 @@ const staticRoutes = [
   },
   {
     path: "/assessment",
-    title: "AI Data Readiness Assessment",
+    title: "AI Data Readiness Review",
     description:
-      "A 45-minute AI Data Readiness Assessment with a senior engineer: quality, context, access and governance, checked against what your AI agents need.",
+      "A free 30-minute AI Data Readiness Review with a senior engineer: quality, context, access and governance, checked against what your AI agents need.",
     noscriptSummary:
-      "The AI Data Readiness Assessment checks your data against what AI agents need: quality, context, access and governance. It starts with a free 45-minute conversation with a senior engineer. A fixed-scope assessment backed by IncLever produces a scored findings report with evidence and a roadmap. Book by picking a time, then answering three optional questions. Not ready to talk? A free one-page readiness checklist is available.",
+      "The AI Data Readiness Review checks where your data stands against what AI agents need: quality, context, access and governance. It is a free 30-minute session with a senior engineer, with no data access needed. A fixed-scope AI Data Readiness Assessment backed by IncLever produces a scored findings report with evidence and a roadmap. Book by picking a time, then answering three optional questions. Not ready to talk? A free one-page readiness checklist is available.",
     pageJsonLd: [
       {
         "@context": "https://schema.org",
         "@type": "Service",
-        name: "AI Data Readiness Assessment",
-        serviceType: "AI data readiness assessment",
+        name: "AI Data Readiness Review",
+        serviceType: "AI data readiness review",
         url: `${SITE_URL}/assessment`,
         areaServed: ["United States", "United Kingdom", "Europe"],
         provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
@@ -443,10 +443,10 @@ const staticRoutes = [
   {
     // Where completed bookings land (src/pages/ThankYou.tsx). Not indexed.
     path: "/assessment/thank-you",
-    title: "You’re booked: AI Data Readiness Assessment",
+    title: "You’re booked: AI Data Readiness Review",
     description:
-      "Your AI Data Readiness Assessment is booked. What happens next, and three optional questions to make the call count.",
-    breadcrumbParent: { name: "AI Data Readiness Assessment", path: "/assessment" },
+      "Your AI Data Readiness Review is booked. What happens next, and three optional questions to make the call count.",
+    breadcrumbParent: { name: "AI Data Readiness Review", path: "/assessment" },
     noIndex: true,
   },
   {
@@ -657,9 +657,9 @@ const staticRoutes = [
     path: "/contact",
     title: "Contact us",
     description:
-      "Talk to InclinedPlane about modernizing your data platform or getting it ready for AI agents. Send a message or book an AI Data Readiness Assessment.",
+      "Talk to InclinedPlane about modernizing your data platform or getting it ready for AI agents. Send a message or book an AI Data Readiness Review.",
     noscriptSummary:
-      "Contact InclinedPlane through the project enquiry form, or book a 45-minute AI Data Readiness Assessment instead. Email support@inclinedplane.com.",
+      "Contact InclinedPlane through the project enquiry form, or book a free 30-minute AI Data Readiness Review instead. Email support@inclinedplane.com.",
     pageJsonLd: [
       {
         "@context": "https://schema.org",

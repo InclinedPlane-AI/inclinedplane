@@ -7,7 +7,7 @@ const destinations = [
   { to: "/", label: "Home", note: "What we do, in one page." },
   { to: "/capabilities", label: "Capabilities", note: "The four steps from data foundation to AI agents." },
   { to: "/case-studies", label: "Case studies", note: "Platforms and analytics we’ve delivered." },
-  { to: "/assessment", label: "AI Data Readiness Assessment", note: "Where most conversations start." },
+  { to: "/assessment", label: "AI Data Readiness Review", note: "Where most conversations start." },
 ];
 
 const NotFound = () => {

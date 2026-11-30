@@ -30,9 +30,9 @@ export const coverage = [
 
 export const tiers = {
   conversation: {
-    name: "Readiness conversation",
+    name: "AI Data Readiness Review",
     price: "Free",
-    format: "45 minutes, with a senior engineer",
+    format: "30 minutes, with a senior engineer",
     body: "We review where your data stands against what your AI plans need, using your answers to the three booking questions as the starting point.",
     leaveWith: ["An outside view of your biggest readiness gaps", "The two or three things to fix first", "An honest view of whether a full assessment is worth it"],
   },
@@ -46,8 +46,8 @@ export const tiers = {
 };
 
 export const steps = [
-  { title: "Pick a time", body: "Choose a 45-minute slot, then answer three optional questions: your role, main data platform and biggest blocker." },
-  { title: "Talk to a senior engineer", body: "45 minutes on your data, not on background, because we’ve read your answers first." },
+  { title: "Pick a time", body: "Choose a 30-minute slot, then answer three optional questions: your role, main data platform and biggest blocker." },
+  { title: "Talk to a senior engineer", body: "30 minutes on your priorities, not on background, because we’ve read your answers first." },
   { title: "Run the assessment", body: "If it’s worth doing: agreed scope, read-only access to the datasets in scope, readiness checks and owner interviews.", tier: "assessment" as const },
   { title: "Walk through the findings", body: "A scored report, the evidence behind it, and a roadmap you can act on with or without us." },
 ];
@@ -99,17 +99,17 @@ export const sampleReport = {
 
 export const assessmentFaq: FaqItem[] = [
   {
-    q: "Is the conversation a sales call?",
-    a: "It’s a working session on your data with a senior engineer. If a full assessment isn’t worth it for you, we’ll say so.",
+    q: "Is the review a sales call?",
+    a: "It’s a working session with a senior engineer. If a full assessment isn’t worth it for you, we’ll say so.",
   },
   {
     q: "Do you need access to our systems?",
-    a: "Not for the conversation. For the full assessment, read-only access to the datasets in scope, agreed with your security team before anything starts.",
+    a: "Not for the review. For the full assessment, read-only access to the datasets in scope, agreed with your security team before anything starts.",
     flag: "twoTierAssessment",
   },
   {
     q: "What does the full assessment cost?",
-    a: "It’s fixed scope and fixed price, agreed after the conversation once we know which data and which use case it covers.",
+    a: "It’s fixed scope and fixed price, agreed after the review once we know which data and which use case it covers.",
     flag: "twoTierAssessment",
   },
   {

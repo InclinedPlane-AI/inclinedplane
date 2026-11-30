@@ -129,7 +129,7 @@ const ReadinessChecklist = () => {
               </ul>
               <div className="mt-5 border-t border-ip-rule pt-5">
                 <p className="m-0 text-[14.5px] leading-[1.5] text-ip-body">{checklist.cta.body}</p>
-                <BookCta source="checklist-page-score" label="Book the assessment" size="md" className="mt-4 w-full" />
+                <BookCta source="checklist-page-score" label="Book an AI readiness review" size="md" className="mt-4 w-full" />
               </div>
             </div>
           </aside>

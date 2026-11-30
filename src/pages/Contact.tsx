@@ -87,7 +87,7 @@ const Contact = () => {
       seo={{
         title: "Contact us",
         description:
-          "Talk to InclinedPlane about modernizing your data platform or getting it ready for AI agents. Send a message or book an AI Data Readiness Assessment.",
+          "Talk to InclinedPlane about modernizing your data platform or getting it ready for AI agents. Send a message or book an AI Data Readiness Review.",
         path: "/contact",
       }}
     >
@@ -236,9 +236,9 @@ const Contact = () => {
           {/* Aside */}
           <aside className="flex flex-col gap-10">
             <div className="rounded-xl bg-black p-7 text-white sm:p-8">
-              <p className="m-0 text-[22px] font-semibold leading-[1.25]">Prefer to start with the assessment?</p>
+              <p className="m-0 text-[22px] font-semibold leading-[1.25]">Prefer to start with the review?</p>
               <p className="mt-3 mb-0 text-[16px] leading-[1.55] text-ip-on-dark">
-                Pick a time for a free 45-minute AI Data Readiness Assessment with a senior engineer, on your own data.
+                Pick a time for a free 30-minute AI Data Readiness Review with a senior engineer. No data access needed.
               </p>
               <button type="button" onClick={() => open({ source: "contact" })} className={buttonClass("primary", "md", "mt-6")} data-cta="contact">
                 {site.cta.midButton}

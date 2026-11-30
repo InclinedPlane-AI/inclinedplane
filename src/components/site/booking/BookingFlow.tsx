@@ -34,7 +34,7 @@ export const stepTitles: Record<BookingStep, string> = {
 };
 
 export function stepLabel(step: BookingStep) {
-  return step === "time" ? "AI Data Readiness Assessment · Step 1 of 2" : "AI Data Readiness Assessment";
+  return step === "time" ? "AI Data Readiness Review · Step 1 of 2" : "AI Data Readiness Review";
 }
 
 export function BookingFlow({
@@ -66,7 +66,7 @@ export function BookingFlow({
     return (
       <div className="mt-4 flex flex-col gap-4">
         <p className="m-0 text-[15px] leading-[1.55] text-ip-body">
-          Free, {booking.durationMinutes} minutes, on your own data. Choose a slot; the booking asks only for your name and work email.
+          Free, {booking.durationMinutes} minutes, no data access needed. Choose a slot; the booking asks only for your name and work email.
         </p>
         <CalendarPanel height={calendarHeight} source={source} onScheduled={onScheduled} />
         <p className="m-0 text-[14px] text-ip-body">

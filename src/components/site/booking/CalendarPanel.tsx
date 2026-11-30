@@ -62,7 +62,7 @@ export function CalendarPanel({
     if (name) params.set("name", name);
     return (
       <iframe
-        title={`Pick a time for a ${booking.durationMinutes}-minute AI Data Readiness Assessment`}
+        title={`Pick a time for a ${booking.durationMinutes}-minute AI Data Readiness Review`}
         src={`${booking.calendlyUrl}?${params.toString()}`}
         loading="lazy"
         // Phones get a taller frame (Calendly stacks day + time picker) so visitors
@@ -92,7 +92,7 @@ export function CalendarPanel({
       ) : (
         <a
           className="ip-link text-[15px]"
-          href={`mailto:${site.email}?subject=${encodeURIComponent("AI Data Readiness Assessment: times")}${email ? `&body=${encodeURIComponent(`From: ${email}`)}` : ""}`}
+          href={`mailto:${site.email}?subject=${encodeURIComponent("AI Data Readiness Review: times")}${email ? `&body=${encodeURIComponent(`From: ${email}`)}` : ""}`}
         >
           {site.email}
         </a>

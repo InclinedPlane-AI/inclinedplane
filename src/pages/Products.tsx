@@ -152,7 +152,7 @@ const Products = () => (
       steps={[
         { kicker: "Proof", title: "Case studies", body: "Delivered projects, filterable by capability and industry.", to: "/case-studies" },
         { kicker: "Concept", title: "Context engineering, explained", body: "Why agents need business meaning, and how it’s built.", to: "/context-engineering" },
-        { kicker: "Start here", title: "The AI Data Readiness Assessment", body: "A free 45-minute look at your data, backed by IncLever.", to: "/assessment" },
+        { kicker: "Start here", title: "The AI Data Readiness Review", body: "A free 30-minute review of where your data stands.", to: "/assessment" },
       ]}
     />
   </SiteLayout>

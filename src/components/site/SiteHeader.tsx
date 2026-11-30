@@ -143,7 +143,8 @@ export function SiteHeader() {
             })}
           </nav>
           <button type="button" onClick={() => open({ source: "header" })} className={buttonClass("primary", "md", "px-4 xl:px-5")} data-cta="header">
-            {site.cta.header}
+            <span className="hidden xl:inline">{site.cta.header}</span>
+            <span className="xl:hidden">{site.cta.headerShort}</span>
           </button>
 
           {panel && (
@@ -161,8 +162,7 @@ export function SiteHeader() {
 
         <div className="flex lg:hidden items-center gap-2">
           <button type="button" onClick={() => open({ source: "header-mobile" })} className={buttonClass("primary", "md", "min-h-[40px] px-3.5 py-2 text-[14px]")} data-cta="header-mobile">
-            <span className="hidden min-[400px]:inline">{site.cta.header}</span>
-            <span className="min-[400px]:hidden">Book</span>
+            {site.cta.headerShort}
           </button>
           <button
             type="button"

@@ -134,7 +134,7 @@ const Insights = () => {
             ))}
           </ol>
           <div className="mt-10">
-            <BookCta source="insights-moves" label="See where your data stands" />
+            <BookCta source="insights-moves" label="Book an AI readiness review" />
           </div>
         </div>
       </section>
