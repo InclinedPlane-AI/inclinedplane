@@ -599,7 +599,7 @@ export const caseStudies: CaseStudy[] = [
     title: "A Governed Finance Semantic Layer, Audited by IncLever",
     industry: "Industrial Manufacturing",
     summary:
-      "For a listed Indian engineering manufacturer, we turned finance logic that lived in dashboard formulas and people's heads into a governed semantic layer, then put IncLever on top to audit the data and answer finance questions without inventing its own logic.",
+      "How a manufacturer moved finance logic out of dashboards into a governed semantic layer, so AI answers match the books.",
     icon: Database,
     image: imgEngineForecast,
     stack: "SAP (OData), AWS S3, AWS Glue, Amazon Redshift, Power BI, OSI semantic layer (YAML), IncLever",

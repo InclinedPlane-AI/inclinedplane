@@ -29,7 +29,7 @@ export interface CaseStudyMeta {
 export const caseStudyMeta: Record<string, CaseStudyMeta> = {
   "erp-unification": {
     id: "erp-unification",
-    title: "One sales view for 25 to 30 operating companies running five-plus ERPs.",
+    title: "One sales view across five ERPs.",
     steps: ["build"],
     proposedSteps: ["contextualize"],
     headline: { value: "20 → 1", label: "Dashboards to one report" },
@@ -40,7 +40,7 @@ export const caseStudyMeta: Record<string, CaseStudyMeta> = {
   },
   "governed-finance-semantic-layer": {
     id: "governed-finance-semantic-layer",
-    title: "Hidden finance logic turned into a governed layer an AI assistant can use.",
+    title: "Finance metrics made safe for AI.",
     steps: ["contextualize", "enable"],
     headline: { value: "20", label: "Finance metrics, each with evidence" },
     secondary: { value: "134", label: "Audit rules from the layer" },

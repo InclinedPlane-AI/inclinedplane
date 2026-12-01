@@ -738,7 +738,7 @@ export const caseStudyDetails: Record<string, CaseStudyDetail> = {
     caseStudyId: "erp-unification",
     videoUrl: "",
     heroEyebrow: "14 · Industrial Manufacturing",
-    heroTitle: "Architecting a schema-agnostic enterprise data platform for a FTSE-listed industrial group",
+    heroTitle: "One sales view across five ERPs",
     heroSubtitle:
       "A FTSE-listed UK industrial group with revenue in the billions ran its EMEA operating companies on five or more ERP and CRM systems. We turned a platform built for one ERP into one that takes any of them, and replaced 20 dashboards with one report.",
     sections: [
@@ -849,9 +849,9 @@ export const caseStudyDetails: Record<string, CaseStudyDetail> = {
     caseStudyId: "governed-finance-semantic-layer",
     videoUrl: "",
     heroEyebrow: "16 · Industrial Manufacturing",
-    heroTitle: "Turning hidden finance logic into a governed layer an AI assistant can use",
+    heroTitle: "Finance metrics made safe for AI",
     heroSubtitle:
-      "A listed Indian engineering manufacturer had automated its finance numbers, but not their meaning. We built an evidence-first semantic layer and put IncLever on top, so dashboards and AI agents share one rulebook, and questions the data can't answer safely are refused.",
+      "How a manufacturer moved finance logic out of dashboards into a governed semantic layer, so AI answers match the books.",
     sections: [
       {
         id: "opportunity",
