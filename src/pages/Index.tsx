@@ -240,15 +240,14 @@ const Index = () => {
       {/* CEO note */}
       <section id="about" className="bg-white border-t border-ip-rule">
         <div className="ip-container ip-section flex flex-wrap items-center gap-12">
-          {SHOW_UNVERIFIED && (
-            <div
-              role="img"
-              aria-label="Placeholder for Keerthana's headshot"
-              className="flex aspect-square basis-[300px] shrink items-center justify-center rounded-xl border border-dashed border-ip-rule-dashed bg-ip-grey text-[15px] text-ip-muted"
-            >
-              Headshot (December shoot)
-            </div>
-          )}
+          <img
+            src={site.founder.photo}
+            alt={`${site.founder.name}, ${site.founder.role} of InclinedPlane`}
+            width={800}
+            height={800}
+            loading="lazy"
+            className="aspect-square w-full max-w-[300px] basis-[300px] shrink rounded-xl object-cover"
+          />
           <div className="basis-[420px] grow">
             <Label className="mb-4">A note from our CEO</Label>
             <Verified item={site.founder.quote} badge={false}>
