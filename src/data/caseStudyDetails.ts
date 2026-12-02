@@ -849,9 +849,9 @@ export const caseStudyDetails: Record<string, CaseStudyDetail> = {
     caseStudyId: "governed-finance-semantic-layer",
     videoUrl: "",
     heroEyebrow: "16 · Industrial Manufacturing",
-    heroTitle: "Finance metrics made safe for AI",
+    heroTitle: "Turning hidden finance logic into a governed layer an AI assistant can use",
     heroSubtitle:
-      "How a manufacturer moved finance logic out of dashboards into a governed semantic layer, so AI answers match the books.",
+      "A listed Indian engineering manufacturer had automated its finance numbers, but not their meaning. We built an evidence-first semantic layer and put IncLever on top, so dashboards and AI agents share one rulebook, and questions the data can't answer safely are refused.",
     sections: [
       {
         id: "opportunity",

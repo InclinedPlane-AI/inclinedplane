@@ -16,6 +16,9 @@ import type { StepId } from "./capabilities";
 export interface CaseStudyMeta {
   id: string;
   title: string;
+  /** Homepage featured card only: overrides `title` and the summary there. */
+  homeTitle?: string;
+  homeSummary?: string;
   steps: StepId[];
   /** Proposed extra step tags awaiting approval. */
   proposedSteps?: StepId[];
@@ -40,7 +43,11 @@ export const caseStudyMeta: Record<string, CaseStudyMeta> = {
   },
   "governed-finance-semantic-layer": {
     id: "governed-finance-semantic-layer",
-    title: "Finance metrics made safe for AI.",
+    title: "Hidden finance logic turned into a governed layer an AI assistant can use.",
+    // Homepage card only (founder, 2026-12-02); the case study page keeps the title above.
+    homeTitle: "Finance metrics made safe for AI.",
+    homeSummary:
+      "How a manufacturer moved finance logic out of dashboards into a governed semantic layer, so AI answers match the books.",
     steps: ["contextualize", "enable"],
     headline: { value: "20", label: "Finance metrics, each with evidence" },
     secondary: { value: "134", label: "Audit rules from the layer" },

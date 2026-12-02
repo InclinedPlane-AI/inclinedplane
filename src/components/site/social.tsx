@@ -101,16 +101,26 @@ export function TrustedBy() {
  * (no cards, no photos, no quote-mark flourishes).
  */
 export function Testimonials({ tone = "white" }: { tone?: "white" | "grey" }) {
-  const shown = testimonials.filter(canShow);
+  // Placeholders stay hidden everywhere until real quotes replace them.
+  const shown = testimonials.filter((t) => canShow(t) && !t.placeholder);
   if (!shown.length) return null;
   const [lead, ...rest] = shown;
 
   const Attribution = ({ t }: { t: (typeof shown)[number] }) => (
     <figcaption className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] leading-[1.45]">
-      <span>
-        <span className="font-semibold text-black">{t.role}</span>
-        <span className="text-ip-muted">, {t.company}</span>
-      </span>
+      {t.name ? (
+        <span>
+          <span className="block font-semibold text-black">{t.name}</span>
+          <span className="text-ip-muted">
+            {t.role}, {t.company}
+          </span>
+        </span>
+      ) : (
+        <span>
+          <span className="font-semibold text-black">{t.role}</span>
+          <span className="text-ip-muted">, {t.company}</span>
+        </span>
+      )}
       {t.placeholder && SHOW_UNVERIFIED && (
         <span className="inline-flex items-center rounded-full border border-dashed border-[#b42318] bg-[#fef3f2] px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-[#b42318]">
           Placeholder: replace before launch

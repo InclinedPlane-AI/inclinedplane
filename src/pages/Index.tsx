@@ -192,7 +192,7 @@ const Index = () => {
           </SectionIntro>
           <div className="flex flex-col gap-6">
             {featuredCaseStudyIds().map((id) => (
-              <FeaturedCaseStudy key={id} id={id} />
+              <FeaturedCaseStudy key={id} id={id} home />
             ))}
           </div>
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

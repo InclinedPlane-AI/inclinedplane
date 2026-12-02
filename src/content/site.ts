@@ -205,8 +205,8 @@ export const recentResults: { label: string; figure: string; line: string; caseS
   },
   {
     label: "Manufacturer, finance",
-    figure: "4 unsafe metrics blocked",
-    line: "Finance logic governed before AI could use it.",
+    figure: "Finance AI that won't guess",
+    line: "An AI agent answers from governed metrics, or says why it can't.",
     caseStudyId: "governed-finance-semantic-layer",
   },
 ];

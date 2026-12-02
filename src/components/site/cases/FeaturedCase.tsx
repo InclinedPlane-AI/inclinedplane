@@ -46,7 +46,8 @@ export function CaseFlow({ story, horizontal = false, className }: { story: Case
   );
 }
 
-export function FeaturedCaseStudy({ id, headingLevel = "h3" }: { id: string; headingLevel?: "h2" | "h3" }) {
+/** `home` uses the homepage-only title and summary from caseStudyMeta when set. */
+export function FeaturedCaseStudy({ id, headingLevel = "h3", home = false }: { id: string; headingLevel?: "h2" | "h3"; home?: boolean }) {
   const entry = caseById[id];
   const story = caseStories[id];
   if (!entry) return null;
@@ -71,11 +72,11 @@ export function FeaturedCaseStudy({ id, headingLevel = "h3" }: { id: string; hea
               to={`/case-studies/${id}`}
               className="no-underline after:absolute after:inset-0 after:rounded-xl after:content-[''] group-hover:underline underline-offset-4 decoration-1"
             >
-              {meta.title}
+              {(home && meta.homeTitle) || meta.title}
             </Link>
           </H>
           {story && <p className="mt-3 mb-0 font-mono text-[12.5px] uppercase leading-[1.5] tracking-[0.04em] text-ip-muted">{story.context}</p>}
-          <p className="mt-4 mb-0 max-w-[620px] text-[16.5px] leading-[1.6] text-ip-body">{cs.summary}</p>
+          <p className="mt-4 mb-0 max-w-[620px] text-[16.5px] leading-[1.6] text-ip-body">{(home && meta.homeSummary) || cs.summary}</p>
 
           <dl className="mt-7 grid grid-cols-2 gap-0 border-t border-ip-rule">
             {highlights.map((h, i) => (
