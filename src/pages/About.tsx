@@ -115,15 +115,14 @@ const About = () => (
       <div className="ip-container ip-section">
         <SectionIntro label="Leadership" title="Who leads the firm." />
         <div className="flex flex-wrap items-start gap-12">
-          {SHOW_UNVERIFIED && (
-            <div
-              role="img"
-              aria-label="Placeholder for Keerthana's headshot"
-              className="flex aspect-square basis-[280px] shrink items-center justify-center rounded-xl border border-dashed border-ip-rule-dashed bg-white text-[15px] text-ip-muted"
-            >
-              Headshot (December shoot)
-            </div>
-          )}
+          <img
+            src={site.founder.photo}
+            alt={`${site.founder.name}, ${site.founder.role} of InclinedPlane`}
+            width={800}
+            height={800}
+            loading="lazy"
+            className="aspect-square w-full max-w-[280px] basis-[280px] shrink rounded-xl object-cover"
+          />
           <div className="max-w-[680px] basis-[420px] grow">
             <h3 className="m-0 text-[clamp(26px,2.6vw,32px)] font-semibold leading-[1.15] tracking-[-0.015em]">{site.founder.name}</h3>
             <p className="ip-label mt-2 mb-0">{site.founder.role}</p>

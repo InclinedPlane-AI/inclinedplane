@@ -57,6 +57,8 @@ export const site = {
     name: "Keerthana Vayyasi",
     role: "Founder and CEO",
     linkedin: "https://www.linkedin.com/in/keerthanavayyasi/",
+    /** Headshot supplied by the founder, 2026-12-02 (square crop, 800px). */
+    photo: "/media/keerthana-headshot.jpg",
     credentials: {
       text: "Leads platform modernizations for Fortune 500 companies. Databricks and Microsoft Fabric certified.",
       verified: false,
