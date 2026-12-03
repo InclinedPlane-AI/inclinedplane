@@ -114,9 +114,13 @@ export function BookCta({
   );
 }
 
-/** Founder's reassurance line under the main CTAs: "Free · 45 minutes · on your own data". */
+/** Founder's reassurance line under the main CTAs: "Free AI Data Readiness Review · 30 minutes · no data access needed" (lead part darker). */
 export function Reassure({ className, onDark = false }: { className?: string; onDark?: boolean }) {
-  return <p className={cn("m-0 text-[14px] leading-[1.5]", onDark ? "text-ip-on-dark" : "text-ip-body", className)}>{site.cta.reassure}</p>;
+  return (
+    <p className={cn("m-0 text-[14px] leading-[1.5]", onDark ? "text-ip-on-dark" : "text-ip-body", className)}>
+      <span className={cn("font-medium", onDark ? "text-white" : "text-black")}>{site.cta.reassureLead}</span> · {site.cta.reassure}
+    </p>
+  );
 }
 
 /** Opens the checklist download dialog. */
@@ -161,7 +165,7 @@ export function FinalCta({ source, title = site.cta.finalTitle, body = site.cta.
         <div className="mt-9 flex flex-wrap items-center gap-3.5">
           <BookCta source={source} label={site.cta.finalButton} />
           <Link to="/assessment" className={buttonClass("secondary")}>
-            What the assessment covers
+            What the review covers
           </Link>
         </div>
         <Reassure className="mt-3" />

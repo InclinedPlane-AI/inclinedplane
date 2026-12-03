@@ -30,19 +30,22 @@ export const site = {
     "InclinedPlane is a data engineering and AI readiness firm. We modernize enterprise data platforms on Microsoft Azure and Fabric, Databricks, AWS and Snowflake, then make the data trusted, contextualized and ready for AI agents. We work with CIOs, CDOs and heads of data at mid-to-large enterprises in the US, UK and Europe, from a delivery base in Bengaluru, India.",
 
   cta: {
-    primary: "Book an AI Data Readiness Assessment",
-    header: "Book an assessment",
+    primary: "Book an AI readiness review",
+    header: "Book an AI readiness review",
+    /** Shorter header button for narrower screens and phones. */
+    headerShort: "Book a review",
     midTitle: "Not sure where your data stands?",
     midBody:
-      "Book a free 45-minute AI Data Readiness Assessment on your own data. Not ready to talk yet? Get our one-page checklist instead.",
-    midButton: "Start the assessment",
-    /** Founder's reassurance line under the main CTAs. */
-    reassure: "Free · 45 minutes · on your own data",
+      "Book a free 30-minute AI Data Readiness Review. Not ready to talk yet? Get our one-page checklist instead.",
+    midButton: "Book an AI readiness review",
+    /** Founder's reassurance line under the main CTAs. The lead part shows in the darker text colour. */
+    reassureLead: "Free AI Data Readiness Review",
+    reassure: "30 minutes · no data access needed",
     checklistButton: "Get the readiness checklist",
-    finalTitle: "Start with a 45-minute AI Data Readiness Assessment.",
+    finalTitle: "Start with a 30-minute AI Data Readiness Review.",
     finalBody:
       "We look at your data estate through the lens of what AI agents need: quality, context, access and governance. You leave with a clear view of the gaps, the risks and the fastest path to production AI.",
-    finalButton: "Book your assessment",
+    finalButton: "Book an AI readiness review",
   },
 
   office: {
@@ -90,7 +93,7 @@ export const booking = {
   formEndpoint: "https://formspree.io/f/xwvnakbz", // same Formspree form as /contact
   calendlyUrl: "https://calendly.com/keerthana-inclinedplane/ai-data-readiness-assessment",
   calendarConfigured: true,
-  durationMinutes: 45,
+  durationMinutes: 30,
   questions: {
     role: ["CIO or CTO", "CDO or Head of Data", "CISO or security leader", "Data or analytics leader", "Other"],
     platform: ["Azure or Microsoft Fabric", "Databricks", "Snowflake", "AWS", "Google Cloud", "Mixed or on-premises"],
@@ -165,7 +168,7 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
       { label: "All solutions", to: "/products" },
       { label: "IncLever", to: "/products/inclever" },
       { label: "PipelineIQ", to: "/products/pipelineiq" },
-      { label: "AI Data Readiness Assessment", to: "/assessment" },
+      { label: "AI Data Readiness Review", to: "/assessment" },
     ],
   },
   {
@@ -202,8 +205,8 @@ export const recentResults: { label: string; figure: string; line: string; caseS
   },
   {
     label: "Manufacturer, finance",
-    figure: "4 unsafe metrics blocked",
-    line: "Finance logic governed before AI could use it.",
+    figure: "Finance AI that won't guess",
+    line: "An AI agent answers from governed metrics, or says why it can't.",
     caseStudyId: "governed-finance-semantic-layer",
   },
 ];

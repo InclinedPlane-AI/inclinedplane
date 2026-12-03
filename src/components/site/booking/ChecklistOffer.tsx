@@ -95,11 +95,11 @@ export function ChecklistDone({ onBook }: { onBook: () => void }) {
   return (
     <div className="mt-4 flex flex-col items-start gap-4">
       <p className="m-0 text-[15px] leading-[1.55] text-ip-body">
-        Your download has started. When you want to go further, the 45-minute assessment applies the same checklist to your own data.
+        Your download has started. When you want to go further, a free 30-minute AI Data Readiness Review walks through the same checks with a senior engineer.
       </p>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <Button size="md" onClick={onBook}>
-          Book the assessment
+          Book an AI readiness review
           <ArrowIcon size={16} />
         </Button>
         <a href={CHECKLIST_FILE} download={DOWNLOAD_NAME} className="ip-link text-[15px]">

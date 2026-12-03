@@ -210,8 +210,8 @@ const CaseStudyDetailPage = () => {
             )}
 
             <div className="mt-14 flex flex-wrap items-center justify-between gap-5 rounded-xl border border-ip-rule-strong bg-ip-grey p-6 sm:p-8">
-              <p className="m-0 max-w-[420px] text-[19px] font-semibold leading-[1.35]">Facing something similar? Start with a 45-minute readiness assessment.</p>
-              <BookCta source={`case-${entry.id}`} label="Book an assessment" size="md" />
+              <p className="m-0 max-w-[420px] text-[19px] font-semibold leading-[1.35]">Facing something similar? Start with a 30-minute AI Data Readiness Review.</p>
+              <BookCta source={`case-${entry.id}`} label="Book an AI readiness review" size="md" />
             </div>
           </article>
         </div>

@@ -118,7 +118,7 @@ const BlogPostPage = () => {
               <aside className="mt-10 max-w-[720px] rounded-lg bg-ip-grey p-6 sm:p-8" aria-label="Next step">
                 <p className="m-0 text-[22px] font-semibold leading-[1.25] tracking-[-0.01em]">Not sure where your data stands?</p>
                 <p className="mt-2 mb-5 text-[16px] leading-[1.6] text-ip-body">
-                  A 45-minute AI Data Readiness Assessment looks at quality, context, access and governance on your own data.
+                  A free 30-minute AI Data Readiness Review looks at quality, context, access and governance.
                 </p>
                 <BookCta source={`blog-${post.slug}`} size="md" />
               </aside>

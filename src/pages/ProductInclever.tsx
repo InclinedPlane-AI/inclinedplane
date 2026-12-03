@@ -361,7 +361,7 @@ const ProductInclever = () => (
 
     <NextSteps
       steps={[
-        { kicker: "Start here", title: "The AI Data Readiness Assessment", body: "A free 45-minute look at your data, backed by IncLever.", to: "/assessment" },
+        { kicker: "Start here", title: "The AI Data Readiness Review", body: "A free 30-minute review of where your data stands.", to: "/assessment" },
         { kicker: "Solutions", title: "PipelineIQ: is the data arriving reliably?", body: "The other half of the trust layer.", to: "/products/pipelineiq" },
         { kicker: "Capability", title: "AI and Agent Readiness", body: "The Enable step IncLever accelerates.", to: "/capabilities/ai-agent-readiness" },
       ]}

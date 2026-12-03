@@ -6,7 +6,7 @@
 export const flags = {
   /** "Copilot, Genie, Claude or ChatGPT: we make the agent you choose work on your data." + Agent fit block */
   agentNeutrality: true,
-  /** Free 45-minute conversation + paid fixed-scope assessment */
+  /** Free 30-minute AI Data Readiness Review + paid fixed-scope assessment */
   twoTierAssessment: true,
   /** "Keep it ready" managed readiness operations after go-live */
   runService: true,

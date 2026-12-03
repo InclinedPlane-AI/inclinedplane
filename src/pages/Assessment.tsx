@@ -63,17 +63,17 @@ const Assessment = () => {
   return (
     <SiteLayout
       seo={{
-        title: "AI Data Readiness Assessment",
+        title: "AI Data Readiness Review",
         description:
-          "A 45-minute AI Data Readiness Assessment with a senior engineer: quality, context, access and governance, checked against what your AI agents need.",
+          "A free 30-minute AI Data Readiness Review with a senior engineer: quality, context, access and governance, checked against what your AI agents need.",
         path: "/assessment",
       }}
     >
       <PageHero
-        crumbs={[{ label: "AI Data Readiness Assessment" }]}
+        crumbs={[{ label: "AI Data Readiness Review" }]}
         label={site.tagline}
         dot
-        title="AI Data Readiness Assessment"
+        title="AI Data Readiness Review"
         lead={site.cta.finalBody}
         aside={
           <ul className="m-0 grid w-[calc(100vw-32px)] max-w-[420px] list-none grid-cols-2 border-t-2 border-black p-0 sm:w-[420px]">
@@ -121,7 +121,7 @@ const Assessment = () => {
         <div className="ip-container ip-section">
           <SectionIntro
             label={flags.twoTierAssessment ? "Two levels" : "The conversation"}
-            title={flags.twoTierAssessment ? "Start with a conversation. Go deeper when it’s worth it." : "A 45-minute conversation with a senior engineer."}
+            title={flags.twoTierAssessment ? "Start with a review. Go deeper when it’s worth it." : "A 30-minute review with a senior engineer."}
           />
           <div className={cn("grid gap-6", flags.twoTierAssessment && "md:grid-cols-2")}>
             {[tiers.conversation, ...(flags.twoTierAssessment ? [tiers.assessment] : [])].map((t, i) => (

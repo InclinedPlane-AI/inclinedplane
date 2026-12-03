@@ -108,7 +108,7 @@ const LearnArticle = () => {
           <div className="max-w-[640px]">
             <p className="m-0 text-[clamp(24px,2.6vw,32px)] font-semibold leading-[1.2] tracking-[-0.015em]">{site.cta.midTitle}</p>
             <p className="mt-2.5 mb-0 text-[17px] leading-[1.55] text-ip-body">
-              A 45-minute AI Data Readiness Assessment looks at your data through these same checks.
+              A free 30-minute AI Data Readiness Review looks at where your data stands through these same checks.
             </p>
           </div>
           <BookCta source={`learn-${article.slug}`} label={site.cta.midButton} variant="secondary" />

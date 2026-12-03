@@ -35,7 +35,8 @@ export const clients: Client[] = [
   { name: "Arenco Group", logo: "/clients/arenco.svg", height: 46, source: "supplied by Mohan's team", verified: true },
   // Added at the founder's request on 2026-11-27. Logo from Wikipedia
   // (File:Greaves_Cotton.svg; greavescotton.com blocks downloads).
-  { name: "Greaves Cotton", logo: "/clients/greaves.svg", height: 20, source: "en.wikipedia.org", verified: false },
+  // Founder confirmed on 2026-11-30 that she has Greaves' permission to show it.
+  { name: "Greaves Cotton", logo: "/clients/greaves.svg", height: 20, source: "en.wikipedia.org", verified: true },
   { name: "Cocoblu (RattanIndia)", logo: "/clients/cocoblu.svg", height: 26, source: "cocoblu.in", verified: true },
   { name: "Kanoria Chemicals (KCIL)", logo: "/clients/kanoria.png", height: 38, source: "kanoriachem.com", verified: true },
   { name: "Duroflex", logo: "/clients/duroflex.png", height: 24, source: "duroflexworld.com", verified: true },

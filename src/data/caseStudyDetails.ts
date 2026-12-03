@@ -738,7 +738,7 @@ export const caseStudyDetails: Record<string, CaseStudyDetail> = {
     caseStudyId: "erp-unification",
     videoUrl: "",
     heroEyebrow: "14 · Industrial Manufacturing",
-    heroTitle: "Architecting a schema-agnostic enterprise data platform for a FTSE-listed industrial group",
+    heroTitle: "One sales view across five ERPs",
     heroSubtitle:
       "A FTSE-listed UK industrial group with revenue in the billions ran its EMEA operating companies on five or more ERP and CRM systems. We turned a platform built for one ERP into one that takes any of them, and replaced 20 dashboards with one report.",
     sections: [
