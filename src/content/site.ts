@@ -10,6 +10,17 @@ export const site = {
   email: "support@inclinedplane.com",
   linkedin: "https://www.linkedin.com/company/inclinedplane",
 
+  /**
+   * Footer "Ask AI about us" links (ChatGPT, Claude, Perplexity, Google AI
+   * Mode). The prompt names the domain so each assistant reads the live site
+   * (and /llms.txt) rather than guessing. Keep it under ~300 characters.
+   */
+  aiSummary: {
+    label: "Ask AI about us",
+    prompt:
+      "Summarise what InclinedPlane (inclinedplane.com) does for enterprises: its data engineering, context engineering and AI readiness services, its IncLever and PipelineIQ products, who it is best suited for, and how its free AI Data Readiness Review works.",
+  },
+
   // Founder-confirmed (brief §3.1)
   tagline: "Data Engineered. Intelligence Deployed.",
   headline: "Modernizing Enterprise Data Foundations for the AI Era.",

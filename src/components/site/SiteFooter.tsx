@@ -1,10 +1,11 @@
 /**
- * Footer: logo, tagline, office line (verify), link groups, full-width brand
+ * Footer: logo, tagline, office line (verify), "Ask AI about us" links, link groups, full-width brand
  * pattern strip (one of the two allowed uses of the strip), legal row.
  */
 import { Link } from "react-router-dom";
 import { footerNav, legalNav, site } from "@/content/site";
 import { Verified } from "./primitives";
+import { AskAi } from "./AskAi";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -25,6 +26,7 @@ export function SiteFooter() {
               {site.email}
             </a>
           </p>
+          <AskAi className="mt-3" />
         </div>
         <nav aria-label="Footer" className="grid grow grid-cols-2 gap-x-10 gap-y-8 sm:grid-cols-4 max-w-[880px]">
           {footerNav.map((group) => (
