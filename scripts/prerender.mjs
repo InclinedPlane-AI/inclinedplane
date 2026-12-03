@@ -146,6 +146,30 @@ function injectHead(template, route) {
   return template.replace(PLACEHOLDER, () => head);
 }
 
+/**
+ * Route chunks are dynamic imports (src/routes.tsx), so without a hint the
+ * browser only finds them after the entry script has downloaded and run: a
+ * second round trip before React can render. This lists the chunks the
+ * snapshot saw the route load as <link rel="modulepreload">, right after the
+ * entry <script>, so all of them download in parallel. Skips the entry itself
+ * and anything Vite already preloads.
+ */
+function injectModulePreloads(html, modules) {
+  if (!modules?.length) return html;
+  const headEnd = html.search(HEAD_CLOSE_RE);
+  const head = html.slice(0, headEnd);
+  const links = [...new Set(modules)]
+    .filter((m) => !head.includes(`"${m}"`))
+    .map((m) => `<link rel="modulepreload" crossorigin href="${m}">`);
+  if (!links.length) return html;
+  const entry = head.match(/<script type="module"[^>]*><\/script>/);
+  if (entry) {
+    const at = entry.index + entry[0].length;
+    return html.slice(0, at) + "\n    " + links.join("\n    ") + html.slice(at);
+  }
+  return html.slice(0, headEnd) + links.join("\n") + "\n" + html.slice(headEnd);
+}
+
 function injectBody(headBakedHtml, capturedBody, noscriptBlock) {
   // Replace the entire <body>...</body> contents while preserving the
   // <body> tag itself. We anchor the search AFTER </head> so literal
@@ -276,7 +300,8 @@ async function main() {
       const outPath = outPathFor(r.path);
       const headBaked = readFileSync(outPath, "utf8");
       const noscriptBlock = renderNoscriptBlock(route);
-      const final = injectBody(headBaked, r.bodyHtml, noscriptBlock);
+      let final = injectBody(headBaked, r.bodyHtml, noscriptBlock);
+      final = injectModulePreloads(final, r.modules);
       writeFileSync(outPath, final, "utf8");
       merged++;
     }

@@ -14,7 +14,7 @@ import type { Verifiable } from "./verify";
  */
 export const piqVideo = {
   src: "/media/pipelineiq-demo.mp4",
-  poster: "/media/pipelineiq-demo-poster.jpg",
+  poster: "/media/pipelineiq-demo-poster.webp",
   tag: "Demo data · sample client",
   label: "A walkthrough of the PipelineIQ portal on a sample client: overview, alerts, error history, process queue, sources and the roadmap",
   caption: "The PipelineIQ portal on a sample client, Acme Manufacturing: health, incidents, failures by stage, alerts and the roadmap.",
@@ -31,7 +31,7 @@ export const piqVideo = {
 export const piqSandbox = {
   // Deployed with clean URLs (no ".html"); Vite's dev server needs the extension.
   src: import.meta.env.DEV ? "/demos/pipelineiq-demo.html#/" : "/demos/pipelineiq-demo#/",
-  poster: "/media/pipelineiq-sandbox-poster.jpg",
+  poster: "/media/pipelineiq-sandbox-poster.webp",
   note: "The whole portal, running in your browser on simulated data for a fictional client. Every page, filter and chart works; nothing connects to a real system.",
   size: "about 800 KB",
 };
