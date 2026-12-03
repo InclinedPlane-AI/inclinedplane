@@ -628,6 +628,44 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+  {
+    // Source: the delivery team's case study (technical and website
+    // versions, status 18 Nov 2026). Client, departments and product name
+    // withheld, as in the website version.
+    id: "gov-ai-pilots-to-product",
+    number: "17",
+    title: "Government AI Pilots to One Product",
+    industry: "Public Sector",
+    summary:
+      "For an impact consultancy that works with Indian governments, one embedded InclinedPlane engineer turned three copy-and-patch AI pilots into a single conversational analytics product in six weeks: answers officers can check, access limited to each officer's area, and a tested install kit for government servers.",
+    icon: Landmark,
+    image: imgPublicSector,
+    stack: "Python, FastAPI, DuckDB, PostgreSQL, React, Docker, vLLM, self-hosted open-weight models, IncLever answer gate",
+    metrics: [
+      { value: "92%", label: "Questions understood on a held-out test" },
+      { value: "4.4 s", label: "Reply time at the 95th percentile" },
+      { value: "$0.003", label: "Per question on hosted models" },
+      { value: "6 wks", label: "Three pilots to one product" },
+    ],
+    sections: [
+      {
+        heading: "Client context",
+        body: "An impact consultancy that embeds teams in Indian government departments, with a conversational analytics product that lets officers ask questions of their department's data in plain language.",
+      },
+      {
+        heading: "What we built",
+        body: "One shared engine with a small settings folder per department, an answer layer that matches each question to a hand-checked catalogue instead of letting the AI write queries, eight layers of data guardrails, and an offline install kit for government servers.",
+      },
+      {
+        heading: "Business impact",
+        bullets: [
+          "Three separate pilots became one product in six weeks.",
+          "92% of held-out test questions understood correctly; every hand-checked answer matched.",
+          "A new department now takes an estimated 2 to 3 days to set up, against 5 to 7.",
+        ],
+      },
+    ],
+  },
 ];
 
 // Re-export icons used so the unused import warnings stay quiet.

@@ -41,6 +41,19 @@ export const caseStudyMeta: Record<string, CaseStudyMeta> = {
     featured: true,
     order: 1,
   },
+  "gov-ai-pilots-to-product": {
+    id: "gov-ai-pilots-to-product",
+    title: "Three government AI pilots turned into one product officers can check.",
+    homeTitle: "Government AI pilots made into one product.",
+    homeSummary:
+      "How one embedded engineer turned three copy-and-patch pilots into a single conversational analytics product in six weeks, with answers officers can check and data that stays on government servers.",
+    steps: ["build", "contextualize", "enable"],
+    headline: { value: "92%", label: "Questions understood on a held-out test" },
+    secondary: { value: "6 wks", label: "Three pilots to one product" },
+    region: "India",
+    featured: true,
+    order: 2,
+  },
   "governed-finance-semantic-layer": {
     id: "governed-finance-semantic-layer",
     title: "Hidden finance logic turned into a governed layer an AI assistant can use.",
@@ -52,8 +65,8 @@ export const caseStudyMeta: Record<string, CaseStudyMeta> = {
     headline: { value: "20", label: "Finance metrics, each with evidence" },
     secondary: { value: "134", label: "Audit rules from the layer" },
     region: "India",
-    featured: true,
-    order: 2,
+    // Featured until 2026-12-03, when the government AI case study took the second slot.
+    order: 2.2,
   },
   "global-lead-time": {
     id: "global-lead-time",

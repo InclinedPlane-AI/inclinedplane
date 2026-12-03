@@ -84,6 +84,37 @@ export const caseStories: Record<string, CaseStory> = {
       ["A wrong synonym gives a confident wrong answer", "Unreliable synonyms deleted, restrictions kept"],
     ],
   },
+  "gov-ai-pilots-to-product": {
+    context: "Impact consultancy working with Indian governments · three department builds · one embedded engineer",
+    glance: [
+      ["Client", "Impact consultancy that embeds teams in Indian government departments"],
+      ["Product", "Conversational analytics for government officers: plain-language questions, computed answers"],
+      ["Builds", "An agriculture department, a rural livelihoods ministry and a state revenue department"],
+      ["Team", "One InclinedPlane data engineer, embedded, about 245 hours over six weeks"],
+      ["Accelerator", "IncLever's answer gate: checked catalogue, refuse rather than guess"],
+      ["Status", "Demos on test data; install kit tested; officer pilot next"],
+    ],
+    highlights: [
+      { value: "92%", label: "Questions understood on a held-out test" },
+      { value: "4.4 s", label: "Reply time at the 95th percentile" },
+      { value: "$0.003", label: "Per question on hosted models" },
+      { value: "6 wks", label: "Three pilots to one product" },
+    ],
+    flowTitle: "From an officer's question to an answer they can check",
+    flow: [
+      { title: "Officer's question", detail: "Signed in, scoped to their own district or circle" },
+      { title: "Checked catalogue", detail: "The AI picks a hand-checked question; it never writes SQL", accent: true },
+      { title: "Answer gate", detail: "A strong match, or “I can't answer this yet” with close alternatives", accent: true },
+      { title: "Read-only answer", detail: "One area-scoped query, with what was understood shown back" },
+    ],
+    challenges: [
+      ["Every pilot was a copy of the last one, patched", "One shared engine; each department is a small settings folder"],
+      ["Pilot code lived in scattered, personal repositories", "Seven repositories audited for data and secret risks, code moved into client-owned repositories"],
+      ["Officers may see only their own area", "The area comes from the login, never from the AI; queries read only through area-scoped views"],
+      ["Data cannot leave government servers", "An offline install kit with self-hosted models, and an egress switch that refuses unapproved hosts"],
+      ["The last demo missed its accuracy target", "A root-cause review found mostly display and data issues, fixed before any model tuning"],
+    ],
+  },
   "global-lead-time": {
     context: "Same FTSE-listed UK industrial group · four supply sites · 65 sales companies",
     glance: [

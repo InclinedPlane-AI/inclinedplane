@@ -40,10 +40,11 @@ A recommended order, not a strict sequence. Most organizations work on several a
 ## Case studies (anonymized)
 
 - [One sales view across five ERPs](https://inclinedplane.com/case-studies/erp-unification): schema-agnostic Azure platform for a FTSE-listed UK industrial group; 15 operating companies onboarded, 80M+ rows per ETL cycle three times a day, 20 dashboards replaced by one report, 2 to 3 weeks to onboard an operating company on a known ERP.
+- [Three government AI pilots turned into one product officers can check](https://inclinedplane.com/case-studies/gov-ai-pilots-to-product): for an impact consultancy working with Indian governments, one embedded engineer turned three copy-and-patch pilots into one conversational analytics product in six weeks; answers come only from a hand-checked question catalogue behind IncLever's answer gate, access is limited to each officer's area, and an offline install kit runs on government servers. 92% of held-out test questions understood, 4.4 s at the 95th percentile, about $0.003 per question on hosted models (demos on test data; officer pilot next).
 - [Hidden finance logic turned into a governed layer an AI assistant can use](https://inclinedplane.com/case-studies/governed-finance-semantic-layer): evidence-first semantic layer for a listed Indian engineering manufacturer; 20 finance metrics with evidence, 4 blocked rather than guessed, 134 audit rules; IncLever audits the layer and answers only inside it.
 - [One lead time across four supply sites](https://inclinedplane.com/case-studies/global-lead-time): one governed Power BI model for the same FTSE-listed group; calendar days and one rulebook, about 85% faster refresh, 107 automated checks.
 - [An edible oil producer gets supply and delivery data working as one](https://inclinedplane.com/case-studies/fmcg-edible-oil): SAP, distributor and field-force data unified; 27% faster order fulfillment turnaround, 25% better route adherence.
-- [All case studies](https://inclinedplane.com/case-studies): 16 delivered projects across manufacturing, FMCG, energy, logistics, retail, pharmaceuticals and the public sector.
+- [All case studies](https://inclinedplane.com/case-studies): 17 delivered projects across manufacturing, FMCG, energy, logistics, retail, pharmaceuticals and the public sector.
 
 ## Industries
 

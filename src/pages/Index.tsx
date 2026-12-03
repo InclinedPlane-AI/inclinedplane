@@ -190,7 +190,7 @@ const Index = () => {
       <section id="work" className="bg-white">
         <div className="ip-container ip-section">
           <SectionIntro label="Case studies" title="Proven at enterprise scale.">
-            <p className="m-0">A multi-ERP platform for a FTSE-listed group, and a governed finance layer an AI assistant can use. Client names withheld.</p>
+            <p className="m-0">A multi-ERP platform for a FTSE-listed group, and government AI pilots turned into one product officers can check. Client names withheld.</p>
           </SectionIntro>
           <div className="flex flex-col gap-6">
             {featuredCaseStudyIds().map((id) => (
