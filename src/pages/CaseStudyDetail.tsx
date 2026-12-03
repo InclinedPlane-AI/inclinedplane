@@ -5,7 +5,7 @@
  * Stories come from src/data/caseStudyDetails.ts; tags and titles from
  * src/content/caseStudyMeta.ts.
  */
-import { CaseVisual } from "@/components/site/cases/CaseVisual";
+import { CaseImage } from "@/components/site/cases/CaseImage";
 import { capabilityById } from "@/content/capabilities";
 import { SHOW_UNVERIFIED } from "@/content/verify";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -59,11 +59,11 @@ const CaseStudyDetailPage = () => {
         </div>
       </section>
 
-      {/* Brand visual: the capability incline for this case study */}
+      {/* Case study image: photo, or the brand visual when there is none */}
       <div className="bg-white">
         <div className="ip-container pt-[clamp(24px,3vw,40px)]">
           <div className="aspect-[16/9] overflow-hidden rounded-xl sm:aspect-[16/6] lg:aspect-[16/5]">
-            <CaseVisual id={entry.id} steps={meta.steps} />
+            <CaseImage id={entry.id} steps={meta.steps} sizes="(min-width: 1280px) 1200px, 100vw" eager />
           </div>
         </div>
       </div>

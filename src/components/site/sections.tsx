@@ -2,7 +2,7 @@
  * Reusable page sections for the revamp, all derived from the founder's
  * homepage language. Pages compose these; avoid one-off restyling.
  */
-import { CaseVisual } from "@/components/site/cases/CaseVisual";
+import { CaseImage } from "@/components/site/cases/CaseImage";
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { site } from "@/content/site";
@@ -496,7 +496,7 @@ export function CaseStudyCard({ id, size = "default" }: { id: string; size?: "de
           size === "feature" ? "-mx-[clamp(24px,3vw,40px)] -mt-[clamp(24px,3vw,40px)]" : "-mx-[clamp(22px,2.6vw,32px)] -mt-[clamp(22px,2.6vw,32px)]",
         )}
       >
-        <CaseVisual id={id} steps={meta.steps} className="transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+        <CaseImage id={id} steps={meta.steps} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" hover />
       </div>
       <div className="ip-label-sm">
         {cs.industry}
