@@ -31,6 +31,7 @@
  *  Pair file: scripts/snapshot.mjs (Puppeteer body capture)
  *  Pair file: scripts/static-server.mjs (serves dist/ to Puppeteer)
  *  Pair file: scripts/summary.mjs (final report)
+ *  Pair file: scripts/og-images.mjs (per-route social cards, dist/og/*.jpg; 2026-12-03)
  *  Pair file: index.html (template with SEO_HEAD placeholder)
  *  Pair file: src/App.tsx (sets html[data-app-ready="true"])
  *
@@ -41,7 +42,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { getRoutes, SITE_URL, SITE_NAME } from "./seo-config.mjs";
+import { getRoutes, SITE_URL, SITE_NAME, resolveDefaultOgImage } from "./seo-config.mjs";
+import { generateOgImages } from "./og-images.mjs";
 import { startServer } from "./static-server.mjs";
 import { runSnapshot } from "./snapshot.mjs";
 import { printSummary } from "./summary.mjs";
@@ -88,10 +90,16 @@ function renderHead(route) {
     `<meta property="og:title" content="${escapeHtml(route.fullTitle)}" />`,
     `<meta property="og:description" content="${escapeHtml(route.description)}" />`,
     `<meta property="og:image" content="${route.ogImage}" />`,
+    `<meta property="og:image:secure_url" content="${route.ogImage}" />`,
+    `<meta property="og:image:type" content="${route.ogImage.endsWith(".png") ? "image/png" : "image/jpeg"}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(route.ogImageAlt ?? route.fullTitle)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(route.fullTitle)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`,
     `<meta name="twitter:image" content="${route.ogImage}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(route.ogImageAlt ?? route.fullTitle)}" />`,
   ];
 
   if (route.article) {
@@ -199,6 +207,27 @@ async function main() {
   }
 
   const routes = getRoutes();
+
+  // -------------------------------------------------------------------------
+  // PASS 0 — social cards (dist/og/<key>.jpg). Non-fatal: any route without a
+  // card falls back to /og-image.png (meta tags and JSON-LD images both).
+  // -------------------------------------------------------------------------
+  let server = null;
+  let ogDone = new Set();
+  try {
+    server = await startServer({ distDir });
+    ogDone = await generateOgImages(routes, { baseUrl: server.url, distDir });
+  } catch (err) {
+    console.warn(`[prerender] ⚠ OG PASS failed: ${err?.message ?? err}. Using the shared image.`);
+  }
+  const fallbackOg = resolveDefaultOgImage();
+  for (const r of routes) {
+    if (ogDone.has(r.ogKey)) continue;
+    const old = r.ogImage;
+    r.ogImage = fallbackOg;
+    for (const ld of r.jsonLd) if (ld.image === old) ld.image = fallbackOg;
+  }
+
   console.log(`[prerender] HEAD PASS — ${routes.length} routes`);
   for (const route of routes) {
     const html = injectHead(template, route);
@@ -218,11 +247,10 @@ async function main() {
   // degradation, not a build failure. Build environments without Chromium
   // (some CI/CD images) should still produce a deployable artifact.
   // ---------------------------------------------------------------------
-  let server = null;
   let results = [];
   let bodyPassOk = false;
   try {
-    server = await startServer({ distDir });
+    server = server ?? (await startServer({ distDir }));
     console.log(`[prerender] static server on ${server.url}`);
 
     results = await runSnapshot(routes, { baseUrl: server.url });

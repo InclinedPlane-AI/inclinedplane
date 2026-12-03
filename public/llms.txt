@@ -6,61 +6,61 @@ Only facts that appear on the website belong here. Unverified figures are delibe
 
 ## Context engineering
 
-- [Context engineering, explained](https://inclinedplane.com/context-engineering): context engineering is making business meaning explicit and machine-readable (definitions, relationships, rules, permissions and freshness) for people and AI agents. Covers data modelling, ontology and when you need one, and the layers that fix wrong answers.
+- [Context engineering, explained](https://www.inclinedplane.com/context-engineering): context engineering is making business meaning explicit and machine-readable (definitions, relationships, rules, permissions and freshness) for people and AI agents. Covers data modelling, ontology and when you need one, and the layers that fix wrong answers.
 
 ## What we do: four capabilities on one path
 
 A recommended order, not a strict sequence. Most organizations work on several at once.
 
-- [Data Engineering and Governance](https://inclinedplane.com/capabilities/data-engineering-governance) (Build): lakehouse and warehouse platforms, pipelines, ERP onboarding and multi-ERP harmonization, legacy modernization, with quality, lineage and access controls built in.
-- [Enterprise Context Engineering](https://inclinedplane.com/capabilities/context-engineering) (Contextualize): semantic layers, business metric definitions and enterprise context made explicit and machine-readable, so BI tools and AI agents give answers the business agrees with.
-- [AI and Agent Readiness](https://inclinedplane.com/capabilities/ai-agent-readiness) (Enable): data readiness assessments, governed access for agents, evaluations built from real questions, and monitoring after go-live. Accelerated by IncLever.
-- [Agentic Analytics and BI](https://inclinedplane.com/capabilities/agentic-analytics) (Activate): conversational analytics agents and agentic BI on governed semantic models; answers show their definition, source and freshness.
-- [All capabilities](https://inclinedplane.com/capabilities)
+- [Data Engineering and Governance](https://www.inclinedplane.com/capabilities/data-engineering-governance) (Build): lakehouse and warehouse platforms, pipelines, ERP onboarding and multi-ERP harmonization, legacy modernization, with quality, lineage and access controls built in.
+- [Enterprise Context Engineering](https://www.inclinedplane.com/capabilities/context-engineering) (Contextualize): semantic layers, business metric definitions and enterprise context made explicit and machine-readable, so BI tools and AI agents give answers the business agrees with.
+- [AI and Agent Readiness](https://www.inclinedplane.com/capabilities/ai-agent-readiness) (Enable): data readiness assessments, governed access for agents, evaluations built from real questions, and monitoring after go-live. Accelerated by IncLever.
+- [Agentic Analytics and BI](https://www.inclinedplane.com/capabilities/agentic-analytics) (Activate): conversational analytics agents and agentic BI on governed semantic models; answers show their definition, source and freshness.
+- [All capabilities](https://www.inclinedplane.com/capabilities)
 
 ## Solutions (accelerators, not a platform pitch)
 
-- [IncLever](https://inclinedplane.com/products/inclever): our data readiness product. Audits, remediates and monitors datasets, semantic layers and metrics so AI agents and BI tools can rely on them. We deliver the work with or without it.
-- [PipelineIQ](https://inclinedplane.com/products/pipelineiq): read-only pipeline monitoring, alerting and ETL debugging that groups failures into root causes.
-- [Solutions overview, with demos](https://inclinedplane.com/products)
+- [IncLever](https://www.inclinedplane.com/products/inclever): our data readiness product. Audits, remediates and monitors datasets, semantic layers and metrics so AI agents and BI tools can rely on them. We deliver the work with or without it.
+- [PipelineIQ](https://www.inclinedplane.com/products/pipelineiq): read-only pipeline monitoring, alerting and ETL debugging that groups failures into root causes.
+- [Solutions overview, with demos](https://www.inclinedplane.com/products)
 
 ## Start here
 
-- [AI Data Readiness Review](https://inclinedplane.com/assessment): a free 30-minute review of data quality, context, access and governance against what AI agents need. No data access needed. A fixed-scope AI Data Readiness Assessment can follow.
+- [AI Data Readiness Review](https://www.inclinedplane.com/assessment): a free 30-minute review of data quality, context, access and governance against what AI agents need. No data access needed. A fixed-scope AI Data Readiness Assessment can follow.
 
 ## Learn (definitions and explainers)
 
-- [Why AI agents give wrong answers on enterprise data](https://inclinedplane.com/learn/why-ai-agents-give-wrong-answers)
-- [Ontology vs semantic layer vs knowledge graph](https://inclinedplane.com/learn/ontology-vs-semantic-layer-vs-knowledge-graph)
-- [What AI readiness actually means](https://inclinedplane.com/learn/what-ai-readiness-means)
-- [Glossary](https://inclinedplane.com/learn)
-- [AI data readiness checklist](https://inclinedplane.com/readiness-checklist): sixteen checks across quality, context, access and governance.
-- [Insights](https://inclinedplane.com/insights): industry figures on AI data readiness and agent adoption, each linked to its source.
+- [Why AI agents give wrong answers on enterprise data](https://www.inclinedplane.com/learn/why-ai-agents-give-wrong-answers)
+- [Ontology vs semantic layer vs knowledge graph](https://www.inclinedplane.com/learn/ontology-vs-semantic-layer-vs-knowledge-graph)
+- [What AI readiness actually means](https://www.inclinedplane.com/learn/what-ai-readiness-means)
+- [Glossary](https://www.inclinedplane.com/learn)
+- [AI data readiness checklist](https://www.inclinedplane.com/readiness-checklist): sixteen checks across quality, context, access and governance.
+- [Insights](https://www.inclinedplane.com/insights): industry figures on AI data readiness and agent adoption, each linked to its source.
 
 ## Case studies (anonymized)
 
-- [Eight ERPs, fifteen countries, one sales model](https://inclinedplane.com/case-studies/erp-unification): schema-agnostic Azure platform for a FTSE-listed UK industrial group. 15 EMEA operating companies in 15 countries, on 8 distinct ERP types (including JD Edwards 8.11, 9.0 and 9.2, Dynamics and Infor LN), feed one canonical sales and opportunity model; 80M+ rows per ETL cycle, refreshed four times a day in production, 2 to 3 weeks to onboard an operating company on a known ERP. Named the client's highest-impact program at its town hall; Asia, the Americas and supplier, product and other data domains planned for 2027.
-- [Three government AI pilots turned into one product officers can check](https://inclinedplane.com/case-studies/gov-ai-pilots-to-product): for an impact consultancy working with Indian governments, one embedded engineer turned three copy-and-patch pilots into one conversational analytics product in six weeks; answers come only from a hand-checked question catalogue behind IncLever's answer gate, access is limited to each officer's area, and an offline install kit runs on government servers. 92% of held-out test questions understood, 4.4 s at the 95th percentile, about $0.003 per question on hosted models (demos on test data; officer pilot next).
-- [Hidden finance logic turned into a governed layer an AI assistant can use](https://inclinedplane.com/case-studies/governed-finance-semantic-layer): evidence-first semantic layer for a listed Indian engineering manufacturer; 20 finance metrics with evidence, 4 blocked rather than guessed, 134 audit rules; IncLever audits the layer and answers only inside it.
-- [One lead time across four supply sites](https://inclinedplane.com/case-studies/global-lead-time): one governed Power BI model for the same FTSE-listed group; calendar days and one rulebook, about 85% faster refresh, 107 automated checks.
-- [An edible oil producer gets supply and delivery data working as one](https://inclinedplane.com/case-studies/fmcg-edible-oil): SAP, distributor and field-force data unified; 27% faster order fulfillment turnaround, 25% better route adherence.
-- [All case studies](https://inclinedplane.com/case-studies): 17 delivered projects across manufacturing, FMCG, energy, logistics, retail, pharmaceuticals and the public sector.
+- [Eight ERPs, fifteen countries, one sales model](https://www.inclinedplane.com/case-studies/erp-unification): schema-agnostic Azure platform for a FTSE-listed UK industrial group. 15 EMEA operating companies in 15 countries, on 8 distinct ERP types (including JD Edwards 8.11, 9.0 and 9.2, Dynamics and Infor LN), feed one canonical sales and opportunity model; 80M+ rows per ETL cycle, refreshed four times a day in production, 2 to 3 weeks to onboard an operating company on a known ERP. Named the client's highest-impact program at its town hall; Asia, the Americas and supplier, product and other data domains planned for 2027.
+- [Three government AI pilots turned into one product officers can check](https://www.inclinedplane.com/case-studies/gov-ai-pilots-to-product): for an impact consultancy working with Indian governments, one embedded engineer turned three copy-and-patch pilots into one conversational analytics product in six weeks; answers come only from a hand-checked question catalogue behind IncLever's answer gate, access is limited to each officer's area, and an offline install kit runs on government servers. 92% of held-out test questions understood, 4.4 s at the 95th percentile, about $0.003 per question on hosted models (demos on test data; officer pilot next).
+- [Hidden finance logic turned into a governed layer an AI assistant can use](https://www.inclinedplane.com/case-studies/governed-finance-semantic-layer): evidence-first semantic layer for a listed Indian engineering manufacturer; 20 finance metrics with evidence, 4 blocked rather than guessed, 134 audit rules; IncLever audits the layer and answers only inside it.
+- [One lead time across four supply sites](https://www.inclinedplane.com/case-studies/global-lead-time): one governed Power BI model for the same FTSE-listed group; calendar days and one rulebook, about 85% faster refresh, 107 automated checks.
+- [An edible oil producer gets supply and delivery data working as one](https://www.inclinedplane.com/case-studies/fmcg-edible-oil): SAP, distributor and field-force data unified; 27% faster order fulfillment turnaround, 25% better route adherence.
+- [All case studies](https://www.inclinedplane.com/case-studies): 17 delivered projects across manufacturing, FMCG, energy, logistics, retail, pharmaceuticals and the public sector.
 
 ## Industries
 
-- [Industries](https://inclinedplane.com/industries): manufacturing and distribution, FMCG, energy and utilities, logistics and supply chain, retail.
+- [Industries](https://www.inclinedplane.com/industries): manufacturing and distribution, FMCG, energy and utilities, logistics and supply chain, retail.
 
 ## Company
 
-- [About](https://inclinedplane.com/about): story, the meaning of the name, principles ("Engineers, not consultants." "Methodology over heroics."), leadership. Founder and CEO: Keerthana Vayyasi.
-- [Our thesis](https://inclinedplane.com/thesis)
-- [Blog](https://inclinedplane.com/blog): articles by the team.
-- [Resources](https://inclinedplane.com/resources): everything above in one place.
-- [Careers](https://inclinedplane.com/careers)
-- [Contact](https://inclinedplane.com/contact): support@inclinedplane.com
+- [About](https://www.inclinedplane.com/about): story, the meaning of the name, principles ("Engineers, not consultants." "Methodology over heroics."), leadership. Founder and CEO: Keerthana Vayyasi.
+- [Our thesis](https://www.inclinedplane.com/thesis)
+- [Blog](https://www.inclinedplane.com/blog): articles by the team.
+- [Resources](https://www.inclinedplane.com/resources): everything above in one place.
+- [Careers](https://www.inclinedplane.com/careers)
+- [Contact](https://www.inclinedplane.com/contact): support@inclinedplane.com
 
 ## Discovery
 
-- [Sitemap](https://inclinedplane.com/sitemap.xml)
-- [RSS feed](https://inclinedplane.com/rss.xml)
+- [Sitemap](https://www.inclinedplane.com/sitemap.xml)
+- [RSS feed](https://www.inclinedplane.com/rss.xml)
 - [LinkedIn](https://www.linkedin.com/company/inclinedplane)
