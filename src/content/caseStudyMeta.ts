@@ -32,14 +32,28 @@ export interface CaseStudyMeta {
 export const caseStudyMeta: Record<string, CaseStudyMeta> = {
   "erp-unification": {
     id: "erp-unification",
-    title: "One sales view across five ERPs.",
-    steps: ["build"],
-    proposedSteps: ["contextualize"],
-    headline: { value: "20 → 1", label: "Dashboards to one report" },
+    title: "Eight ERPs, fifteen countries, one sales model.",
+    homeSummary:
+      "How we rebuilt a single-ERP Azure platform so 15 operating companies in 15 countries, on 8 different ERP types, feed one canonical sales model. The client named it its highest-impact program at its town hall; Asia, the Americas and new data domains are planned for 2027.",
+    steps: ["build", "contextualize"],
+    headline: { value: "8 → 1", label: "ERP types in one sales model, across 15 countries" },
     secondary: { value: "2–3 wks", label: "To onboard an operating company" },
     region: "EMEA",
     featured: true,
     order: 1,
+  },
+  "gov-ai-pilots-to-product": {
+    id: "gov-ai-pilots-to-product",
+    title: "Three government AI pilots turned into one product officers can check.",
+    homeTitle: "Government AI pilots made into one product.",
+    homeSummary:
+      "How one embedded engineer turned three copy-and-patch pilots into a single conversational analytics product in six weeks, with answers officers can check and data that stays on government servers.",
+    steps: ["build", "contextualize", "enable"],
+    headline: { value: "92%", label: "Questions understood on a held-out test" },
+    secondary: { value: "6 wks", label: "Three pilots to one product" },
+    region: "India",
+    featured: true,
+    order: 2,
   },
   "governed-finance-semantic-layer": {
     id: "governed-finance-semantic-layer",
@@ -52,8 +66,8 @@ export const caseStudyMeta: Record<string, CaseStudyMeta> = {
     headline: { value: "20", label: "Finance metrics, each with evidence" },
     secondary: { value: "134", label: "Audit rules from the layer" },
     region: "India",
-    featured: true,
-    order: 2,
+    // Featured until 2026-12-03, when the government AI case study took the second slot.
+    order: 2.2,
   },
   "global-lead-time": {
     id: "global-lead-time",
@@ -92,7 +106,7 @@ export const caseStudyMeta: Record<string, CaseStudyMeta> = {
     id: "capital-equipment",
     title: "A capital equipment manufacturer lays its data foundation ahead of growth.",
     steps: ["build"],
-    headline: { value: "ERP", label: "Implementation and governance groundwork" },
+    headline: { value: "100%", label: "ERP adoption visible in real time" },
     order: 5,
   },
   "ecom-inventory": {
@@ -114,7 +128,7 @@ export const caseStudyMeta: Record<string, CaseStudyMeta> = {
     id: "pharma-mnc",
     title: "Sales ERP data turned into operational, tactical and strategic views for a pharmaceutical MNC.",
     steps: ["build", "activate"],
-    headline: { value: "3", label: "Decision levels served from one layer" },
+    headline: { value: "Daily", label: "Sales steering, up from monthly reviews" },
     order: 8,
   },
   "energy-audit": {
@@ -128,7 +142,7 @@ export const caseStudyMeta: Record<string, CaseStudyMeta> = {
     id: "solar-bi",
     title: "Project delays and supplier dependencies made visible for a solar infrastructure business.",
     steps: ["build", "activate"],
-    headline: { value: "4", label: "Project functions in one view" },
+    headline: { value: "Hours → mins", label: "Project review preparation" },
     order: 10,
   },
   "ev-battery-predictive": {
@@ -149,14 +163,14 @@ export const caseStudyMeta: Record<string, CaseStudyMeta> = {
     id: "vc-edtech",
     title: "A venture-funded education company gets its first reliable BI foundation.",
     steps: ["build", "activate"],
-    headline: { value: "BI", label: "Foundation from scattered data" },
+    headline: { value: "Weeks → mins", label: "Board and investor reporting" },
     order: 13,
   },
   "cultural-heritage": {
     id: "cultural-heritage",
     title: "Evidence-based planning for cultural sites in the Middle East.",
     steps: ["activate"],
-    headline: { value: "Geo", label: "Population and landmark analysis" },
+    headline: { value: "4", label: "Data layers behind every site decision" },
     region: "Middle East",
     order: 14,
   },

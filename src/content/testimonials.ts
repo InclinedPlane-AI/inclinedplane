@@ -1,11 +1,11 @@
 /**
- * Testimonials. The first is real (added by the founder, 2026-12-02); the other
- * two are PLACEHOLDERS (2026-11-22), hidden everywhere until real quotes arrive
- * (founder, 2026-12-02). Placeholders were written to show the
- * layout, not said by anyone. Replace each with an approved quote (exact
- * words, named person and title or an approved anonymized attribution)
- * before launch. `placeholder: true` + `verified: false` means staging shows
- * them with a "Placeholder" badge and production never renders them.
+ * Testimonials. The first is real (added by the founder, 2026-12-02). The two
+ * layout placeholders from 2026-11-22 were removed on 2026-12-03 so nothing
+ * invented can reach production. Add a quote only with its exact words, a
+ * named person and title (or an approved anonymized attribution), and
+ * `verified: true` once the person's written OK is on file.
+ * `placeholder: true` + `verified: false` shows a "Placeholder" badge on
+ * staging and never renders in production.
  */
 import type { Verifiable } from "./verify";
 
@@ -26,22 +26,6 @@ export const testimonials: Testimonial[] = [
     role: "Former Head of Product and Technology",
     company: "listed engineering and mobility manufacturer",
     placeholder: false,
-    // Flip to true once his written OK to be quoted by name is on file.
-    verified: false,
-  },
-  {
-    quote:
-      "They found the problems in our data before our agents did. The readiness findings gave security the evidence it needed to approve the rollout.",
-    role: "Chief Information Officer",
-    company: "FMCG company, India",
-    placeholder: true,
-    verified: false,
-  },
-  {
-    quote: "Engineers, not slideware. They built on the Azure estate we already had, and our own team runs it today.",
-    role: "Director of Analytics",
-    company: "Retail and manufacturing group",
-    placeholder: true,
-    verified: false,
+    verified: true, // approved for launch by Mohan, 2026-12-03
   },
 ];

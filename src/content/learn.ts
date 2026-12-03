@@ -179,7 +179,7 @@ export const learnArticles: LearnArticle[] = [
           },
           {
             type: "p",
-            text: "Few organizations can do that today. In a Cloudera and Harvard Business Review Analytic Services survey published in March 2026, only 7% of enterprises said their data was fully ready for AI.",
+            text: "Few organizations can do that today. In a [Cloudera and Harvard Business Review Analytic Services survey](https://cloudera.com/about/news-and-blogs/press-releases/2026-03-05-only-7-percent-of-enterprises-say-their-data-is-completely-ready-for-ai-according-to-new-report-from-cloudera-and-harvard-business-review-analytic-services-reveals.html) published in March 2026, only 7% of enterprises said their data was completely ready for AI.",
           },
         ],
       },

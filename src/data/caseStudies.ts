@@ -521,39 +521,42 @@ export const caseStudies: CaseStudy[] = [
     title: "A Schema-Agnostic Sales Platform for a FTSE-Listed Industrial Group",
     industry: "Industrial Manufacturing",
     summary:
-      "For a FTSE-listed UK industrial group with revenue in the billions, we turned a single-ERP Azure platform into one that takes data from any ERP or CRM: 15 more EMEA operating companies onboarded, 80M+ rows per ETL cycle, and 20 dashboards replaced by one report.",
+      "For a FTSE-listed UK industrial group with revenue in the billions, we rebuilt a single-ERP Azure platform so it takes data from any ERP or CRM. 15 EMEA operating companies in 15 countries, on 8 distinct ERP types including three JD Edwards releases, now feed one canonical sales and opportunity model at 80M+ rows per ETL cycle. Asia, the Americas and new data domains are planned for 2027.",
     icon: Globe,
     image: imgErpUnification,
-    stack: "Azure Data Factory, Azure Databricks, Azure Synapse Analytics, Power BI, Azure DevOps",
+    stack: "Azure Data Factory, Azure Databricks, Azure Synapse Analytics, Power BI, Azure DevOps, Azure Key Vault",
     metrics: [
-      { value: "20 → 1", label: "Dashboards to one report" },
-      { value: "15", label: "Operating companies onboarded" },
-      { value: "80M+", label: "Rows per ETL cycle, 3× a day" },
+      { value: "8", label: "Distinct ERP types in one model" },
+      { value: "15", label: "Operating companies, 15 countries" },
+      { value: "80M+", label: "Rows per ETL cycle, 4 cycles a day in production" },
       { value: "2–3", suffix: " wks", label: "To onboard a known ERP" },
     ],
     sections: [
       {
         heading: "Client context",
-        body: "A FTSE-listed UK industrial group with revenue in the billions, operating in 80 to 90 countries through semi-autonomous operating companies, each running whichever ERP was common locally when it was set up.",
+        body: "A FTSE-listed UK industrial group with revenue in the billions, operating in 80 to 90 countries through semi-autonomous operating companies, each running whichever ERP was common locally when it was set up. Our scope: sales and opportunity data for the EMEA division.",
       },
       {
         heading: "The challenge",
         bullets: [
-          "25 to 30 EMEA operating companies on five or more ERP and CRM systems, with no common data layer.",
-          "Regional leaders assembled sales performance from 15 to 20 dashboards, emailed reports and spreadsheets.",
-          "The existing platform was hard-coded to one ERP generation, so 10 to 15 operating companies were invisible to it.",
+          "25 to 30 EMEA operating companies, one per country, on many different ERPs: even JD Edwards came in three releases (8.11, 9.0 and 9.2) that differ from one another.",
+          "The existing platform was hard-coded to one ERP release and one CRM, so operating companies on any other system were invisible to it.",
+          "Sources never built for analytics: no declared keys, document numbers that change through the order lifecycle, and several legal entities in one database.",
+          "Regional leaders assembled sales performance by hand from 15 to 20 dashboards, emailed reports and spreadsheets.",
         ],
       },
       {
         heading: "What we built",
-        body: "A schema-agnostic medallion platform on Azure: one parameterized transformation framework maps any source into a canonical sales and opportunity model, feeding one Power BI report with row-level security.",
+        body: "A schema-agnostic medallion platform on Azure. One parameterized Databricks framework maps every source, whatever the ERP or release, into one canonical sales and opportunity model with the group's business rules built in, feeding a Synapse warehouse and Power BI with row-level security.",
       },
       {
         heading: "Business impact",
         bullets: [
-          "20 reporting surfaces replaced by one report across all EMEA operating companies.",
-          "15 operating companies onboarded; 80M+ rows per ETL cycle, three cycles a day.",
+          "15 operating companies in 15 countries, on 8 distinct ERP types, in one sales model, refreshed four times a day in production.",
+          "80M+ rows per ETL cycle; 15 to 20 reporting surfaces replaced by one governed report.",
           "A new operating company onboards in 2 to 3 weeks on a known ERP, 4 to 6 weeks on a new one.",
+          "Named at the client's town hall as its highest-impact program, for business value and for the load it took off engineering.",
+          "Planned for 2027: operating companies in Asia and the Americas, and new data domains such as supplier and product data.",
         ],
       },
     ],
@@ -624,6 +627,44 @@ export const caseStudies: CaseStudy[] = [
           "Finance logic made explicit and governed, readable by dashboards and AI agents alike.",
           "134 audit rules generated from the layer, each resolving to a named human owner.",
           "Questions an AI can't answer safely are refused and logged, not answered wrong.",
+        ],
+      },
+    ],
+  },
+  {
+    // Source: the delivery team's case study (technical and website
+    // versions, status 18 Nov 2026). Client, departments and product name
+    // withheld, as in the website version.
+    id: "gov-ai-pilots-to-product",
+    number: "17",
+    title: "Government AI Pilots to One Product",
+    industry: "Public Sector",
+    summary:
+      "For an impact consultancy that works with Indian governments, one embedded InclinedPlane engineer turned three copy-and-patch AI pilots into a single conversational analytics product in six weeks: answers officers can check, access limited to each officer's area, and a tested install kit for government servers.",
+    icon: Landmark,
+    image: imgPublicSector,
+    stack: "Python, FastAPI, DuckDB, PostgreSQL, React, Docker, vLLM, self-hosted open-weight models, IncLever answer gate",
+    metrics: [
+      { value: "92%", label: "Questions understood on a held-out test" },
+      { value: "4.4 s", label: "Reply time at the 95th percentile" },
+      { value: "$0.003", label: "Per question on hosted models" },
+      { value: "6 wks", label: "Three pilots to one product" },
+    ],
+    sections: [
+      {
+        heading: "Client context",
+        body: "An impact consultancy that embeds teams in Indian government departments, with a conversational analytics product that lets officers ask questions of their department's data in plain language.",
+      },
+      {
+        heading: "What we built",
+        body: "One shared engine with a small settings folder per department, an answer layer that matches each question to a hand-checked catalogue instead of letting the AI write queries, eight layers of data guardrails, and an offline install kit for government servers.",
+      },
+      {
+        heading: "Business impact",
+        bullets: [
+          "Three separate pilots became one product in six weeks.",
+          "92% of held-out test questions understood correctly; every hand-checked answer matched.",
+          "A new department now takes an estimated 2 to 3 days to set up, against 5 to 7.",
         ],
       },
     ],

@@ -11,6 +11,14 @@ export interface Industry {
   problems: string[];
   steps: StepId[];
   caseStudyIds: string[];
+  /**
+   * Section photo (Mohan, 2026-12-03: industries get quiet photography, case
+   * studies get brand visuals). Files in public/industries/ at 800 and 1600
+   * wide, WebP. All from Unsplash under the Unsplash License (free for
+   * commercial use, no attribution required); `source` keeps the original
+   * page. No people, no visible brand logos. Shown in greyscale.
+   */
+  image: { name: string; alt: string; source: string };
 }
 
 export const industries: Industry[] = [
@@ -26,6 +34,7 @@ export const industries: Industry[] = [
     ],
     steps: ["build", "contextualize", "enable"],
     caseStudyIds: ["erp-unification", "governed-finance-semantic-layer", "global-lead-time", "engine-demand-forecast", "capital-equipment"],
+    image: { name: "manufacturing", alt: "Inside a steel mill: overhead cranes and gantries in warm light", source: "https://unsplash.com/photos/SLIFI67jv5k" },
   },
   {
     id: "fmcg",
@@ -38,6 +47,7 @@ export const industries: Industry[] = [
     ],
     steps: ["build", "activate"],
     caseStudyIds: ["fmcg-edible-oil", "retail-manufacturing-chain"],
+    image: { name: "fmcg", alt: "Bottles moving along a bottling line", source: "https://unsplash.com/photos/Xlc8HG_FB2k" },
   },
   {
     id: "energy",
@@ -50,6 +60,7 @@ export const industries: Industry[] = [
     ],
     steps: ["build", "activate"],
     caseStudyIds: ["energy-audit", "solar-bi"],
+    image: { name: "energy", alt: "Rows of solar panels stretching to the horizon", source: "https://unsplash.com/photos/hYfOeNvDXWg" },
   },
   {
     id: "logistics",
@@ -62,6 +73,7 @@ export const industries: Industry[] = [
     ],
     steps: ["build", "activate"],
     caseStudyIds: ["ecom-inventory", "ev-fleet-scheduling", "ev-battery-predictive"],
+    image: { name: "logistics", alt: "Aerial view of stacked shipping containers at a port", source: "https://unsplash.com/photos/37mW7MvAOvU" },
   },
   {
     id: "retail",
@@ -74,5 +86,12 @@ export const industries: Industry[] = [
     ],
     steps: ["build", "activate"],
     caseStudyIds: ["retail-manufacturing-chain", "ecom-inventory"],
+    image: { name: "retail", alt: "A minimal clothing store with rails, a paper lamp and a brick wall", source: "https://unsplash.com/photos/qDBxfh5Idak" },
   },
 ];
+
+/** srcset helper for an industry photo. */
+export function industryImage(ind: Industry) {
+  const base = `/industries/${ind.image.name}`;
+  return { src: `${base}-1600.webp`, srcSet: `${base}-800.webp 800w, ${base}-1600.webp 1600w`, alt: ind.image.alt };
+}

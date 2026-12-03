@@ -2,10 +2,11 @@
  * Reusable page sections for the revamp, all derived from the founder's
  * homepage language. Pages compose these; avoid one-off restyling.
  */
+import { CaseImage } from "@/components/site/cases/CaseImage";
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { site } from "@/content/site";
-import { proofStats, certifiedPlatforms } from "@/content/stats";
+import { proofStats, certifiedPlatforms, alsoBuildOn } from "@/content/stats";
 import { toolGroups } from "@/content/tools";
 import { caseStudyMeta, type CaseStudyMeta } from "@/content/caseStudyMeta";
 import { caseStudies } from "@/data/caseStudies";
@@ -16,6 +17,7 @@ import { useBooking } from "./booking/BookingProvider";
 import { ArrowIcon, Button, Label, SectionIntro, StepTag, Verified, VerifyBadge, buttonClass } from "./primitives";
 import { cn } from "@/lib/utils";
 import { DemoVideo } from "./products/demoKit";
+import { piqLine, piqVideo } from "@/content/pipelineiq";
 
 /* ------------------------------------------------------------ Page hero */
 
@@ -205,12 +207,21 @@ export function ProofStrip() {
       {partners.length > 0 && (
         <div className="ip-container flex flex-wrap items-center gap-x-3 gap-y-2.5 pt-1 pb-10">
           <span className="ip-label-sm mr-2">Certified and partnered</span>
-          {partners.map((p) => (
-            <span key={p.name} className="rounded-full border border-ip-rule-strong px-3.5 py-[7px] text-[13px] text-ip-body">
-              {p.name}
-            </span>
-          ))}
+          {partners.map((p) =>
+            p.logo ? (
+              <img key={p.name} src={p.logo} alt={`${p.name} partner`} loading="lazy" className="h-7 w-auto max-w-[160px] object-contain sm:h-8" />
+            ) : (
+              <span key={p.name} className="rounded-full border border-ip-rule-strong px-3.5 py-[7px] text-[13px] text-ip-body">
+                {p.name}
+              </span>
+            ),
+          )}
           {partners.some((p) => !p.verified) && <VerifyBadge />}
+          {alsoBuildOn.length > 0 && (
+            <span className="text-[13px] text-ip-muted sm:ml-3">
+              Also delivering on {alsoBuildOn.join(", ")} and more
+            </span>
+          )}
         </div>
       )}
     </section>
@@ -303,6 +314,56 @@ export function CapabilityFeature({
   );
 }
 
+/* ------------------------------------------------------------ PipelineIQ card */
+
+/**
+ * PipelineIQ, paired under the IncLever card on the home page as the other
+ * half of the trust layer: PipelineIQ checks the data arrives, IncLever checks
+ * it's ready for any agent. Mirrors the IncLever card (clip first) but with a
+ * black frame, so IncLever stays the lead product. Its interactive sandbox is
+ * the one demo we run for launch.
+ */
+export function PipelineiqCard({ connector = true }: { connector?: boolean }) {
+  if (!flags.pipelineIQ) return null;
+  return (
+    <div id="pipelineiq" className="flex basis-full flex-col items-start">
+      {connector && (
+        <div className="ml-8 flex items-center gap-4">
+          <div aria-hidden="true" className="h-10 w-0.5 bg-ip-orange" />
+          <p className="m-0 text-[14px] text-ip-body">
+            <span className="font-semibold text-black">The trust layer.</span> IncLever checks the data is ready for any agent. PipelineIQ checks it arrives.
+          </p>
+        </div>
+      )}
+      <div className="flex flex-wrap-reverse items-center gap-x-12 gap-y-8 self-stretch rounded-[14px] border-2 border-black bg-white p-[clamp(24px,3.5vw,44px)]">
+        <div className="flex min-w-0 max-w-[580px] basis-[420px] grow flex-col gap-3">
+          <DemoVideo src={piqVideo.src} poster={piqVideo.poster} title="PipelineIQ portal" tag={piqVideo.tag} label={piqVideo.label} aspect={piqVideo.aspect} />
+          <p className="m-0 text-[14px] text-ip-body">{piqVideo.caption}</p>
+        </div>
+        <div className="basis-[380px] grow">
+          <p className="ip-label m-0 mb-3.5 flex flex-wrap items-center gap-2">
+            <span className="rounded bg-black px-2 py-1 font-semibold !text-white">Our monitoring product</span>
+            Keeps watch under Build
+          </p>
+          <h3 className="m-0 text-[clamp(30px,3.4vw,44px)] font-semibold leading-[1.05] tracking-[-0.025em]">PipelineIQ</h3>
+          <p className="mt-2.5 mb-0 text-[20px] font-medium leading-[1.4]">{piqLine}</p>
+          <p className="mt-4 mb-0 text-[16px] leading-[1.6] text-ip-body">
+            Read-only monitoring, alerting and ETL debugging that turns hundreds of pipeline failures into a handful of root causes. It installs nothing and writes nothing.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link to="/products/pipelineiq#demo" className={buttonClass("secondary", "md", "px-[22px] py-3.5 text-base")}>
+              Try the interactive demo
+            </Link>
+            <Link to="/products/pipelineiq" className="ip-link text-base">
+              How PipelineIQ works
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------ IncLever card */
 
 export function IncleverCard({ connector = true }: { connector?: boolean }) {
@@ -331,7 +392,7 @@ export function IncleverCard({ connector = true }: { connector?: boolean }) {
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link to="/products/inclever#demo" className={buttonClass("primary", "md", "px-[22px] py-3.5 text-base")}>
-              Try the interactive demo
+              See the demo
             </Link>
             <Link to="/products/inclever" className="ip-link text-base">
               How IncLever works
@@ -356,7 +417,7 @@ export function IncleverDemoFrame() {
         tag="Demo data · sample data"
         label="Short clip of the IncLever demo: an audit run, the problems it found, and AI questions being checked"
       />
-      <p className="m-0 text-[14px] text-ip-body">Interactive demo, about 5 minutes, sample data, nothing to install.</p>
+      <p className="m-0 text-[14px] text-ip-body">A short clip from the IncLever demo, on sample data. Ask us for a live walkthrough.</p>
     </>
   );
 }
@@ -426,8 +487,17 @@ export function CaseStudyCard({ id, size = "default" }: { id: string; size?: "de
       className={cn(
         "group relative flex flex-col gap-[18px] rounded-xl border border-ip-rule-strong border-t-4 border-t-ip-orange bg-white transition-[border-color] duration-200 hover:border-black hover:border-t-ip-orange",
         size === "feature" ? "p-[clamp(24px,3vw,40px)]" : "p-[clamp(22px,2.6vw,32px)]",
+        "overflow-hidden",
       )}
     >
+      <div
+        className={cn(
+          "aspect-[16/7] overflow-hidden",
+          size === "feature" ? "-mx-[clamp(24px,3vw,40px)] -mt-[clamp(24px,3vw,40px)]" : "-mx-[clamp(22px,2.6vw,32px)] -mt-[clamp(22px,2.6vw,32px)]",
+        )}
+      >
+        <CaseImage id={id} steps={meta.steps} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" hover />
+      </div>
       <div className="ip-label-sm">
         {cs.industry}
         {meta.region ? `, ${meta.region}` : ""}

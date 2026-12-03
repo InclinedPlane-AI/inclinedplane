@@ -5,6 +5,7 @@
  * Stories come from src/data/caseStudyDetails.ts; tags and titles from
  * src/content/caseStudyMeta.ts.
  */
+import { CaseImage } from "@/components/site/cases/CaseImage";
 import { capabilityById } from "@/content/capabilities";
 import { SHOW_UNVERIFIED } from "@/content/verify";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -57,6 +58,15 @@ const CaseStudyDetailPage = () => {
           )}
         </div>
       </section>
+
+      {/* Case study image: photo, or the brand visual when there is none */}
+      <div className="bg-white">
+        <div className="ip-container pt-[clamp(24px,3vw,40px)]">
+          <div className="aspect-[16/9] overflow-hidden rounded-xl sm:aspect-[16/6] lg:aspect-[16/5]">
+            <CaseImage id={entry.id} steps={meta.steps} sizes="(min-width: 1280px) 1200px, 100vw" eager />
+          </div>
+        </div>
+      </div>
 
       {/* Key results + meta */}
       <section aria-label="Key results" className="border-b border-ip-rule bg-white">

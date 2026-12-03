@@ -129,7 +129,8 @@ when she must (logging in, accepting an invitation).
   blog posts). Pages are in `src/pages/`; shared pieces in
   `src/components/site/`. Find the exact text with a search before editing.
 - Keep the design system: brand colours, Google Sans Flex, thin rules, no
-  stock photos or icon packs. If she wants something outside it, do it, and
+  icon packs. Photos only in the approved style (greyscale Unsplash photos on
+  industries and case studies, no people or logos; see PROGRESS.md §3). If she wants something outside it, do it, and
   note the departure for Mohan.
 - **Images she sends:** keep originals out of the repo if they show a client
   or anything confidential; resize/compress for the web; put them in

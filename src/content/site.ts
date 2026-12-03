@@ -10,6 +10,17 @@ export const site = {
   email: "support@inclinedplane.com",
   linkedin: "https://www.linkedin.com/company/inclinedplane",
 
+  /**
+   * Footer "Ask AI about us" links (ChatGPT, Claude, Perplexity, Google AI
+   * Mode). The prompt names the domain so each assistant reads the live site
+   * (and /llms.txt) rather than guessing. Keep it under ~300 characters.
+   */
+  aiSummary: {
+    label: "Ask AI about us",
+    prompt:
+      "Summarise what InclinedPlane (inclinedplane.com) does for enterprises: its data engineering, context engineering and AI readiness services, its IncLever and PipelineIQ products, who it is best suited for, and how its free AI Data Readiness Review works.",
+  },
+
   // Founder-confirmed (brief §3.1)
   tagline: "Data Engineered. Intelligence Deployed.",
   headline: "Modernizing Enterprise Data Foundations for the AI Era.",
@@ -27,7 +38,7 @@ export const site = {
 
   /** Plain "what we do" statement for people and AI assistants (brief §11.5). */
   whatWeDo:
-    "InclinedPlane is a data engineering and AI readiness firm. We modernize enterprise data platforms on Microsoft Azure and Fabric, Databricks, AWS and Snowflake, then make the data trusted, contextualized and ready for AI agents. We work with CIOs, CDOs and heads of data at mid-to-large enterprises in the US, UK and Europe, from a delivery base in Bengaluru, India.",
+    "InclinedPlane is a data engineering and AI readiness firm. We modernize enterprise data platforms on Microsoft Azure and Fabric, Databricks, AWS and Snowflake, then make the data trusted, contextualized and ready for AI agents. We work with CIOs, CDOs and heads of data at mid-to-large enterprises in the US, the UK, Europe, the Middle East and Singapore, from a delivery base in Bengaluru, India.",
 
   cta: {
     primary: "Book an AI readiness review",
@@ -61,20 +72,19 @@ export const site = {
     photo: "/media/keerthana-headshot.jpg",
     credentials: {
       text: "Leads platform modernizations for Fortune 500 companies. Databricks and Microsoft Fabric certified.",
-      verified: false,
+      verified: true, // founder's own wording, confirmed by Mohan 2026-12-03
     },
     /**
-     * The founder's own DRAFT, verbatim from her homepage. It still uses banned
-     * words ("unlock", "empower", "harness the full potential") and is being
-     * rewritten by her (brief §4.1, open item). Never replace it with words
-     * she didn't write; hidden in production until verified.
+     * Written for the founder on 2026-12-03 at Mohan's request, replacing her
+     * homepage draft (which used the banned "unlock", "empower", "harness the
+     * full potential"). Keerthana can reword it freely; keep it in her voice.
      */
     quote: {
       text: [
-        "We’re excited about the possibilities the agentic enterprise will unlock.",
-        "We’re committed to building the right data foundations that empower our clients to harness the full potential of this new era.",
+        "Everyone wants AI agents. Very few have data an agent can be trusted with.",
+        "That’s the work we do. We get the foundations, the context and the controls right first, so when your AI answers, you can stand behind it.",
       ],
-      verified: false,
+      verified: true,
     },
   },
 } as const;
@@ -200,15 +210,15 @@ export const legalNav: NavItem[] = [
  */
 export const recentResults: { label: string; figure: string; line: string; caseStudyId: string }[] = [
   {
-    label: "EMEA industrial manufacturer",
-    figure: "20 dashboards → 1 report",
-    line: "One sales view across 25 to 30 companies on 5+ ERPs.",
+    label: "FTSE-listed industrial group, EMEA",
+    figure: "8 ERPs, 15 countries, 1 model",
+    line: "15 operating companies on 8 different ERP types in one sales model, refreshed four times a day.",
     caseStudyId: "erp-unification",
   },
   {
-    label: "Manufacturer, finance",
-    figure: "Finance AI that won't guess",
-    line: "An AI agent answers from governed metrics, or says why it can't.",
-    caseStudyId: "governed-finance-semantic-layer",
+    label: "Government AI, India",
+    figure: "3 pilots → 1 product",
+    line: "Answers officers can check, on data that stays on government servers.",
+    caseStudyId: "gov-ai-pilots-to-product",
   },
 ];

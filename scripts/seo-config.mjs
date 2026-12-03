@@ -342,7 +342,7 @@ const staticRoutes = [
       "We engineer and modernize enterprise data platforms on the stack you already have, then make them trusted, contextualized and ready for AI agents.",
     titleTemplate: "raw", // homepage uses title verbatim, no " | InclinedPlane" suffix
     noscriptSummary:
-      "InclinedPlane is a data engineering and AI readiness firm. We modernize enterprise data platforms on Microsoft Azure and Fabric, Databricks, AWS and Snowflake, then make the data trusted, contextualized and ready for AI agents. Four capabilities on one path: Data Engineering and Governance (Build), Enterprise Context Engineering (Contextualize), AI and Agent Readiness (Enable, accelerated by IncLever) and Agentic Analytics and BI (Activate). We work with CIOs, CDOs and heads of data at mid-to-large enterprises in the US, UK and Europe. Start with a 45-minute AI Data Readiness Assessment.",
+      "InclinedPlane is a data engineering and AI readiness firm. We modernize enterprise data platforms on Microsoft Azure and Fabric, Databricks, AWS and Snowflake, then make the data trusted, contextualized and ready for AI agents. Four capabilities on one path: Data Engineering and Governance (Build), Enterprise Context Engineering (Contextualize), AI and Agent Readiness (Enable, accelerated by IncLever) and Agentic Analytics and BI (Activate). We work with CIOs, CDOs and heads of data at mid-to-large enterprises in the US, the UK, Europe, the Middle East and Singapore. Start with a 45-minute AI Data Readiness Assessment.",
     pageJsonLd: [
       {
         "@context": "https://schema.org",
@@ -527,7 +527,7 @@ const staticRoutes = [
     description:
       "Data platforms, multi-ERP models, BI and forecasting for manufacturing, FMCG, energy, logistics and retail, filterable by capability and industry.",
     noscriptSummary:
-      "InclinedPlane case studies: 16 anonymized engagements across manufacturing, FMCG, energy, logistics, retail and other sectors. Featured: a schema-agnostic Azure platform for a FTSE-listed UK industrial group that onboarded 15 more EMEA operating companies on five-plus ERPs, processes 80 million rows or more per ETL cycle and replaced 20 dashboards with one report; and a governed finance semantic layer for a listed Indian engineering manufacturer, with 20 evidence-backed metrics and 134 audit rules, audited by IncLever so an AI assistant answers only inside it. Each case study covers the opportunity, the solution and measured impact.",
+      "InclinedPlane case studies: 17 anonymized engagements across manufacturing, FMCG, energy, logistics, retail, pharmaceuticals and the public sector. Featured: a schema-agnostic Azure platform for a FTSE-listed UK industrial group that brought 15 EMEA operating companies in 15 countries, on 8 distinct ERP types including three JD Edwards releases, into one canonical sales model at 80 million rows or more per ETL cycle; and three government AI pilots turned into one conversational analytics product officers can check, built in six weeks with IncLever's answer gate. Each case study covers the opportunity, the solution and measured impact.",
     pageJsonLd: [
       {
         "@context": "https://schema.org",

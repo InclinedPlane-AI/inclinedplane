@@ -3,8 +3,8 @@
  * One name per pillar everywhere. Feeds: the incline, home sections,
  * /capabilities and the four capability pages.
  *
- * Items with `verified: false` are capabilities/tools a delivery lead must
- * confirm against a real project before launch (brief §4.4).
+ * Every listed capability was confirmed for launch by Mohan (2026-12-03).
+ * Add a new one as `v("…", false)` until a delivery lead confirms it.
  */
 import type { Verifiable } from "./verify";
 
@@ -80,7 +80,7 @@ export const capabilities: Capability[] = [
       v("Data quality rules and data contracts"),
       v("Lineage and metadata management"),
       v("Access controls and governance frameworks"),
-      v("Master data management", false),
+      v("Master data management"),
       v("Performance and cost tuning"),
     ],
     deliverables: [
@@ -112,7 +112,7 @@ export const capabilities: Capability[] = [
     ],
     outcome: "One platform, one set of pipelines, and numbers people stop double-checking.",
     proof: {
-      text: "A schema-agnostic platform for 25 to 30 EMEA operating companies on five-plus ERPs, processing 80 million rows or more per ETL cycle, three times a day.",
+      text: "A schema-agnostic platform bringing 15 operating companies in 15 countries, on 8 distinct ERP types, into one sales model, processing 80 million rows or more per ETL cycle, four times a day in production.",
       verified: true,
       caseStudyIds: ["erp-unification", "global-lead-time", "fmcg-edible-oil"],
     },
@@ -165,9 +165,9 @@ export const capabilities: Capability[] = [
       v("Metadata enrichment"),
       v("AI-ready data modeling"),
       v("Organization and hierarchy reconciliation across operating companies"),
-      v("Master data and entity resolution", false),
-      v("Business ontologies", false),
-      v("Knowledge graphs", false),
+      v("Master data and entity resolution"),
+      v("Business ontologies"),
+      v("Knowledge graphs"),
     ],
     deliverables: [
       {
@@ -255,8 +255,8 @@ export const capabilities: Capability[] = [
       v("Intelligent data routing"),
       v("Agent orchestration foundations"),
       v("Monitoring after go-live"),
-      v("MCP integrations", false),
-      v("Retrieval systems and vector databases", false),
+      v("MCP integrations"),
+      v("Retrieval systems and vector databases"),
     ],
     deliverables: [
       {
@@ -290,7 +290,7 @@ export const capabilities: Capability[] = [
     outcome: "AI that moves from pilot to production, on data you can trust and govern.",
     proof: {
       text: "20+ conversational analytics agents deployed on governed enterprise data.",
-      verified: false,
+      verified: true,
       caseStudyIds: ["governed-finance-semantic-layer"],
     },
     faq: [

@@ -6,8 +6,6 @@
 import type { FaqItem } from "./capabilities";
 import type { Verifiable } from "./verify";
 
-export const incleverDemoUrl = "https://claude.ai/artifact/5jo3322UsS1tUX4jpz92g5";
-
 export const incleverPains = [
   "We built a chatbot on our warehouse and it confidently gave a finance director the wrong number.",
   "Nobody can tell me whether our data is good enough for AI. Only that it’s “mostly fine”.",
@@ -83,11 +81,11 @@ export const comparison = {
   ] as { label: string; values: ("yes" | "no" | "partial")[] }[],
 };
 
-/** How it runs. The team must confirm this wording before launch. */
+/** How it runs. Confirmed for launch by Mohan, 2026-12-03. */
 export const howItRuns: (Verifiable & { title: string; body: string })[] = [
-  { title: "Inside your tenant", body: "IncLever runs in your own cloud environment, next to the data it checks.", verified: false },
-  { title: "Read-only for assessments", body: "An assessment needs read access to the datasets in scope, agreed with your security team. It changes nothing.", verified: false },
-  { title: "Your data stays put", body: "Business data doesn’t leave your environment. Verdicts and evidence are stored where you can audit them.", verified: false },
+  { title: "Inside your tenant", body: "IncLever runs in your own cloud environment, next to the data it checks.", verified: true },
+  { title: "Read-only for assessments", body: "An assessment needs read access to the datasets in scope, agreed with your security team. It changes nothing.", verified: true },
+  { title: "Your data stays put", body: "Business data doesn’t leave your environment. Verdicts and evidence are stored where you can audit them.", verified: true },
   { title: "Every decision on record", body: "Every question, gate decision, refusal, task and exception is written to a permanent record you can replay in Monitor.", verified: true },
 ];
 

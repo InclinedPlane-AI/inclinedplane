@@ -1,6 +1,6 @@
 /**
- * Proposed content blocks (brief §3.3). Each needs founder sign-off before
- * launch. Turn a block off here and every page that uses it drops it.
+ * Content blocks (brief §3.3). All five signed off for launch (Mohan,
+ * 2026-12-03). Turn a block off here and every page that uses it drops it.
  * Listed in DESIGN_NOTES.md §4.
  */
 export const flags = {
@@ -10,7 +10,7 @@ export const flags = {
   twoTierAssessment: true,
   /** "Keep it ready" managed readiness operations after go-live */
   runService: true,
-  /** PipelineIQ shown alongside IncLever as the trust layer, incl. the Solutions menu (owner's call 2026-11-22; founder sign-off pending) */
+  /** PipelineIQ shown alongside IncLever as the trust layer, incl. the Solutions menu (signed off 2026-12-03) */
   pipelineIQ: true,
   /** Manufacturing and distribution first on Industries */
   leadVertical: true,

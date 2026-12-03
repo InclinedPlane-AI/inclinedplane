@@ -7,7 +7,7 @@
 import { Link } from "react-router-dom";
 import { capabilityById } from "@/content/capabilities";
 import { flags } from "@/content/flags";
-import { industries, type Industry } from "@/content/industries";
+import { industries, industryImage, type Industry } from "@/content/industries";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Label } from "@/components/site/primitives";
 import {
@@ -32,6 +32,17 @@ function IndustrySection({ ind, lead }: { ind: Industry; lead: boolean }) {
       )}
     >
       <div className="ip-container ip-section grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <figure className="m-0 overflow-hidden rounded-xl lg:col-span-2 aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/8]">
+          <img
+            {...industryImage(ind)}
+            sizes="(min-width: 1280px) 1200px, 100vw"
+            width={1600}
+            height={1000}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover grayscale contrast-[1.05]"
+          />
+        </figure>
         <div>
           <Label dot={lead} className="mb-4">
             {lead ? "Where we start" : "Industry"}

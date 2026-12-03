@@ -81,6 +81,7 @@ Last updated: 2026-11-22 (session 3)
 - **Name spelling:** "IncLever" (capital L) per the brief, everywhere.
 - **Founder edits (2026-11-27):** Keerthana changes the site herself through Claude Code ("Keerthana mode", `docs/revamp/FOUNDER_MODE.md`, command `/keerthana`): her own branch, local preview, a PR into `revamp` per batch with a plain-English change list. Her PRs don't update this file. Replaces the review-rounds process (PR #23 closed; its one change, the confirmed Contact addresses, is PR #26).
 - **Theme:** light only (founder decision). Dark surfaces only for deliberate moments.
+- **Imagery (Mohan, 2026-12-03; departs from the brief's "no stock photos"):** industries and case studies get quiet photography from Unsplash (free Unsplash License only, never Unsplash+), shown in greyscale, with no people, no visible logos and nothing that identifies a client or a specific place. Files are WebP in `public/industries/` and `public/case-studies/` (800 and 1600 wide); each entry keeps its Unsplash `source` URL. Case studies without a photo fall back to a brand-made visual (`CaseVisual`: the tile pattern with the four-step incline, lit for the capabilities shown).
 - **Chat widget:** removed (rationale drops the placeholder chatbot).
 - **Unverified claims:** wrapped with `verified: false` in content files. Staging
   (`VITE_SITE_ENV=staging`) shows a "Verify before launch" badge; production
@@ -204,29 +205,30 @@ Legend: [x] done · [~] in progress · [ ] not started
 ### Phase 4: QA
 - [x] `VITE_SITE_ENV=staging npm run build`: **46 ok, 0 warn, 0 failed**; all routes have `<noscript>`; sitemap 42 URLs; RSS 7
 - [x] Production-mode check: no verify badges, unverified stats hidden, one h1 per page, no runtime errors
-- [ ] Forms tested end to end on staging (assessment form, contact, demo request, referral)
+- [x] Forms tested end to end on staging (assessment form, contact, demo request, referral): confirmed by Mohan 2026-12-03
 - [ ] Full anti-slop pass by a human reviewer on staging
 - [x] Responsive pass (2026-11-22): every route audited at 320/375/414/768/1024 for horizontal overflow (0 remaining), tap targets (≥40px or enlarged invisible hit areas), and iOS input zoom (form text 16px on phones). Phones get a compact header with a Book button, a full-screen booking dialog and a taller calendar.
 - [ ] Lighthouse + accessibility pass; code-split routes with React.lazy (check prerender still waits for content)
 
 ## 6b. Open content items for the team (all badged on staging, hidden in production)
 
-- Founder review of the checklist PDF (`src/content/checklist.json`, draft v0.1).
-- Proof strip figures, certified/partner list, founder credentials. (~~"Offices in the United States and India"~~ confirmed 2026-11-22.)
-- Founder quote: her draft is shown verbatim (uses banned words); she's rewriting it. Headshot + team photos (December shoot). Should Mohan Gowda T appear in the delivery bench?
-- Capabilities to verify: MDM, ontologies, knowledge graphs, MCP, vector DBs; every tool in `src/content/tools.ts` is `verified: false`.
+- ~~Founder review of the checklist PDF~~: v1.0 signed off 2026-12-03, PDF rebuilt.
+- ~~Proof strip~~: all five locked for launch 2026-12-03 (20+ agents; 500+ TB and 500+ dashboards rounded down from 550+/600+; 40+ countries; "new operating company onboarded in 2 to 6 wks", relabelled to match the EMEA case study). Replace with audited totals later. ~~Partner list~~ (Databricks, Microsoft, Anthropic; AWS, Snowflake, dbt as "also delivering on"; ISO 27001 removed for now) and ~~founder credentials~~ confirmed. Client regions now read US, UK, Europe, Middle East and Singapore (site, About, llms.txt, SEO).
+- ~~Founder quote~~: new quote written at Mohan's request 2026-12-03 (her draft used banned words); Keerthana may reword it. Headshot + team photos (December shoot). Should Mohan Gowda T appear in the delivery bench?
+- ~~Capabilities and tools to verify~~: all capability items and the 31-tool table confirmed by Mohan 2026-12-03. Partner dots only on Azure, Databricks, Fabric and Claude.
+- **Partner logos:** the strip supports a `logo` per partner (`src/content/stats.ts`, files in `public/partners/`). Waiting on the official partner badges (Microsoft partner badge from Partner Center, Databricks and Anthropic from their partner programmes); until then the names show as pills.
 - ~~A Contextualize/Enable case study~~: the governed finance semantic layer (session 3) now backs both, and the Contextualize proof line. The EMEA platform keeps Contextualize as a proposed tag.
 - **New case study figures** come from the delivery teams' documents (EMEA platform write-up and "Case Studies – Detailed", Nov 2026). The old EMEA page said "~100M rows a day"; the new write-up says 80M+ rows per ETL cycle, three cycles a day, and that figure is now used everywhere. Delivery leads should confirm.
-- Case study headline values that are labels, not results (capital-equipment, vc-edtech, cultural-heritage, pharma-mnc, solar-bi): need measured figures from delivery leads.
-- Learn articles cite Cognizant, Gartner (D&A Summit 2026) and Cloudera/HBR figures from the brief: add source links or remove.
-- IncLever "how it runs" wording (in tenant, read-only); external demo link (claude.ai artifact) must be public.
-- PipelineIQ status line, "368 raw alerts" metric, first-deployment findings: confirm OK to publish.
+- Case study headlines (capital-equipment, vc-edtech, cultural-heritage, pharma-mnc, solar-bi) now state a result taken from each study's own Impact section (2026-12-03); swap in measured figures from delivery leads later.
+- ~~Learn articles~~: the one remaining figure (Cloudera/HBR 7%) now links its source and uses its exact wording (2026-12-03).
+- ~~IncLever "how it runs"~~ confirmed 2026-12-03. The external interactive demo link is removed for launch: the hero asks for a live demo and the clip stays.
+- ~~PipelineIQ status line and "368 raw alerts"~~ confirmed 2026-12-03.
 - Careers: "Remote-first" wording vs the Bengaluru delivery base; careers email; hiring timing.
-- Proposed blocks in `src/content/flags.ts` need founder sign-off (all on for staging).
-- **Insights figures** (`src/content/insights.ts`): 29 sourced figures, all `verified: false`. Open each `url` (and `primaryUrl` where given) and set `verified: true`. Until then production shows the page without figures. Gartner's "two-thirds" may be 63% on gartner.com.
-- **PipelineIQ in the Solutions menu:** owner's call, founder sign-off pending.
+- ~~Proposed blocks in `src/content/flags.ts`~~: all five signed off 2026-12-03.
+- ~~**Insights figures**~~ (`src/content/insights.ts`): re-checked against every source page 2026-12-03; 28 verified (22 with wording corrected to match the source), the undated Gartner $12.9M figure dropped. gartner.com and snowflake.com block automated checks, so those figures rest on the secondary report.
+- ~~**PipelineIQ in the Solutions menu**~~: signed off 2026-12-03.
 - **Client logos** (`src/content/clients.ts`, files in `public/clients/`): 12 logos. Seven from the companies' own sites (Revlon, Rotimatic, Duroflex, Cocoblu, Kanoria/KCIL, Tarasafe, Masoom); five supplied by Mohan's team on 2026-11-22 (Arenco, Global Development Initiative (GDi), VSM Software, Noble Bioresources, Examly). Supplied files were traced to single-colour SVG silhouettes; GDi's magenta 'G' keeps a knockout gap. Arenco's logo replaced the Golden Sands mark (same client, parent brand). The first VSM file was the wrong company and was replaced the same day. GDi = Global Development Initiative (confirmed by Mohan's team, 2026-11-22). Permission for all 12 confirmed by Mohan's team (2026-11-22): `verified: true`, shown in production.
-- **Testimonials** (`src/content/testimonials.ts`): all three are PLACEHOLDERS written for layout. Replace with approved quotes before launch (hidden in production until then).
+- ~~**Testimonials**~~ (`src/content/testimonials.ts`): Sachin Vasanth Shenoy's quote approved 2026-12-03; the two layout placeholders were removed.
 
 ## 6c. Known technical notes
 
@@ -258,3 +260,13 @@ Legend: [x] done · [~] in progress · [ ] not started
 | 2026-11-22 | PR #20 | Case studies: EMEA platform rewritten, governed finance semantic layer (IncLever) and lead time report added; new featured pair as wide panels |
 | 2026-11-22 | PR #21 | Product pages: PipelineIQ and IncLever rebuilt as stories with interactive chapters; PipelineIQ demo clip on product and Solutions pages |
 | 2026-11-23 | PR #22 | Merge `main` into `revamp`: keeps PR #10's `ubuntu-24.04` pin in `deploy.yml`, so the launch PR doesn't undo it |
+| 2026-12-03 | content/launch-verification | Launch verification: 28 insights figures re-checked and verified (22 reworded to match sources, 1 dropped); partners set to Databricks, Microsoft, Anthropic (ISO and Snowflake Partner removed); founder quote, credentials, Sachin's testimonial and 40+ countries approved; placeholder testimonials removed. |
+| 2026-12-03 | content/launch-verification | Go-live pass: homepage numbers locked, IncLever and PipelineIQ claims confirmed, IncLever external demo link removed, checklist v1.0 + PDF rebuilt, five case study headlines restated from their Impact sections, Learn citation linked, flags signed off, client regions extended. Only capability items and the tools table remain unverified; the About delivery bench stays a staging-only placeholder. |
+| 2026-12-03 | content/launch-verification | Home: PipelineIQ card under the IncLever card ("the trust layer"), with its portal clip and a link to the interactive sandbox, the one live demo for launch. Gated by `flags.pipelineIQ`. |
+| 2026-12-03 | content/launch-verification | Capability items and tools table confirmed: no unverified content left (the About delivery bench stays a staging-only placeholder). Partner strip ready for logo files. |
+| 2026-12-03 | content/launch-verification | Footer: "Ask AI about us" links (ChatGPT, Claude, Perplexity, Google AI Mode) that open each assistant with a prompt about InclinedPlane; prompt in `site.aiSummary` (`src/content/site.ts`), marks from Simple Icons (CC0). |
+| 2026-12-03 | content/launch-verification | New case study `gov-ai-pilots-to-product` (government AI pilots to one product; Build, Contextualize, Enable) from the delivery team's technical and website write-ups, anonymised like the website version. Featured second on home and /case-studies; the governed finance case study steps out of the featured pair (order 2.2). llms.txt updated (17 case studies). |
+| 2026-12-03 | content/launch-verification | EMEA multi-ERP case study (`erp-unification`) rewritten with technical depth: JD Edwards 8.11/9.0/9.2 differences, inferred keys, watermarks, lifecycle phases, inter-company rules (new "Under the hood" section), town-hall recognition, and a "What's next" section (supplier and product data; Asia and the Americas). Headline moves from "20 → 1 dashboards" to "Eight ERPs, fifteen countries, one sales model" (8 distinct ERP types across 15 operating companies, one per country, more continents to come; Mohan, 2026-12-03); tagged Build + Contextualize. Home hero "Recent results" now shows the EMEA and government AI case studies. Section id type widened for the two new sections. |
+| 2026-12-03 | content/launch-verification | EMEA case study facts confirmed by Mohan: town-hall recognition stays; 4 refreshes a day in production, 1 a day in dev/test/pre-prod; JD Edwards details stay; 15 is the total on the platform (old "10 to 15 invisible" line removed); Asia, the Americas and supplier, product and other domains planned for 2027. |
+| 2026-12-03 | content/launch-verification | Imagery: greyscale Unsplash photos for the five industries (on /industries and the home industries cards, colour on hover) and brand-made `CaseVisual` art on case study cards and a banner on each case study page. Departure from the brief's "no stock photos" approved by Mohan. |
+| 2026-12-03 | content/launch-verification | Case study photos: one greyscale Unsplash photo per case study (17, `src/content/caseStudyImages.ts`, files in `public/case-studies/`), on cards (colour on hover) and as the banner on each case study page; `CaseImage` falls back to the brand visual when a study has no photo. Each checked for people, logos, readable text and recognisable places. Licence taken from Unsplash's "Free Photo" label (Unsplash+ excluded); spot-check a few source pages in a browser before launch. |

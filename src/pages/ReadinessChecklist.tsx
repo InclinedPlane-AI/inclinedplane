@@ -3,7 +3,7 @@
  * exist only as a dialog). All sixteen checks are in the HTML; ticking them
  * gives a live score against the checklist's own scoring bands. The PDF
  * download uses the same form as the dialog (work email → Formspree → PDF).
- * Content: src/content/checklist.json (draft v0.1, founder reviewing).
+ * Content: src/content/checklist.json (v1.0, signed off 2026-12-03).
  */
 import { useState } from "react";
 import checklist from "@/content/checklist.json";

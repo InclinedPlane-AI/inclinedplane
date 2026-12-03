@@ -9,7 +9,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { recentResults, site } from "@/content/site";
 import { capabilityById } from "@/content/capabilities";
-import { industries } from "@/content/industries";
+import { industries, industryImage } from "@/content/industries";
 import { flags } from "@/content/flags";
 import { SHOW_UNVERIFIED } from "@/content/verify";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -23,6 +23,7 @@ import {
   CtaBand,
   FinalCta,
   IncleverCard,
+  PipelineiqCard,
   ProofStrip,
   Reassure,
   ToolsTable,
@@ -70,7 +71,7 @@ const Index = () => {
           </div>
         </div>
         {/* Recent results: neutral (no orange) so the assessment button stays the main action */}
-        <div className="ip-container pb-8">
+        <div className="ip-container pb-[clamp(40px,6vw,104px)]">
           <div
             role="region"
             aria-label="Recent results"
@@ -139,6 +140,7 @@ const Index = () => {
           </div>
         )}
         <IncleverCard />
+        <PipelineiqCard />
       </CapabilityFeature>
 
       <CtaBand source="mid-home" />
@@ -188,7 +190,7 @@ const Index = () => {
       <section id="work" className="bg-white">
         <div className="ip-container ip-section">
           <SectionIntro label="Case studies" title="Proven at enterprise scale.">
-            <p className="m-0">A multi-ERP platform for a FTSE-listed group, and a governed finance layer an AI assistant can use. Client names withheld.</p>
+            <p className="m-0">A multi-ERP platform for a FTSE-listed group, and government AI pilots turned into one product officers can check. Client names withheld.</p>
           </SectionIntro>
           <div className="flex flex-col gap-6">
             {featuredCaseStudyIds().map((id) => (
@@ -219,6 +221,18 @@ const Index = () => {
                 to={`/industries#${ind.id}`}
                 className="group flex flex-col gap-2.5 border-b border-ip-rule-strong py-7 pr-6 no-underline text-black"
               >
+                <span className="mb-3 block aspect-[4/3] overflow-hidden rounded-lg">
+                  <img
+                    {...industryImage(ind)}
+                    alt=""
+                    sizes="(min-width: 1024px) 240px, (min-width: 640px) 50vw, 100vw"
+                    width={800}
+                    height={500}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover grayscale contrast-[1.05] transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0"
+                  />
+                </span>
                 <span className="text-[22px] font-semibold leading-[1.2] group-hover:underline underline-offset-4 decoration-1">{ind.name}</span>
                 <span className="text-[16px] leading-[1.55] text-ip-body">{ind.short}</span>
               </Link>

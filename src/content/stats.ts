@@ -15,31 +15,50 @@ export const proofStats: Stat[] = [
   {
     value: "20+",
     label: "Conversational analytics agents deployed",
-    source: "Delivery count across client engagements",
-    verified: false,
+    source: "Delivery count across client engagements (locked by Mohan, 2026-12-03)",
+    verified: true,
   },
-  { value: "550+ TB", label: "Data under management", source: "Sum across managed platforms", verified: false },
-  { value: "600+", label: "Dashboards in production", source: "Client BI estates we built or run", verified: false },
-  { value: "40+", label: "Countries served", source: "Countries covered by delivered platforms", verified: false },
+  // Rounded down to conservative floors for launch (Mohan, 2026-12-03); replace with audited totals later.
+  { value: "500+ TB", label: "Data under management", source: "Sum across managed platforms", verified: true },
+  { value: "500+", label: "Dashboards in production", source: "Client BI estates we built or run", verified: true },
+  {
+    value: "40+",
+    label: "Countries served",
+    source: "Delivered platforms span the Middle East (incl. Dubai), Europe, the UK, the US and Singapore (Mohan, 2026-12-03)",
+    verified: true,
+  },
   {
     value: "2 to 6 wks",
-    label: "New ERP onboarded in",
-    source: "EMEA multi-ERP platform case study",
-    verified: false,
+    label: "New operating company onboarded in",
+    source: "EMEA multi-ERP platform case study: 2 to 3 weeks on a known ERP, 4 to 6 on a new ERP type",
+    verified: true,
   },
 ];
 
 export interface Partner extends Verifiable {
   name: string;
+  /**
+   * Official partner badge or logo, served from public/partners/ (SVG
+   * preferred, or a PNG at least 96px tall). Use the file each partner
+   * programme issues (Microsoft requires its partner badge, not the corporate
+   * logo). When unset, the strip shows the name as a text pill.
+   */
+  logo?: string;
 }
 
-/** "Certified and partnered" strip. Show only verified partnerships/certifications. */
+/**
+ * "Certified and partnered" strip. Only real partnerships go here: confirmed
+ * by Mohan on 2026-12-03 (Databricks, Microsoft, Anthropic). ISO 27001 was
+ * removed until there is something to show for it.
+ */
 export const certifiedPlatforms: Partner[] = [
-  { name: "Databricks", verified: false },
-  { name: "Microsoft Fabric", verified: false },
-  { name: "Azure", verified: false },
-  { name: "AWS", verified: false },
-  { name: "Snowflake Partner", verified: false },
-  { name: "dbt", verified: false },
-  { name: "ISO 27001 ready", verified: false },
+  { name: "Databricks", verified: true },
+  { name: "Microsoft", verified: true },
+  { name: "Anthropic", verified: true },
 ];
+
+/**
+ * Platforms we deliver on without a formal partnership. Shown after the
+ * partners as plain text, never under the "partnered" label.
+ */
+export const alsoBuildOn: string[] = ["AWS", "Snowflake", "dbt"];
