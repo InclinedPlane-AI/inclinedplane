@@ -212,9 +212,9 @@ Legend: [x] done · [~] in progress · [ ] not started
 ## 6b. Open content items for the team (all badged on staging, hidden in production)
 
 - Founder review of the checklist PDF (`src/content/checklist.json`, draft v0.1).
-- Proof strip figures, certified/partner list, founder credentials. (~~"Offices in the United States and India"~~ confirmed 2026-11-22.)
-- Founder quote: her draft is shown verbatim (uses banned words); she's rewriting it. Headshot + team photos (December shoot). Should Mohan Gowda T appear in the delivery bench?
-- Capabilities to verify: MDM, ontologies, knowledge graphs, MCP, vector DBs; every tool in `src/content/tools.ts` is `verified: false`.
+- Proof strip figures still open: 20+ agents, 550+ TB, 600+ dashboards, 2 to 6 weeks ERP onboarding (and the same "20+ agents" proof line on the Enable capability). ~~40+ countries~~ (Middle East, Europe, UK, US, Singapore), ~~partner list~~ (Databricks, Microsoft, Anthropic; AWS, Snowflake, dbt shown as "also delivering on"; ISO 27001 removed for now) and ~~founder credentials~~ confirmed by Mohan 2026-12-03. (~~"Offices in the United States and India"~~ confirmed 2026-11-22.)
+- ~~Founder quote~~: new quote written at Mohan's request 2026-12-03 (her draft used banned words); Keerthana may reword it. Headshot + team photos (December shoot). Should Mohan Gowda T appear in the delivery bench?
+- Capabilities to verify: MDM, ontologies, knowledge graphs, MCP, vector DBs; every tool in `src/content/tools.ts` is `verified: false` (31 tools: the whole tools table is hidden in production until confirmed). Partner dots now only on Azure, Databricks, Fabric and Claude.
 - ~~A Contextualize/Enable case study~~: the governed finance semantic layer (session 3) now backs both, and the Contextualize proof line. The EMEA platform keeps Contextualize as a proposed tag.
 - **New case study figures** come from the delivery teams' documents (EMEA platform write-up and "Case Studies – Detailed", Nov 2026). The old EMEA page said "~100M rows a day"; the new write-up says 80M+ rows per ETL cycle, three cycles a day, and that figure is now used everywhere. Delivery leads should confirm.
 - Case study headline values that are labels, not results (capital-equipment, vc-edtech, cultural-heritage, pharma-mnc, solar-bi): need measured figures from delivery leads.
@@ -223,10 +223,10 @@ Legend: [x] done · [~] in progress · [ ] not started
 - PipelineIQ status line, "368 raw alerts" metric, first-deployment findings: confirm OK to publish.
 - Careers: "Remote-first" wording vs the Bengaluru delivery base; careers email; hiring timing.
 - Proposed blocks in `src/content/flags.ts` need founder sign-off (all on for staging).
-- **Insights figures** (`src/content/insights.ts`): 29 sourced figures, all `verified: false`. Open each `url` (and `primaryUrl` where given) and set `verified: true`. Until then production shows the page without figures. Gartner's "two-thirds" may be 63% on gartner.com.
+- ~~**Insights figures**~~ (`src/content/insights.ts`): re-checked against every source page 2026-12-03; 28 verified (22 with wording corrected to match the source), the undated Gartner $12.9M figure dropped. gartner.com and snowflake.com block automated checks, so those figures rest on the secondary report.
 - **PipelineIQ in the Solutions menu:** owner's call, founder sign-off pending.
 - **Client logos** (`src/content/clients.ts`, files in `public/clients/`): 12 logos. Seven from the companies' own sites (Revlon, Rotimatic, Duroflex, Cocoblu, Kanoria/KCIL, Tarasafe, Masoom); five supplied by Mohan's team on 2026-11-22 (Arenco, Global Development Initiative (GDi), VSM Software, Noble Bioresources, Examly). Supplied files were traced to single-colour SVG silhouettes; GDi's magenta 'G' keeps a knockout gap. Arenco's logo replaced the Golden Sands mark (same client, parent brand). The first VSM file was the wrong company and was replaced the same day. GDi = Global Development Initiative (confirmed by Mohan's team, 2026-11-22). Permission for all 12 confirmed by Mohan's team (2026-11-22): `verified: true`, shown in production.
-- **Testimonials** (`src/content/testimonials.ts`): all three are PLACEHOLDERS written for layout. Replace with approved quotes before launch (hidden in production until then).
+- ~~**Testimonials**~~ (`src/content/testimonials.ts`): Sachin Vasanth Shenoy's quote approved 2026-12-03; the two layout placeholders were removed.
 
 ## 6c. Known technical notes
 
@@ -258,3 +258,4 @@ Legend: [x] done · [~] in progress · [ ] not started
 | 2026-11-22 | PR #20 | Case studies: EMEA platform rewritten, governed finance semantic layer (IncLever) and lead time report added; new featured pair as wide panels |
 | 2026-11-22 | PR #21 | Product pages: PipelineIQ and IncLever rebuilt as stories with interactive chapters; PipelineIQ demo clip on product and Solutions pages |
 | 2026-11-23 | PR #22 | Merge `main` into `revamp`: keeps PR #10's `ubuntu-24.04` pin in `deploy.yml`, so the launch PR doesn't undo it |
+| 2026-12-03 | content/launch-verification | Launch verification: 28 insights figures re-checked and verified (22 reworded to match sources, 1 dropped); partners set to Databricks, Microsoft, Anthropic (ISO and Snowflake Partner removed); founder quote, credentials, Sachin's testimonial and 40+ countries approved; placeholder testimonials removed. |
