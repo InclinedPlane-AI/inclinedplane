@@ -23,6 +23,7 @@ import {
   CtaBand,
   FinalCta,
   IncleverCard,
+  PipelineiqCard,
   ProofStrip,
   Reassure,
   ToolsTable,
@@ -139,6 +140,7 @@ const Index = () => {
           </div>
         )}
         <IncleverCard />
+        <PipelineiqCard />
       </CapabilityFeature>
 
       <CtaBand source="mid-home" />

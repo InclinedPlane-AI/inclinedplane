@@ -16,6 +16,7 @@ import { useBooking } from "./booking/BookingProvider";
 import { ArrowIcon, Button, Label, SectionIntro, StepTag, Verified, VerifyBadge, buttonClass } from "./primitives";
 import { cn } from "@/lib/utils";
 import { DemoVideo } from "./products/demoKit";
+import { piqLine, piqVideo } from "@/content/pipelineiq";
 
 /* ------------------------------------------------------------ Page hero */
 
@@ -305,6 +306,56 @@ export function CapabilityFeature({
         {children}
       </div>
     </section>
+  );
+}
+
+/* ------------------------------------------------------------ PipelineIQ card */
+
+/**
+ * PipelineIQ, paired under the IncLever card on the home page as the other
+ * half of the trust layer: PipelineIQ checks the data arrives, IncLever checks
+ * it's ready for any agent. Mirrors the IncLever card (clip first) but with a
+ * black frame, so IncLever stays the lead product. Its interactive sandbox is
+ * the one demo we run for launch.
+ */
+export function PipelineiqCard({ connector = true }: { connector?: boolean }) {
+  if (!flags.pipelineIQ) return null;
+  return (
+    <div id="pipelineiq" className="flex basis-full flex-col items-start">
+      {connector && (
+        <div className="ml-8 flex items-center gap-4">
+          <div aria-hidden="true" className="h-10 w-0.5 bg-ip-orange" />
+          <p className="m-0 text-[14px] text-ip-body">
+            <span className="font-semibold text-black">The trust layer.</span> IncLever checks the data is ready for any agent. PipelineIQ checks it arrives.
+          </p>
+        </div>
+      )}
+      <div className="flex flex-wrap-reverse items-center gap-x-12 gap-y-8 self-stretch rounded-[14px] border-2 border-black bg-white p-[clamp(24px,3.5vw,44px)]">
+        <div className="flex min-w-0 max-w-[580px] basis-[420px] grow flex-col gap-3">
+          <DemoVideo src={piqVideo.src} poster={piqVideo.poster} title="PipelineIQ portal" tag={piqVideo.tag} label={piqVideo.label} aspect={piqVideo.aspect} />
+          <p className="m-0 text-[14px] text-ip-body">{piqVideo.caption}</p>
+        </div>
+        <div className="basis-[380px] grow">
+          <p className="ip-label m-0 mb-3.5 flex flex-wrap items-center gap-2">
+            <span className="rounded bg-black px-2 py-1 font-semibold !text-white">Our monitoring product</span>
+            Keeps watch under Build
+          </p>
+          <h3 className="m-0 text-[clamp(30px,3.4vw,44px)] font-semibold leading-[1.05] tracking-[-0.025em]">PipelineIQ</h3>
+          <p className="mt-2.5 mb-0 text-[20px] font-medium leading-[1.4]">{piqLine}</p>
+          <p className="mt-4 mb-0 text-[16px] leading-[1.6] text-ip-body">
+            Read-only monitoring, alerting and ETL debugging that turns hundreds of pipeline failures into a handful of root causes. It installs nothing and writes nothing.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link to="/products/pipelineiq#demo" className={buttonClass("secondary", "md", "px-[22px] py-3.5 text-base")}>
+              Try the interactive demo
+            </Link>
+            <Link to="/products/pipelineiq" className="ip-link text-base">
+              How PipelineIQ works
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
