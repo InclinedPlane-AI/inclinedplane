@@ -61,20 +61,19 @@ export const site = {
     photo: "/media/keerthana-headshot.jpg",
     credentials: {
       text: "Leads platform modernizations for Fortune 500 companies. Databricks and Microsoft Fabric certified.",
-      verified: false,
+      verified: true, // founder's own wording, confirmed by Mohan 2026-12-03
     },
     /**
-     * The founder's own DRAFT, verbatim from her homepage. It still uses banned
-     * words ("unlock", "empower", "harness the full potential") and is being
-     * rewritten by her (brief §4.1, open item). Never replace it with words
-     * she didn't write; hidden in production until verified.
+     * Written for the founder on 2026-12-03 at Mohan's request, replacing her
+     * homepage draft (which used the banned "unlock", "empower", "harness the
+     * full potential"). Keerthana can reword it freely; keep it in her voice.
      */
     quote: {
       text: [
-        "We’re excited about the possibilities the agentic enterprise will unlock.",
-        "We’re committed to building the right data foundations that empower our clients to harness the full potential of this new era.",
+        "Everyone wants AI agents. Very few have data an agent can be trusted with.",
+        "That’s the work we do. We get the foundations, the context and the controls right first, so when your AI answers, you can stand behind it.",
       ],
-      verified: false,
+      verified: true,
     },
   },
 } as const;

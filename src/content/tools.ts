@@ -1,7 +1,7 @@
 /**
  * "We work with the stack you already have." Grouped by the four steps,
- * as on the founder's homepage. `certified` marks a certified or partner
- * platform (orange dot). Every entry needs `verified: true` before launch:
+ * as on the founder's homepage. `certified` marks a partner platform (orange
+ * dot): only Databricks, Microsoft and Anthropic (Mohan, 2026-12-03). Every entry needs `verified: true` before launch:
  * a delivery lead must confirm we have used it on a real project.
  */
 import type { StepId } from "./capabilities";
@@ -25,14 +25,14 @@ const t = (name: string, opts: { certified?: boolean; verified?: boolean } = {})
 });
 
 export const toolGroups: ToolGroup[] = [
-  { step: "build", title: "Cloud", tools: [t("Azure", { certified: true }), t("AWS", { certified: true }), t("GCP")] },
+  { step: "build", title: "Cloud", tools: [t("Azure", { certified: true }), t("AWS"), t("GCP")] },
   {
     step: "build",
     title: "Data platforms",
     tools: [
       t("Databricks", { certified: true }),
       t("Microsoft Fabric", { certified: true }),
-      t("Snowflake", { certified: true }),
+      t("Snowflake"),
       t("Redshift"),
       t("BigQuery"),
     ],
@@ -40,7 +40,7 @@ export const toolGroups: ToolGroup[] = [
   {
     step: "build",
     title: "Pipelines and orchestration",
-    tools: [t("dbt", { certified: true }), t("Spark"), t("Azure Data Factory"), t("Airflow")],
+    tools: [t("dbt"), t("Spark"), t("Azure Data Factory"), t("Airflow")],
   },
   {
     step: "build",
@@ -55,7 +55,7 @@ export const toolGroups: ToolGroup[] = [
   {
     step: "enable",
     title: "AI and agent infrastructure",
-    tools: [t("MCP"), t("LangChain"), t("OpenAI"), t("Claude"), t("Vector databases"), t("MLflow")],
+    tools: [t("MCP"), t("LangChain"), t("OpenAI"), t("Claude", { certified: true }), t("Vector databases"), t("MLflow")],
   },
   {
     step: "activate",

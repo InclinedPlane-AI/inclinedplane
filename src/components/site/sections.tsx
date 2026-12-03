@@ -5,7 +5,7 @@
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { site } from "@/content/site";
-import { proofStats, certifiedPlatforms } from "@/content/stats";
+import { proofStats, certifiedPlatforms, alsoBuildOn } from "@/content/stats";
 import { toolGroups } from "@/content/tools";
 import { caseStudyMeta, type CaseStudyMeta } from "@/content/caseStudyMeta";
 import { caseStudies } from "@/data/caseStudies";
@@ -211,6 +211,11 @@ export function ProofStrip() {
             </span>
           ))}
           {partners.some((p) => !p.verified) && <VerifyBadge />}
+          {alsoBuildOn.length > 0 && (
+            <span className="text-[13px] text-ip-muted sm:ml-3">
+              Also delivering on {alsoBuildOn.join(", ")} and more
+            </span>
+          )}
         </div>
       )}
     </section>

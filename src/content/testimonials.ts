@@ -26,7 +26,6 @@ export const testimonials: Testimonial[] = [
     role: "Former Head of Product and Technology",
     company: "listed engineering and mobility manufacturer",
     placeholder: false,
-    // Flip to true once his written OK to be quoted by name is on file.
-    verified: false,
+    verified: true, // approved for launch by Mohan, 2026-12-03
   },
 ];
