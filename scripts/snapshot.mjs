@@ -74,8 +74,19 @@ async function snapshotOnce(browser, baseUrl, route) {
       const body = document.body;
       const innerText = body.innerText || "";
       const wordCount = innerText.trim().split(/\s+/).filter(Boolean).length;
+      // JS modules this route loaded before React rendered (see the
+      // "ip-route-ready" mark in src/main.tsx). prerender.mjs adds them as
+      // <link rel="modulepreload"> so they download in parallel with the
+      // entry script instead of after it.
+      const mark = performance.getEntriesByName("ip-route-ready")[0];
+      const cutoff = mark ? mark.startTime : 0;
+      const modules = performance
+        .getEntriesByType("resource")
+        .filter((e) => e.startTime <= cutoff && /\/assets\/[^/]+\.js$/.test(new URL(e.name).pathname))
+        .map((e) => new URL(e.name).pathname);
       return {
         bodyHtml: body.innerHTML,
+        modules,
         wordCount,
         textLength: innerText.length,
       };
@@ -153,6 +164,7 @@ export async function runSnapshot(routes, { baseUrl, log = console.log } = {}) {
         status: success ? "ok" : last?.wordCount > 0 ? "warn" : "failed",
         wordCount: last?.wordCount ?? 0,
         bodyHtml: success ? last.bodyHtml : last?.bodyHtml ?? null,
+        modules: last?.modules ?? [],
         consoleErrors: last?.consoleErrors ?? [],
         pageErrors: last?.pageErrors ?? [],
       });

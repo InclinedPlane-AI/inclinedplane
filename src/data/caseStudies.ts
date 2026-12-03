@@ -19,24 +19,6 @@
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-import imgRetailMfg from "@/assets/retail-manufacturing-chain.jpg";
-import imgPharmaErp from "@/assets/case-pharma-erp.jpg";
-import imgEnergyAudit from "@/assets/case-energy-audit.jpg";
-import imgEdtech from "@/assets/case-edtech.jpg";
-import imgCapitalEquipment from "@/assets/case-capital-equipment.jpg";
-import imgPharmaSalesBi from "@/assets/pharma-sales-process.jpeg";
-import imgEcomInventory from "@/assets/ecom-inventory-procurement.jpg";
-import imgEnergyIndustrial from "@/assets/08_Energy_&_Industrial_Energy.jpg";
-import imgEdtechIndustrial from "@/assets/09_EdTech_VC-Funded_Educational_Products.jpg";
-import imgPharmaMnc from "@/assets/10_Pharmaceuticals_Pharmaceutical_MNC.jpg";
-import imgCapitalIndus from "@/assets/11_Manufacturing_Leading_Capital_Equipment.jpg";
-import imgEvBattery from "@/assets/ev-battery-predictive-maintenance.jpg";
-import imgFmcgEdibleOil from "@/assets/fmcg-sunflower-oil.png";
-import imgEngineForecast from "@/assets/02_Manufacturing_Demand_Forecasting.jpg";
-import imgEvFleet from "@/assets/ai-driven-fleet.png";
-import imgPublicSector from "@/assets/13_Public_Sector_Cultural_Heritage.jpg";
-import imgSolarBi from "@/assets/project-intelligence-solar.jpg";
-import imgErpUnification from "@/assets/14_Industrial_Manufacturing_ERP_Unification.jpg";
 
 export interface CaseStudyMetric {
   value: number | string;
@@ -58,7 +40,6 @@ export interface CaseStudy {
   industry: string;
   summary: string; // 2-3 line teaser shown on the card
   icon: LucideIcon;
-  image: string;
   stack?: string;
   metrics?: CaseStudyMetric[];
   sections: CaseStudySection[]; // shown in modal
@@ -73,7 +54,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Modernized data operations, from real-time executive reporting to dealer intelligence, scheme automation, market basket analysis, and dealer attrition prediction.",
     icon: Factory,
-    image: imgRetailMfg,
     metrics: [{ value: 30, suffix: "%", label: "Reporting time freed" }],
     sections: [
       {
@@ -96,7 +76,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Benchmarked ARIMA, LSTM and ML methods against MAPE/RMSE/MAD, DeepAR+ on AWS won. Monthly forecasts now feed production planning and procurement directly.",
     icon: TrendingUp,
-    image: imgEngineForecast,
     stack: "AWS, DeepAR+, Power BI",
     metrics: [{ value: 17, suffix: "%", label: "Inventory cost cut" }],
     sections: [
@@ -129,7 +108,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Built a multi-class classifier on IoT vitals from a Battery-as-a-Service fleet, predicting failures before they occur with 98%+ accuracy and balanced precision/recall.",
     icon: Battery,
-    image: imgEvBattery,
     stack: "IoT, Python, SMOTE, Multi-class Classification",
     metrics: [
       { value: 98, suffix: "%+", label: "Overall accuracy" },
@@ -166,7 +144,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Unified SAP, DMS and SFA into a single AWS Redshift warehouse with Tableau, refreshed 4× daily, giving the Sales Head one view of primary, secondary and field-force performance.",
     icon: Droplet,
-    image: imgFmcgEdibleOil,
     stack: "AWS Redshift, Tableau",
     metrics: [
       { value: 15, suffix: "%", label: "Sales efficiency" },
@@ -205,7 +182,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "A hybrid optimization engine, Genetic Algorithms, Tabu Search, and Simulated Annealing, that allocates EV cabs across pick-up/drop trips while respecting battery, driver, and operational constraints in real time.",
     icon: Route,
-    image: imgEvFleet,
     stack: "Genetic Algorithms, Tabu Search, Simulated Annealing",
     metrics: [
       { value: 9, suffix: "+", label: "Hard constraints solved per allocation" },
@@ -254,7 +230,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Replaced manual, weekly Excel reporting with an automated Tableau BI platform, cutting cost, accelerating decisions, and giving managers field-force data down to each rep.",
     icon: BarChart3,
-    image: imgPharmaSalesBi,
     stack: "Tableau",
     metrics: [
       { value: "100%", label: "Automated weekly reporting" },
@@ -295,7 +270,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Hundreds of thousands of SKUs, multiple vendors, volatile demand. We built an Inventory Ageing & PO dashboard on AWS + Power BI that reshaped procurement strategy.",
     icon: Layers,
-    image: imgEcomInventory,
     stack: "AWS, Power BI",
     metrics: [
       { value: 24, suffix: "%", label: "Stock-out reduction" },
@@ -334,7 +308,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Brought data-driven precision to one of the industry's hardest problems, minimizing equipment losses and detecting infrastructure failures before they become costly disasters.",
     icon: Zap,
-    image: imgEnergyIndustrial,
     stack: "Cloud Data Warehouse, Tableau, Audio Analytics",
     metrics: [
       { value: 11, label: "Aberration types" },
@@ -362,7 +335,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Established a solid Business Intelligence foundation, bringing structure, clarity, and foresight to data that was previously scattered, manual, and impossible to act on at speed.",
     icon: GraduationCap,
-    image: imgEdtechIndustrial,
     stack: "Tableau, Data Warehouse",
     sections: [
       {
@@ -396,7 +368,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Built an analytics layer on top of Sales ERP, turning raw transactional data into strategic intelligence across operations, tactics, and strategy.",
     icon: Pill,
-    image: imgPharmaMnc,
     stack: "Tableau",
     sections: [
       {
@@ -427,7 +398,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Laid the data management groundwork demanded by growth, ERP implementation, process mapping, and the governance structures needed to sustain data quality at scale.",
     icon: Cog,
-    image: imgCapitalIndus,
     stack: "Tableau, OpenRefine, Data Wrangler",
     sections: [
       {
@@ -461,7 +431,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "A Tableau BI solution unifying Engineering, Procurement, Construction, and Net Metering data, giving leadership real-time delay impact, supplier dependency, and target-vs-actual visibility.",
     icon: Sun,
-    image: imgSolarBi,
     stack: "Tableau",
     sections: [
       {
@@ -499,7 +468,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Dynamic geographic visualizations correlating population, historical landmarks, and proposed sites, turning intuition-led cultural site planning into evidence-based strategy.",
     icon: Landmark,
-    image: imgPublicSector,
     sections: [
       {
         heading: "The challenge",
@@ -523,7 +491,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "For a FTSE-listed UK industrial group with revenue in the billions, we rebuilt a single-ERP Azure platform so it takes data from any ERP or CRM. 15 EMEA operating companies in 15 countries, on 8 distinct ERP types including three JD Edwards releases, now feed one canonical sales and opportunity model at 80M+ rows per ETL cycle. Asia, the Americas and new data domains are planned for 2027.",
     icon: Globe,
-    image: imgErpUnification,
     stack: "Azure Data Factory, Azure Databricks, Azure Synapse Analytics, Power BI, Azure DevOps, Azure Key Vault",
     metrics: [
       { value: "8", label: "Distinct ERP types in one model" },
@@ -569,7 +536,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "For the same FTSE-listed UK industrial group, one engineer unified lead times from four supply sites on three different systems into one governed Power BI model: calendar days, one set of rules, five refreshes a day, live after about five weeks of build.",
     icon: Layers,
-    image: imgCapitalIndus,
     stack: "Azure Databricks, Synapse Serverless SQL, Power BI dataflows (Fabric), Power BI semantic model, Fabric SQL database",
     metrics: [
       { value: "4 → 1", label: "Supply sites, one report" },
@@ -604,7 +570,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "For a listed Indian engineering manufacturer, we turned finance logic that lived in dashboard formulas and people's heads into a governed semantic layer, then put IncLever on top to audit the data and answer finance questions without inventing its own logic.",
     icon: Database,
-    image: imgEngineForecast,
     stack: "SAP (OData), AWS S3, AWS Glue, Amazon Redshift, Power BI, OSI semantic layer (YAML), IncLever",
     metrics: [
       { value: "20", label: "Finance metrics, each with evidence" },
@@ -642,7 +607,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "For an impact consultancy that works with Indian governments, one embedded InclinedPlane engineer turned three copy-and-patch AI pilots into a single conversational analytics product in six weeks: answers officers can check, access limited to each officer's area, and a tested install kit for government servers.",
     icon: Landmark,
-    image: imgPublicSector,
     stack: "Python, FastAPI, DuckDB, PostgreSQL, React, Docker, vLLM, self-hosted open-weight models, IncLever answer gate",
     metrics: [
       { value: "92%", label: "Questions understood on a held-out test" },

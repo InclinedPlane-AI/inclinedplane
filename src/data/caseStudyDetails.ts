@@ -22,8 +22,7 @@ export const caseStudyDetails: Record<string, CaseStudyDetail> = {
   "retail-manufacturing-chain": {
     slug: "retail-manufacturing-chain",
     caseStudyId: "retail-manufacturing-chain",
-    videoUrl:
-      "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260210_031346_d87182fb-b0af-4273-84d1-c6fd17d6bf0f.mp4",
+    videoUrl: "",
     heroEyebrow: "01 · Retail & Manufacturing",
     heroTitle: "How a national retail & manufacturing chain turned scattered data into real-time decisions",
     heroSubtitle:

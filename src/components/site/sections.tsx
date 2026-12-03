@@ -412,7 +412,7 @@ export function IncleverDemoFrame() {
     <>
       <DemoVideo
         src="/media/inclever-demo.mp4"
-        poster="/media/inclever-demo-poster.jpg"
+        poster="/media/inclever-demo-poster.webp"
         title="IncLever demo"
         tag="Demo data · sample data"
         label="Short clip of the IncLever demo: an audit run, the problems it found, and AI questions being checked"

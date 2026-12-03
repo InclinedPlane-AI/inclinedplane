@@ -6,7 +6,7 @@
 export const site = {
   name: "InclinedPlane",
   formerName: "Sail Analytics",
-  url: "https://inclinedplane.com",
+  url: "https://www.inclinedplane.com",
   email: "support@inclinedplane.com",
   linkedin: "https://www.linkedin.com/company/inclinedplane",
 

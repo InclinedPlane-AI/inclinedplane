@@ -34,6 +34,24 @@ export function useInView<T extends Element>(ref: RefObject<T>, threshold = 0.35
   return inView;
 }
 
+/**
+ * True once the element comes within `margin` of the viewport, and stays
+ * true. Used to defer poster images so below-the-fold demos don't compete
+ * with the page's first paint (2026-12-03).
+ */
+export function useNearViewport<T extends Element>(ref: RefObject<T>, margin = "600px") {
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return;
+    if (typeof IntersectionObserver === "undefined") return setNear(true);
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: margin });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, margin, near]);
+  return near;
+}
+
 export function DemoShell({
   title,
   tag = "Sample data",
@@ -118,6 +136,7 @@ export function DemoVideo({
   const ref = useRef<HTMLVideoElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const inView = useInView(wrap, 0.25);
+  const near = useNearViewport(wrap);
   const reduce = usePrefersReducedMotion();
   const [paused, setPaused] = useState(false);
 
@@ -151,7 +170,7 @@ export function DemoVideo({
         <video
           ref={ref}
           src={src}
-          poster={poster}
+          poster={near ? poster : undefined}
           muted
           loop
           playsInline

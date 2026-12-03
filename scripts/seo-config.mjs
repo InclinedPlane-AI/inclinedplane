@@ -27,7 +27,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "..");
 
-export const SITE_URL = "https://inclinedplane.com";
+export const SITE_URL = "https://www.inclinedplane.com";
 export const SITE_NAME = "InclinedPlane";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const FALLBACK_OG_IMAGE = `${SITE_URL}/favicon.png`;
@@ -72,7 +72,12 @@ export const orgSchema = {
     "Microsoft Fabric",
     "Databricks",
     "Azure",
+    "Power BI",
+    "AWS",
+    "Snowflake",
+    "dbt",
   ],
+  areaServed: ["United States", "United Kingdom", "Europe", "Middle East", "Singapore"],
   sameAs: ["https://www.linkedin.com/company/inclinedplane"],
   contactPoint: {
     "@type": "ContactPoint",
@@ -306,6 +311,29 @@ function parseCaseMetaTitles() {
   );
 }
 const CASE_META_TITLES = parseCaseMetaTitles();
+
+// Per-case extras from caseStudyMeta.ts: a shorter `seoTitle` for search
+// results (when the h1 is long), the region and the headline result (used on
+// the social preview card).
+function parseCaseMetaExtras() {
+  const src = readData("src/content/caseStudyMeta.ts");
+  const out = new Map();
+  const blocks = src.split(/\n  "(?=[a-z0-9-]+": \{)/).slice(1);
+  for (const b of blocks) {
+    const id = b.match(/^([a-z0-9-]+)"/)?.[1];
+    if (!id) continue;
+    const seoTitle = b.match(new RegExp(`seoTitle:\\s*${STR}`))?.[1];
+    const region = b.match(new RegExp(`region:\\s*${STR}`))?.[1];
+    const h = b.match(new RegExp(`headline:\\s*\\{\\s*value:\\s*${STR},\\s*label:\\s*${STR}`));
+    out.set(id, {
+      seoTitle: seoTitle && unescapeQuotes(seoTitle),
+      region: region && unescapeQuotes(region),
+      headline: h ? { value: unescapeQuotes(h[1]), label: unescapeQuotes(h[2]) } : undefined,
+    });
+  }
+  return out;
+}
+const CASE_META_EXTRAS = parseCaseMetaExtras();
 
 const LEARN_ROUTES = LEARN.articles.map((a) => ({
   path: `/learn/${a.slug}`,
@@ -789,8 +817,7 @@ export function getRoutes() {
   const routes = [];
 
   for (const r of staticRoutes) {
-    const fullTitle =
-      r.titleTemplate === "raw" ? r.title : `${r.title} | ${SITE_NAME}`;
+    const fullTitle = staticFullTitle(r);
     routes.push({
       path: r.path,
       fullTitle,
@@ -871,7 +898,8 @@ export function getRoutes() {
     const path = `/case-studies/${slug}`;
     // Same reasoning as blog posts — case study titles can be long. Use the
     // revamp's outcome-led title (the page h1) when there is one.
-    const fullTitle = (CASE_META_TITLES.get(slug) ?? cs.title).replace(/\.$/, "");
+    const h1 = (CASE_META_TITLES.get(slug) ?? cs.title).replace(/\.$/, "");
+    const fullTitle = CASE_META_EXTRAS.get(slug)?.seoTitle ?? h1;
     routes.push({
       path,
       fullTitle,
@@ -883,13 +911,14 @@ export function getRoutes() {
       jsonLd: [
         orgSchema,
         webSiteSchema,
-        breadcrumbSchema(path, fullTitle, { name: "Case studies", path: "/case-studies" }),
+        breadcrumbSchema(path, h1, { name: "Case studies", path: "/case-studies" }),
         {
           "@context": "https://schema.org",
           "@type": "Article",
-          name: fullTitle,
-          headline: fullTitle,
+          name: h1,
+          headline: h1,
           about: cs.industry,
+          author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
           description: cs.summary,
           url: `${SITE_URL}${path}`,
           publisher: {
@@ -903,5 +932,107 @@ export function getRoutes() {
     });
   }
 
+  // Social preview card + image for every route (see buildOg below).
+  const caseInfo = new Map(cases.map((c) => [c.id, { industry: c.industry, h1: (CASE_META_TITLES.get(c.id) ?? c.title).replace(/\.$/, "") }]));
+  const authorBySlug = new Map(posts.map((p) => [p.slug, p.author?.name]));
+  for (const r of routes) {
+    r.ogKey = ogKeyFor(r.path);
+    r.og = buildOg(r, { caseInfo, authorBySlug });
+    r.ogImage = `${SITE_URL}/og/${r.ogKey}.jpg`;
+    r.ogImageAlt = `${r.og.title} | ${SITE_NAME}`;
+    // Google wants an image on Article/BlogPosting rich results; the other
+    // page-level types accept one too. Shared schemas (org, site, breadcrumb)
+    // are the first three entries and are left alone.
+    for (const ld of r.jsonLd.slice(3)) {
+      if (IMAGE_TYPES.has(ld["@type"]) && !ld.image) ld.image = r.ogImage;
+    }
+  }
+
   return routes;
+}
+
+// ---------------------------------------------------------------------------
+// Titles and social preview cards (2026-12-03)
+// ---------------------------------------------------------------------------
+
+/** Brand suffix only when the whole title stays within ~65 characters. */
+function staticFullTitle(r) {
+  if (r.titleTemplate === "raw") return r.title;
+  const withBrand = `${r.title} | ${SITE_NAME}`;
+  return withBrand.length <= 65 ? withBrand : r.title;
+}
+
+const IMAGE_TYPES = new Set([
+  "Article",
+  "BlogPosting",
+  "Service",
+  "SoftwareApplication",
+  "ProfessionalService",
+  "AboutPage",
+  "ContactPage",
+  "CollectionPage",
+]);
+
+/** File name (without .jpg) of a route's card in dist/og/. */
+export function ogKeyFor(path) {
+  return path === "/" ? "home" : path.slice(1).replace(/\//g, "--");
+}
+
+const HOME_HEADLINE = (readData("src/content/site.ts").match(new RegExp(`headline:\\s*${STR}`)) ?? [])[1] ?? "Enterprise data foundations for the AI era.";
+
+const SECTION_EYEBROW = [
+  [/^\/capabilities\/.+/, "Capability"],
+  [/^\/capabilities$/, "Capabilities"],
+  [/^\/products\/.+/, "Solution"],
+  [/^\/products$/, "Solutions"],
+  [/^\/learn(\/.*)?$/, "Learn"],
+  [/^\/blog$/, "Blog"],
+  [/^\/case-studies$/, "Case studies"],
+  [/^\/industries$/, "Industries"],
+  [/^\/assessment/, "Free AI Data Readiness Review"],
+  [/^\/context-engineering$/, "Context engineering"],
+  [/^\/insights$/, "Insights"],
+  [/^\/resources$/, "Resources"],
+  [/^\/readiness-checklist$/, "Free checklist"],
+  [/^\/thesis$/, "Our thesis"],
+  [/^\/about$/, "About"],
+  [/^\/careers$/, "Careers"],
+  [/^\/contact$/, "Contact"],
+];
+
+function publicFile(rel) {
+  return existsSync(resolve(repoRoot, "public", rel)) ? `/${rel}` : null;
+}
+
+/**
+ * What the 1200x630 social card for a route shows: an eyebrow label, the
+ * title, an optional headline result, and an image (case study photo, an
+ * industry photo, or the brand pattern). Rendered by scripts/og-images.mjs.
+ */
+function buildOg(r, { caseInfo, authorBySlug }) {
+  const plainTitle = r.fullTitle.replace(` | ${SITE_NAME}`, "");
+  const caseId = r.path.match(/^\/case-studies\/(.+)$/)?.[1];
+  if (caseId) {
+    const info = caseInfo.get(caseId);
+    const extra = CASE_META_EXTRAS.get(caseId) ?? {};
+    return {
+      eyebrow: `Case study · ${info?.industry ?? ""}${extra.region ? `, ${extra.region}` : ""}`,
+      title: info?.h1 ?? plainTitle,
+      stat: extra.headline,
+      image: publicFile(`case-studies/${caseId}-1600.webp`) ?? "/brand/pattern-strip.png",
+      photo: !!publicFile(`case-studies/${caseId}-1600.webp`),
+    };
+  }
+  const blogSlug = r.path.match(/^\/blog\/(.+)$/)?.[1];
+  if (blogSlug) {
+    const a = authorBySlug.get(blogSlug);
+    return { eyebrow: a ? `Blog · ${a}` : "Blog", title: plainTitle, image: "/brand/pattern-strip.png", photo: false };
+  }
+  if (r.path === "/") {
+    return { eyebrow: "Data Engineered. Intelligence Deployed.", title: HOME_HEADLINE, image: "/brand/pattern-strip.png", photo: false };
+  }
+  const photo =
+    r.path === "/industries" ? publicFile("industries/manufacturing-1600.webp") : r.path === "/case-studies" ? publicFile("case-studies/erp-unification-1600.webp") : null;
+  const eyebrow = SECTION_EYEBROW.find(([re]) => re.test(r.path))?.[1] ?? SITE_NAME;
+  return { eyebrow, title: plainTitle, image: photo ?? "/brand/pattern-strip.png", photo: !!photo };
 }
