@@ -71,7 +71,7 @@ const Index = () => {
           </div>
         </div>
         {/* Recent results: neutral (no orange) so the assessment button stays the main action */}
-        <div className="ip-container pb-8">
+        <div className="ip-container pb-[clamp(40px,6vw,104px)]">
           <div
             role="region"
             aria-label="Recent results"
