@@ -18,11 +18,23 @@
  * Last reviewed: 2026-05-03. */
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
+import { preloadRoute } from "./routes";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/ibm-plex-mono/600.css";
 import "./index.css";
 
 const rootEl = document.getElementById("root")!;
 if (document.body.dataset.prerendered === "true") {
   document.documentElement.setAttribute("data-prerendered", "true");
 }
-createRoot(rootEl).render(<App />);
-requestAnimationFrame(() => rootEl.setAttribute("data-react-ready", "true"));
+// Load the current page's chunk first (src/routes.tsx), so the first render
+// replaces the prerendered HTML with the same content and no blank frame.
+// The "ip-route-ready" mark tells scripts/snapshot.mjs which JS files the
+// page needed up to here; prerender.mjs lists them as <link rel=modulepreload>
+// so browsers fetch them in parallel with the entry script.
+preloadRoute(window.location.pathname).then(() => {
+  performance.mark("ip-route-ready");
+  createRoot(rootEl).render(<App />);
+  requestAnimationFrame(() => rootEl.setAttribute("data-react-ready", "true"));
+});

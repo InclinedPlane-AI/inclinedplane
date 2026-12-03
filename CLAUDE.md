@@ -1,10 +1,100 @@
 # CLAUDE.md — Inclined Plane site
 
-**Last reviewed: 2026-11-16.** This file is the cross-session memory for
+**Last reviewed: 2026-11-27.** This file is the cross-session memory for
 Claude when working on this repo. Read it on session start, then verify
 anything here against the current code before acting on it.
 
 ---
+
+## Redesign in progress (branch `revamp`)
+
+A full redesign is under way on the long-lived `revamp` branch. **Read
+`docs/revamp/PROGRESS.md` first** (status, decisions, what's left), then
+`DESIGN_NOTES.md` (route map, tokens, sign-off items), `CONTRIBUTING.md`
+(single-repo branch/PR/deploy flow) and `docs/revamp/FOUNDER_MODE.md`
+(Keerthana mode, below). Since 2026-11-21 Lovable is retired: no
+tool writes to `main` directly any more; everything goes through PRs.
+
+## RULE — every change goes through a PR into `revamp`; `main` only at launch
+
+This is the team's working agreement (set by the repo owner, 2026-11-22).
+Follow it on every task, however small, including docs and one-line fixes.
+
+1. **Start from the latest `revamp`:**
+   `git fetch upstream && git checkout -b <type>/<short-name> upstream/revamp`
+   (`feat/…`, `fix/…`, `content/…`, `docs/…`). One logical change per branch.
+2. **Never push to `revamp` or `main` directly**, even though admin rights
+   would allow it. Push the branch and open a PR **into `revamp`**.
+3. **Never merge, approve or admin-bypass a PR yourself.** A human reviews
+   and merges. Don't use `gh pr merge --admin` or change branch protection to
+   get around a review.
+4. Before opening the PR: `npx tsc --noEmit -p tsconfig.app.json`,
+   `npm run lint`, and for anything that touches pages or the pipeline
+   `VITE_SITE_ENV=staging npm run build` (must end "0 failed"). Screenshot
+   changed pages at 390 and 1440 wide.
+5. The PR gets a preview link automatically (staging workflow). Put what
+   changed, how it was checked and anything a reviewer must decide in the PR
+   description. Update `docs/revamp/PROGRESS.md` in the same PR (except
+   Keerthana's PRs: see Keerthana mode below).
+6. Merged PRs redeploy **staging** (https://inclinedplane-staging.vercel.app).
+   That is where the founder and reviewers sign off.
+7. **Production (`main`) changes only once, at launch:** a single reviewed PR
+   from `revamp` into `main`, opened only when the owner says everything is
+   approved and final (all "Verify before launch" items resolved, flags
+   decided). Don't open or suggest a `revamp` → `main` PR before that.
+   Before it merges, switch `deploy.yml`'s packaging step to
+   `node scripts/vercel-output.mjs` so redirects reach production.
+8. The only exception is an urgent fix to the live site: branch from `main`,
+   PR into `main` (human merges), then PR `main` into `revamp` to keep them
+   in step. Ask the owner first.
+9. All deploys use the company GitHub org and company Vercel account via
+   GitHub Actions. Never deploy from a personal Vercel account or the CLI on
+   a laptop.
+
+## Keerthana mode: the founder edits through Claude Code (since 2026-11-27)
+
+Keerthana (founder and CEO) changes the site herself by asking Claude Code.
+She isn't technical. **If she's the one at the keyboard** (she runs
+`/keerthana` or says she's Keerthana), **read and follow
+`docs/revamp/FOUNDER_MODE.md`.** In short:
+
+- Plain, short English, no jargon. After every change say what changed and
+  where to look on her local preview (http://localhost:8080, which Claude
+  starts for her).
+- She can change anything. When a request clashes with the team's rules (unproven
+  claims, client names, banned words, design departures), explain once and
+  kindly, then do what she decides and note it for Mohan in the PR.
+- Her work goes on her own branch, `content/keerthana-YYYY-MM-DD`, from the
+  latest `revamp` (or from her previous branch if that PR isn't merged yet).
+  Commit on your own every 2–3 small changes or after each big one. Don't push
+  while she works.
+- At end of day, after ~30–40 changes, or when she asks: run the checks, push,
+  open a PR into `revamp` with every change listed in plain words (old → new
+  for wording), anything flagged for Mohan, and the preview link. Then start
+  her next branch. Mohan reviews and merges; staging redeploys.
+- Her PRs don't update `docs/revamp/PROGRESS.md`; the PR description is the
+  record. Never merge, push to `revamp`/`main`, or force-push.
+- First session on her laptop: the playbook's section 2 checks Node, git, the
+  GitHub CLI login and her org access, clones the repo, and briefs her on how
+  Mohan has set things up.
+
+The earlier review-rounds process (Vercel comments on a round PR) is retired.
+
+## Working notes (learned 2026-11-22/23)
+
+- **PRs that each touch `docs/revamp/PROGRESS.md` conflict** when merged one
+  after another (the change log and the section above "## 6. Checklist").
+  When several PRs are open at once, chain them (each branch merges the one
+  before it) and tell Mohan the merge order. Use merge commits; force-pushes
+  are blocked by the permission check.
+- **Localhost** (`npx vite --host 127.0.0.1 --port 8080`) shows whatever
+  branch the main folder has checked out. Keep it on the branch Mohan is
+  reviewing; don't switch it away silently.
+- Keep `revamp` in step with `main`: if a hotfix lands on `main`, open a
+  "merge main into revamp" PR (see rule 8).
+- Never commit client-identifying material (the repo and previews are public):
+  client and internal system names, table names, tenant IDs. Videos and demos
+  get checked frame by frame before they're added.
 
 ## IMPORTANT — before trusting anything in this file
 
@@ -216,6 +306,20 @@ Runs on every push to `main` on `InclinedPlane-AI/inclinedplane`. Steps:
    `buildCommand`) — wasteful, ~3 minutes of redundancy per run.
 10. `vercel deploy --prebuilt --prod --token=...` uploads the artifact.
 
+### Staging (revamp branch)
+
+`.github/workflows/deploy-staging.yml` builds the same way and deploys to a
+second Vercel project, `inclinedplane-staging`, in the same Vercel account as
+production: push to `revamp` → stable staging URL; PR into `revamp` → preview
+URL posted as a PR comment. It packages output with
+`scripts/vercel-output.mjs --noindex`, which also carries `vercel.json`
+redirects/headers into `.vercel/output/config.json` (`--prebuilt` ignores
+vercel.json). When the revamp ships, switch `deploy.yml`'s packaging step to
+`node scripts/vercel-output.mjs` so the redirects reach production.
+
+`ubuntu-latest` (26.04) can't install Playwright 1.55's Chromium; workflows are
+pinned to `ubuntu-24.04`.
+
 ### Three GitHub secrets the workflow needs
 
 These are configured on `InclinedPlane-AI/inclinedplane` settings →
@@ -233,6 +337,16 @@ If a future Claude is asked to set this up again, it's all in
 ---
 
 ## Routing
+
+> On the `revamp` branch the route map changed: `/capabilities` and
+> `/capabilities/:slug` (four pages) replace `/services` (301), plus
+> `/assessment`, `/learn`, `/learn/:slug`, `/context-engineering`,
+> `/insights`, `/resources`, `/readiness-checklist`, and `/industries` is live
+> again. `/products` is labeled "Solutions"; `/blog` is labeled "Blog". The
+> revamp nav and its dropdowns live in `src/content/site.ts` +
+> `src/components/site/NavMenus.tsx`. `npm run build` also runs
+> `scripts/check-flow.mjs` (fails on pages with no onward links, or pages
+> nothing links to). See DESIGN_NOTES.md §1 and §3. The list below describes `main`.
 
 App uses `react-router-dom` BrowserRouter with these routes (defined in
 `src/App.tsx`):
@@ -404,15 +518,18 @@ These cannot be done from the codebase:
 
 ## Working philosophy on this repo
 
-- **Lovable owns content and design.** Don't gratuitously refactor JSX
-  or CSS that Lovable might have authored unless asked.
+- **Every change is a PR into `revamp`**, reviewed and merged by a human
+  (see the RULE section at the top). Production changes once, at launch.
+- **Lovable is retired (2026-11-21).** Content and design changes now come
+  from the team and Claude through PRs. Don't gratuitously refactor JSX or
+  CSS others authored unless asked.
 - **Claude owns infrastructure** — build pipeline, SEO, deploy
   automation, structured data. Defend the contracts described above.
-- When the two collide (e.g., Lovable refactors a data file shape and
-  breaks `seo-config.mjs`'s parser), the parser is the bug. Update the
-  parser, don't push back on the content change.
-- Keep guardrail comments at the top of pipeline files so a Lovable
-  pass that "modernizes" them gets a clear "do not delete" signal.
+- When a content change breaks a parser (e.g. a data file shape changes
+  and breaks `seo-config.mjs`), the parser is the bug. Update the parser,
+  don't push back on the content change.
+- Keep guardrail comments at the top of pipeline files so anyone who
+  "modernizes" them gets a clear "do not delete" signal.
 
 ---
 

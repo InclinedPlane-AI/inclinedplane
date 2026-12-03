@@ -19,24 +19,6 @@
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-import imgRetailMfg from "@/assets/retail-manufacturing-chain.jpg";
-import imgPharmaErp from "@/assets/case-pharma-erp.jpg";
-import imgEnergyAudit from "@/assets/case-energy-audit.jpg";
-import imgEdtech from "@/assets/case-edtech.jpg";
-import imgCapitalEquipment from "@/assets/case-capital-equipment.jpg";
-import imgPharmaSalesBi from "@/assets/pharma-sales-process.jpeg";
-import imgEcomInventory from "@/assets/ecom-inventory-procurement.jpg";
-import imgEnergyIndustrial from "@/assets/08_Energy_&_Industrial_Energy.jpg";
-import imgEdtechIndustrial from "@/assets/09_EdTech_VC-Funded_Educational_Products.jpg";
-import imgPharmaMnc from "@/assets/10_Pharmaceuticals_Pharmaceutical_MNC.jpg";
-import imgCapitalIndus from "@/assets/11_Manufacturing_Leading_Capital_Equipment.jpg";
-import imgEvBattery from "@/assets/ev-battery-predictive-maintenance.jpg";
-import imgFmcgEdibleOil from "@/assets/fmcg-sunflower-oil.png";
-import imgEngineForecast from "@/assets/02_Manufacturing_Demand_Forecasting.jpg";
-import imgEvFleet from "@/assets/ai-driven-fleet.png";
-import imgPublicSector from "@/assets/13_Public_Sector_Cultural_Heritage.jpg";
-import imgSolarBi from "@/assets/project-intelligence-solar.jpg";
-import imgErpUnification from "@/assets/14_Industrial_Manufacturing_ERP_Unification.jpg";
 
 export interface CaseStudyMetric {
   value: number | string;
@@ -58,7 +40,6 @@ export interface CaseStudy {
   industry: string;
   summary: string; // 2-3 line teaser shown on the card
   icon: LucideIcon;
-  image: string;
   stack?: string;
   metrics?: CaseStudyMetric[];
   sections: CaseStudySection[]; // shown in modal
@@ -71,9 +52,8 @@ export const caseStudies: CaseStudy[] = [
     title: "Retail & Manufacturing Chain",
     industry: "Retail & Manufacturing",
     summary:
-      "Modernized data operations end-to-end, from real-time executive reporting to dealer intelligence, scheme automation, market basket analysis, and dealer attrition prediction.",
+      "Modernized data operations, from real-time executive reporting to dealer intelligence, scheme automation, market basket analysis, and dealer attrition prediction.",
     icon: Factory,
-    image: imgRetailMfg,
     metrics: [{ value: 30, suffix: "%", label: "Reporting time freed" }],
     sections: [
       {
@@ -81,8 +61,8 @@ export const caseStudies: CaseStudy[] = [
         bullets: [
           "Real-time reporting across Sales & Marketing, Inventory, and Production, freeing 30% of key personnel's time previously lost to manual reporting.",
           "Equipped front-line sales teams with rich, actionable dealer intelligence at the point of engagement, sharper conversations, faster closures, stronger relationships.",
-          "Automated end-to-end implementation of scheme benefit policies across the dealer and distributor network, eliminating manual errors and accelerating rollout.",
-          "Leveraged Market Basket Analysis to guide dealers toward the optimal product mix and smarter in-store placement, improving sell-through and customer satisfaction.",
+          "Automated implementation of scheme benefit policies across the dealer and distributor network, eliminating manual errors and accelerating rollout.",
+          "Used Market Basket Analysis to guide dealers toward the optimal product mix and smarter in-store placement, improving sell-through and customer satisfaction.",
           "Built a dealer attrition prediction model that identifies at-risk partners in advance, enabling targeted retention before revenue is impacted.",
         ],
       },
@@ -96,7 +76,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Benchmarked ARIMA, LSTM and ML methods against MAPE/RMSE/MAD, DeepAR+ on AWS won. Monthly forecasts now feed production planning and procurement directly.",
     icon: TrendingUp,
-    image: imgEngineForecast,
     stack: "AWS, DeepAR+, Power BI",
     metrics: [{ value: 17, suffix: "%", label: "Inventory cost cut" }],
     sections: [
@@ -106,11 +85,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: "Our approach",
-        body: "We benchmarked ARIMA (classical), LSTM (deep learning), and ML ensembles against MAPE, RMSE, and MAD. DeepAR+ won, its ability to learn seasonal patterns and leverage correlated time series across product lines made it uniquely suited to the client's environment.",
+        body: "We benchmarked ARIMA (classical), LSTM (deep learning), and ML ensembles against MAPE, RMSE, and MAD. DeepAR+ won, its ability to learn seasonal patterns and use correlated time series across product lines made it uniquely suited to the client's environment.",
       },
       {
         heading: "Implementation",
-        body: "DeepAR+ deployed on AWS for scalability and seamless integration. Monthly forecasts feed production planning and procurement. A Power BI dashboard gives planners and ops teams real-time visibility into accuracy and inventory projections.",
+        body: "DeepAR+ deployed on AWS for scalability. Monthly forecasts feed production planning and procurement. A Power BI dashboard gives planners and ops teams real-time visibility into accuracy and inventory projections.",
       },
       {
         heading: "Results & road ahead",
@@ -129,7 +108,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Built a multi-class classifier on IoT vitals from a Battery-as-a-Service fleet, predicting failures before they occur with 98%+ accuracy and balanced precision/recall.",
     icon: Battery,
-    image: imgEvBattery,
     stack: "IoT, Python, SMOTE, Multi-class Classification",
     metrics: [
       { value: 98, suffix: "%+", label: "Overall accuracy" },
@@ -151,7 +129,7 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "Results",
         bullets: [
-          "98%+ overall accuracy, best-in-class for imbalanced datasets.",
+          "98%+ overall accuracy on a heavily imbalanced dataset.",
           "Precision, Recall, F1 in the 0.78–0.82 range, real-world reliability without false-alarm overload.",
           "Conclusive proof: failures are predictable, enabling a shift from reactive to preemptive maintenance.",
         ],
@@ -166,7 +144,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Unified SAP, DMS and SFA into a single AWS Redshift warehouse with Tableau, refreshed 4× daily, giving the Sales Head one view of primary, secondary and field-force performance.",
     icon: Droplet,
-    image: imgFmcgEdibleOil,
     stack: "AWS Redshift, Tableau",
     metrics: [
       { value: 15, suffix: "%", label: "Sales efficiency" },
@@ -184,7 +161,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: "Our solution",
-        body: "A unified Data Warehouse on AWS Redshift integrating SAP, DMS, and SFA. A robust data engineering pipeline ensured seamless flow. Tableau dashboards mirrored existing business processes, refreshed four times a day.",
+        body: "A unified Data Warehouse on AWS Redshift integrating SAP, DMS, and SFA. A data engineering pipeline loads all three sources on schedule. Tableau dashboards mirrored existing business processes, refreshed four times a day.",
       },
       {
         heading: "The impact",
@@ -205,7 +182,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "A hybrid optimization engine, Genetic Algorithms, Tabu Search, and Simulated Annealing, that allocates EV cabs across pick-up/drop trips while respecting battery, driver, and operational constraints in real time.",
     icon: Route,
-    image: imgEvFleet,
     stack: "Genetic Algorithms, Tabu Search, Simulated Annealing",
     metrics: [
       { value: 9, suffix: "+", label: "Hard constraints solved per allocation" },
@@ -220,7 +196,7 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "The constraints",
         bullets: [
-          "Battery sufficiency for full journey.",
+          "Battery sufficiency for the full trip.",
           "Driver working hours, every allocation within scheduled shift.",
           "Vehicle type compliance and campus-specific designations.",
           "Escort trips originate from campus; cab returns immediately after drop.",
@@ -252,9 +228,8 @@ export const caseStudies: CaseStudy[] = [
     title: "Sales Process Optimization, Pharmaceutical",
     industry: "Pharmaceuticals",
     summary:
-      "Replaced manual, weekly Excel reporting with an automated Tableau BI platform, cutting cost, accelerating decisions, and unlocking field-force intelligence at the rep level.",
+      "Replaced manual, weekly Excel reporting with an automated Tableau BI platform, cutting cost, accelerating decisions, and giving managers field-force data down to each rep.",
     icon: BarChart3,
-    image: imgPharmaSalesBi,
     stack: "Tableau",
     metrics: [
       { value: "100%", label: "Automated weekly reporting" },
@@ -274,7 +249,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: "Our solution",
-        body: "An end-to-end BI solution, requirement gathering, multi-source data integration, dynamic visualization, and automated refresh. Tableau served as the BI platform of choice, replacing static spreadsheets with living, actionable intelligence.",
+        body: "A full BI build: requirement gathering, multi-source data integration, dynamic visualization, and automated refresh. Tableau served as the BI platform of choice, replacing static spreadsheets with living, actionable intelligence.",
       },
       {
         heading: "Impact & benefits",
@@ -295,7 +270,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Hundreds of thousands of SKUs, multiple vendors, volatile demand. We built an Inventory Ageing & PO dashboard on AWS + Power BI that reshaped procurement strategy.",
     icon: Layers,
-    image: imgEcomInventory,
     stack: "AWS, Power BI",
     metrics: [
       { value: 24, suffix: "%", label: "Stock-out reduction" },
@@ -308,7 +282,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: "Our solution",
-        body: "A comprehensive Inventory Ageing and Purchase Order Dashboard. Data unified through a best-in-class warehouse on AWS, with a Power BI front-end delivering real-time visibility across procurement.",
+        body: "An Inventory Ageing and Purchase Order dashboard. Data unified in a warehouse on AWS, with a Power BI front-end delivering real-time visibility across procurement.",
         bullets: [
           "Sellable vs. non-sellable inventory at vendor and SKU level.",
           "Inventory ageing by quantity and cost, bucketed to prioritize action on slow-moving stock.",
@@ -334,7 +308,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Brought data-driven precision to one of the industry's hardest problems, minimizing equipment losses and detecting infrastructure failures before they become costly disasters.",
     icon: Zap,
-    image: imgEnergyIndustrial,
     stack: "Cloud Data Warehouse, Tableau, Audio Analytics",
     metrics: [
       { value: 11, label: "Aberration types" },
@@ -345,12 +318,12 @@ export const caseStudies: CaseStudy[] = [
         heading: "What we delivered",
         bullets: [
           "An analytics-based decision-making framework deployed across leading oil refineries nationwide, addressing 11 distinct types of equipment aberrations and reducing losses tied to undetected failures.",
-          "A cutting-edge audio analytics infrastructure that automatically identifies leak type and size by analyzing ultrasound frequency patterns, real-time, non-invasive detection that replaces guesswork with precision.",
+          "An audio analytics system that automatically identifies leak type and size by analyzing ultrasound frequency patterns, real-time, non-invasive detection that replaces guesswork with precision.",
         ],
       },
       {
         heading: "How we executed it",
-        body: "We stood up scalable cloud infrastructure to consolidate over 30 years of unorganized data, spanning multiple formats and siloed across departments. We digitized capture across structured and unstructured sources (including audio), implemented rigorous data quality monitoring, and architected a robust data warehouse to serve as the analytics backbone. A Tableau-powered visualization environment shifted the organization's culture from instinct-driven to evidence-based.",
+        body: "We stood up scalable cloud infrastructure to consolidate over 30 years of unorganized data, spanning multiple formats and siloed across departments. We digitized capture across structured and unstructured sources (including audio), implemented rigorous data quality monitoring, and built a data warehouse to serve as the analytics backbone. A Tableau-powered visualization environment shifted the organization's culture from instinct-driven to evidence-based.",
       },
     ],
   },
@@ -362,7 +335,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Established a solid Business Intelligence foundation, bringing structure, clarity, and foresight to data that was previously scattered, manual, and impossible to act on at speed.",
     icon: GraduationCap,
-    image: imgEdtechIndustrial,
     stack: "Tableau, Data Warehouse",
     sections: [
       {
@@ -394,14 +366,13 @@ export const caseStudies: CaseStudy[] = [
     title: "Pharmaceutical MNC, Sales ERP Analytics",
     industry: "Pharmaceuticals",
     summary:
-      "Built a robust analytics layer on top of Sales ERP, transforming raw transactional data into strategic intelligence across operations, tactics, and strategy.",
+      "Built an analytics layer on top of Sales ERP, turning raw transactional data into strategic intelligence across operations, tactics, and strategy.",
     icon: Pill,
-    image: imgPharmaMnc,
     stack: "Tableau",
     sections: [
       {
         heading: "Data sourcing & management",
-        body: "Established seamless, reliable data pipelines directly from enterprise-grade Sales ERP systems, ensuring clean, consistent, and audit-ready data as the foundation for all analytics.",
+        body: "Established reliable data pipelines directly from enterprise-grade Sales ERP systems, ensuring clean, consistent, and audit-ready data as the foundation for all analytics.",
       },
       {
         heading: "Analytics",
@@ -427,21 +398,20 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Laid the data management groundwork demanded by growth, ERP implementation, process mapping, and the governance structures needed to sustain data quality at scale.",
     icon: Cog,
-    image: imgCapitalIndus,
     stack: "Tableau, OpenRefine, Data Wrangler",
     sections: [
       {
         heading: "Data sourcing & management",
         bullets: [
-          "Led end-to-end ERP implementation across Inventory and Purchase, a structured, standardized approach to data capture from day one.",
+          "Led the ERP implementation across Inventory and Purchase, a structured, standardized approach to data capture from day one.",
           "Mapped existing capture processes, identifying critical gaps silently undermining operational accuracy and reporting reliability.",
         ],
       },
       {
         heading: "Analytics & data management",
         bullets: [
-          "Robust data storage and organization across Inventory, Purchase, and Manufacturing, coherent, scalable architecture for ops and reporting.",
-          "Comprehensive data sanitization using OpenRefine and Data Wrangler, cleansed, standardized, and enriched across departments.",
+          "Data storage and organization across Inventory, Purchase, and Manufacturing, coherent, scalable architecture for ops and reporting.",
+          "Data sanitization using OpenRefine and Data Wrangler, cleansed, standardized, and enriched across departments.",
           "Formal data governance: dedicated departmental stewards and structured audit processes, ongoing data quality owned and continuously improved at the source.",
         ],
       },
@@ -461,7 +431,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "A Tableau BI solution unifying Engineering, Procurement, Construction, and Net Metering data, giving leadership real-time delay impact, supplier dependency, and target-vs-actual visibility.",
     icon: Sun,
-    image: imgSolarBi,
     stack: "Tableau",
     sections: [
       {
@@ -499,7 +468,6 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Dynamic geographic visualizations correlating population, historical landmarks, and proposed sites, turning intuition-led cultural site planning into evidence-based strategy.",
     icon: Landmark,
-    image: imgPublicSector,
     sections: [
       {
         heading: "The challenge",
@@ -518,51 +486,149 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "erp-unification",
     number: "14",
-    title: "Unifying Fragmented ERP Ecosystems, Global Manufacturing",
+    title: "A Schema-Agnostic Sales Platform for a FTSE-Listed Industrial Group",
     industry: "Industrial Manufacturing",
     summary:
-      "Modernized and extended an Azure-based data architecture into a scalable, ERP-agnostic platform, unifying 25–30 EMEA operating companies under a single executive reporting framework, processing ~100 million rows daily.",
+      "For a FTSE-listed UK industrial group with revenue in the billions, we rebuilt a single-ERP Azure platform so it takes data from any ERP or CRM. 15 EMEA operating companies in 15 countries, on 8 distinct ERP types including three JD Edwards releases, now feed one canonical sales and opportunity model at 80M+ rows per ETL cycle. Asia, the Americas and new data domains are planned for 2027.",
     icon: Globe,
-    image: imgErpUnification,
-    stack: "Azure Data Factory, Databricks, Synapse Analytics, Power BI",
+    stack: "Azure Data Factory, Azure Databricks, Azure Synapse Analytics, Power BI, Azure DevOps, Azure Key Vault",
     metrics: [
-      { value: "25–30", label: "Operating companies unified" },
-      { value: "~100M", label: "Rows processed daily" },
-      { value: "2–6", suffix: " wks", label: "ERP onboarding time" },
+      { value: "8", label: "Distinct ERP types in one model" },
+      { value: "15", label: "Operating companies, 15 countries" },
+      { value: "80M+", label: "Rows per ETL cycle, 4 cycles a day in production" },
+      { value: "2–3", suffix: " wks", label: "To onboard a known ERP" },
     ],
     sections: [
       {
         heading: "Client context",
-        body: "A century-old global manufacturing conglomerate operating across 80+ countries faced increasing complexity within its EMEA division due to ERP fragmentation. While some operating companies were aligned on modern ERP and CRM systems, many continued on heterogeneous legacy platforms, creating reporting silos and limiting executive visibility.",
+        body: "A FTSE-listed UK industrial group with revenue in the billions, operating in 80 to 90 countries through semi-autonomous operating companies, each running whichever ERP was common locally when it was set up. Our scope: sales and opportunity data for the EMEA division.",
       },
       {
         heading: "The challenge",
         bullets: [
-          "25–30 operating companies required consolidated sales and opportunity reporting.",
-          "15 operated on heterogeneous legacy ERP systems with significant schema variation.",
-          "15–20 separate dashboards needed for regional performance review.",
-          "Inconsistent KPI definitions, manual Excel/email reporting, and limited cross-region comparability.",
+          "25 to 30 EMEA operating companies, one per country, on many different ERPs: even JD Edwards came in three releases (8.11, 9.0 and 9.2) that differ from one another.",
+          "The existing platform was hard-coded to one ERP release and one CRM, so operating companies on any other system were invisible to it.",
+          "Sources never built for analytics: no declared keys, document numbers that change through the order lifecycle, and several legal entities in one database.",
+          "Regional leaders assembled sales performance by hand from 15 to 20 dashboards, emailed reports and spreadsheets.",
         ],
       },
       {
-        heading: "The transformation",
-        body: "We evolved the existing Azure data architecture into a flexible, multi-ERP adaptive analytics platform, harmonizing diverse ERP ecosystems into a canonical sales and opportunity model.",
-        bullets: [
-          "Azure Data Factory for pipeline orchestration.",
-          "Azure Databricks for transformation logic and schema harmonization.",
-          "Azure Synapse Analytics as the enterprise data warehouse.",
-          "Power BI unified semantic reporting layer.",
-          "CI/CD-first deployment model via Azure DevOps.",
-        ],
+        heading: "What we built",
+        body: "A schema-agnostic medallion platform on Azure. One parameterized Databricks framework maps every source, whatever the ERP or release, into one canonical sales and opportunity model with the group's business rules built in, feeding a Synapse warehouse and Power BI with row-level security.",
       },
       {
         heading: "Business impact",
         bullets: [
-          "25–30 operating companies unified under a single reporting framework.",
-          "~100 million rows processed daily across 3 ETL cycles.",
-          "ERP onboarding reduced to 2–6 weeks.",
-          "15–20 regional dashboards consolidated into a single executive view.",
-          "Platform now serves as a blueprint for expansion across additional continents.",
+          "15 operating companies in 15 countries, on 8 distinct ERP types, in one sales model, refreshed four times a day in production.",
+          "80M+ rows per ETL cycle; 15 to 20 reporting surfaces replaced by one governed report.",
+          "A new operating company onboards in 2 to 3 weeks on a known ERP, 4 to 6 weeks on a new one.",
+          "Named at the client's town hall as its highest-impact program, for business value and for the load it took off engineering.",
+          "Planned for 2027: operating companies in Asia and the Americas, and new data domains such as supplier and product data.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "global-lead-time",
+    number: "15",
+    title: "Consolidated Lead Time Report Across Four Supply Sites",
+    industry: "Industrial Manufacturing",
+    summary:
+      "For the same FTSE-listed UK industrial group, one engineer unified lead times from four supply sites on three different systems into one governed Power BI model: calendar days, one set of rules, five refreshes a day, live after about five weeks of build.",
+    icon: Layers,
+    stack: "Azure Databricks, Synapse Serverless SQL, Power BI dataflows (Fabric), Power BI semantic model, Fabric SQL database",
+    metrics: [
+      { value: "4 → 1", label: "Supply sites, one report" },
+      { value: "~85%", label: "Faster model refresh" },
+      { value: "107", label: "Automated quality checks" },
+      { value: "0", label: "Failed test cases (73 run)" },
+    ],
+    sections: [
+      {
+        heading: "Client context",
+        body: "Sales companies across EMEA quote delivery dates to customers, but each of four supply sites held lead times in its own system, units and item codes.",
+      },
+      {
+        heading: "What we built",
+        body: "One governed Power BI model that stages every site into a common shape, matches each item to the product master, and applies the agreed rules at every refresh.",
+      },
+      {
+        heading: "Business impact",
+        bullets: [
+          "One source of truth for lead times, in calendar days, with the same rules everywhere.",
+          "Model refresh cut from about 47 minutes to 6 to 8.",
+          "Released to production after change-board approval, with no issues reported.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "governed-finance-semantic-layer",
+    number: "16",
+    title: "A Governed Finance Semantic Layer, Audited by IncLever",
+    industry: "Industrial Manufacturing",
+    summary:
+      "For a listed Indian engineering manufacturer, we turned finance logic that lived in dashboard formulas and people's heads into a governed semantic layer, then put IncLever on top to audit the data and answer finance questions without inventing its own logic.",
+    icon: Database,
+    stack: "SAP (OData), AWS S3, AWS Glue, Amazon Redshift, Power BI, OSI semantic layer (YAML), IncLever",
+    metrics: [
+      { value: "20", label: "Finance metrics, each with evidence" },
+      { value: "134", label: "Audit rules generated from the layer" },
+      { value: "100%", label: "Formula match on 16,603 rows" },
+      { value: "52M+", label: "SAP line items in scope" },
+    ],
+    sections: [
+      {
+        heading: "Client context",
+        body: "A listed engineering manufacturer with 6 business groups, 21 business units and 334 profit centers, whose monthly management P&L we had already automated from SAP to Power BI.",
+      },
+      {
+        heading: "What we built",
+        body: "An evidence-first semantic layer: 20 finance metrics, each claim tied to its evidence, with unsafe metrics blocked rather than guessed. IncLever audits the data and the layer, and answers questions inside it.",
+      },
+      {
+        heading: "Business impact",
+        bullets: [
+          "Finance logic made explicit and governed, readable by dashboards and AI agents alike.",
+          "134 audit rules generated from the layer, each resolving to a named human owner.",
+          "Questions an AI can't answer safely are refused and logged, not answered wrong.",
+        ],
+      },
+    ],
+  },
+  {
+    // Source: the delivery team's case study (technical and website
+    // versions, status 18 Nov 2026). Client, departments and product name
+    // withheld, as in the website version.
+    id: "gov-ai-pilots-to-product",
+    number: "17",
+    title: "Government AI Pilots to One Product",
+    industry: "Public Sector",
+    summary:
+      "For an impact consultancy that works with Indian governments, one embedded InclinedPlane engineer turned three copy-and-patch AI pilots into a single conversational analytics product in six weeks: answers officers can check, access limited to each officer's area, and a tested install kit for government servers.",
+    icon: Landmark,
+    stack: "Python, FastAPI, DuckDB, PostgreSQL, React, Docker, vLLM, self-hosted open-weight models, IncLever answer gate",
+    metrics: [
+      { value: "92%", label: "Questions understood on a held-out test" },
+      { value: "4.4 s", label: "Reply time at the 95th percentile" },
+      { value: "$0.003", label: "Per question on hosted models" },
+      { value: "6 wks", label: "Three pilots to one product" },
+    ],
+    sections: [
+      {
+        heading: "Client context",
+        body: "An impact consultancy that embeds teams in Indian government departments, with a conversational analytics product that lets officers ask questions of their department's data in plain language.",
+      },
+      {
+        heading: "What we built",
+        body: "One shared engine with a small settings folder per department, an answer layer that matches each question to a hand-checked catalogue instead of letting the AI write queries, eight layers of data guardrails, and an offline install kit for government servers.",
+      },
+      {
+        heading: "Business impact",
+        bullets: [
+          "Three separate pilots became one product in six weeks.",
+          "92% of held-out test questions understood correctly; every hand-checked answer matched.",
+          "A new department now takes an estimated 2 to 3 days to set up, against 5 to 7.",
         ],
       },
     ],

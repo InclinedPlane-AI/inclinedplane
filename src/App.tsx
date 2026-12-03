@@ -1,35 +1,17 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
-import Index from "./pages/Index";
-import Thesis from "./pages/Thesis";
-import ServicesPage from "./pages/Services";
-import Products from "./pages/Products";
-import ProductPipelineIQ from "./pages/ProductPipelineIQ";
-import ProductInclever from "./pages/ProductInclever";
-// import Industries from "./pages/Industries";
-import CaseStudies from "./pages/CaseStudies";
-import CaseStudyDetail from "./pages/CaseStudyDetail";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import Terms from "./pages/Terms";
-import CookiePolicy from "./pages/CookiePolicy";
-import Blogs from "./pages/Blogs";
-import BlogPostPage from "./pages/BlogPost";
-import Careers from "./pages/Careers";
-import Referral from "./pages/Referral";
 import CookieConsent from "./components/CookieConsent";
-import ChatWidget from "./components/ChatWidget";
 import SplashScreen from "./components/SplashScreen";
 import ScrollToTop from "./components/ScrollToTop";
+import { BookingProvider } from "./components/site/booking/BookingProvider";
+import { pageRoutes, pages, prefetchAllRoutes } from "./routes";
 
 const queryClient = new QueryClient();
 
@@ -67,6 +49,7 @@ const App = () => {
   useEffect(() => {
     if (splashDone) {
       document.documentElement.setAttribute("data-app-ready", "true");
+      prefetchAllRoutes(); // other page chunks, in the background (src/routes.tsx)
     }
   }, [splashDone]);
 
@@ -82,31 +65,22 @@ const App = () => {
             <Sonner />
             <BrowserRouter>
               <ScrollToTop />
+              <BookingProvider>
               <CookieConsent />
-              <ChatWidget />
               <AnimatePresence mode="wait">
-                <Routes>
-                  <Route path="/" element={<Index />} />
-                  <Route path="/thesis" element={<Thesis />} />
-                  <Route path="/services" element={<ServicesPage />} />
-                  <Route path="/products" element={<Products />} />
-                  <Route path="/products/pipelineiq" element={<ProductPipelineIQ />} />
-                  <Route path="/products/inclever" element={<ProductInclever />} />
-                  {/* <Route path="/industries" element={<Industries />} /> */}
-                  <Route path="/case-studies" element={<CaseStudies />} />
-                  <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
-                  <Route path="/about" element={<About />} />
-                  <Route path="/blog" element={<Blogs />} />
-                  <Route path="/blog/:slug" element={<BlogPostPage />} />
-                  <Route path="/careers" element={<Careers />} />
-                  <Route path="/referral" element={<Referral />} />
-                  <Route path="/contact" element={<Contact />} />
-                  <Route path="/privacy" element={<PrivacyPolicy />} />
-                  <Route path="/terms" element={<Terms />} />
-                  <Route path="/cookies" element={<CookiePolicy />} />
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
+                <Suspense fallback={null}>
+                  <Routes>
+                    <Route path="/services" element={<Navigate to="/capabilities" replace />} />
+                    <Route path="/inclever" element={<Navigate to="/products/inclever" replace />} />
+                    <Route path="/learn/what-is-context-engineering" element={<Navigate to="/context-engineering" replace />} />
+                    {pageRoutes.map(([path, { Component }]) => (
+                      <Route key={path} path={path} element={<Component />} />
+                    ))}
+                    <Route path="*" element={<pages.NotFound.Component />} />
+                  </Routes>
+                </Suspense>
               </AnimatePresence>
+              </BookingProvider>
             </BrowserRouter>
             <Analytics />
             <SpeedInsights />

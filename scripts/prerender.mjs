@@ -31,17 +31,19 @@
  *  Pair file: scripts/snapshot.mjs (Puppeteer body capture)
  *  Pair file: scripts/static-server.mjs (serves dist/ to Puppeteer)
  *  Pair file: scripts/summary.mjs (final report)
+ *  Pair file: scripts/og-images.mjs (per-route social cards, dist/og/*.jpg; 2026-12-03)
  *  Pair file: index.html (template with SEO_HEAD placeholder)
  *  Pair file: src/App.tsx (sets html[data-app-ready="true"])
  *
  *  Last reviewed: 2026-05-03
  * ========================================================================== */
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { getRoutes, SITE_URL, SITE_NAME } from "./seo-config.mjs";
+import { getRoutes, SITE_URL, SITE_NAME, resolveDefaultOgImage } from "./seo-config.mjs";
+import { generateOgImages } from "./og-images.mjs";
 import { startServer } from "./static-server.mjs";
 import { runSnapshot } from "./snapshot.mjs";
 import { printSummary } from "./summary.mjs";
@@ -88,10 +90,16 @@ function renderHead(route) {
     `<meta property="og:title" content="${escapeHtml(route.fullTitle)}" />`,
     `<meta property="og:description" content="${escapeHtml(route.description)}" />`,
     `<meta property="og:image" content="${route.ogImage}" />`,
+    `<meta property="og:image:secure_url" content="${route.ogImage}" />`,
+    `<meta property="og:image:type" content="${route.ogImage.endsWith(".png") ? "image/png" : "image/jpeg"}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(route.ogImageAlt ?? route.fullTitle)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(route.fullTitle)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`,
     `<meta name="twitter:image" content="${route.ogImage}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(route.ogImageAlt ?? route.fullTitle)}" />`,
   ];
 
   if (route.article) {
@@ -136,6 +144,30 @@ function outPathFor(routePath) {
 function injectHead(template, route) {
   const head = renderHead(route);
   return template.replace(PLACEHOLDER, () => head);
+}
+
+/**
+ * Route chunks are dynamic imports (src/routes.tsx), so without a hint the
+ * browser only finds them after the entry script has downloaded and run: a
+ * second round trip before React can render. This lists the chunks the
+ * snapshot saw the route load as <link rel="modulepreload">, right after the
+ * entry <script>, so all of them download in parallel. Skips the entry itself
+ * and anything Vite already preloads.
+ */
+function injectModulePreloads(html, modules) {
+  if (!modules?.length) return html;
+  const headEnd = html.search(HEAD_CLOSE_RE);
+  const head = html.slice(0, headEnd);
+  const links = [...new Set(modules)]
+    .filter((m) => !head.includes(`"${m}"`))
+    .map((m) => `<link rel="modulepreload" crossorigin href="${m}">`);
+  if (!links.length) return html;
+  const entry = head.match(/<script type="module"[^>]*><\/script>/);
+  if (entry) {
+    const at = entry.index + entry[0].length;
+    return html.slice(0, at) + "\n    " + links.join("\n    ") + html.slice(at);
+  }
+  return html.slice(0, headEnd) + links.join("\n") + "\n" + html.slice(headEnd);
 }
 
 function injectBody(headBakedHtml, capturedBody, noscriptBlock) {
@@ -199,6 +231,27 @@ async function main() {
   }
 
   const routes = getRoutes();
+
+  // -------------------------------------------------------------------------
+  // PASS 0 — social cards (dist/og/<key>.jpg). Non-fatal: any route without a
+  // card falls back to /og-image.png (meta tags and JSON-LD images both).
+  // -------------------------------------------------------------------------
+  let server = null;
+  let ogDone = new Set();
+  try {
+    server = await startServer({ distDir });
+    ogDone = await generateOgImages(routes, { baseUrl: server.url, distDir });
+  } catch (err) {
+    console.warn(`[prerender] ⚠ OG PASS failed: ${err?.message ?? err}. Using the shared image.`);
+  }
+  const fallbackOg = resolveDefaultOgImage();
+  for (const r of routes) {
+    if (ogDone.has(r.ogKey)) continue;
+    const old = r.ogImage;
+    r.ogImage = fallbackOg;
+    for (const ld of r.jsonLd) if (ld.image === old) ld.image = fallbackOg;
+  }
+
   console.log(`[prerender] HEAD PASS — ${routes.length} routes`);
   for (const route of routes) {
     const html = injectHead(template, route);
@@ -218,11 +271,10 @@ async function main() {
   // degradation, not a build failure. Build environments without Chromium
   // (some CI/CD images) should still produce a deployable artifact.
   // ---------------------------------------------------------------------
-  let server = null;
   let results = [];
   let bodyPassOk = false;
   try {
-    server = await startServer({ distDir });
+    server = server ?? (await startServer({ distDir }));
     console.log(`[prerender] static server on ${server.url}`);
 
     results = await runSnapshot(routes, { baseUrl: server.url });
@@ -248,7 +300,8 @@ async function main() {
       const outPath = outPathFor(r.path);
       const headBaked = readFileSync(outPath, "utf8");
       const noscriptBlock = renderNoscriptBlock(route);
-      const final = injectBody(headBaked, r.bodyHtml, noscriptBlock);
+      let final = injectBody(headBaked, r.bodyHtml, noscriptBlock);
+      final = injectModulePreloads(final, r.modules);
       writeFileSync(outPath, final, "utf8");
       merged++;
     }
@@ -266,6 +319,22 @@ async function main() {
   writeRss(routes, { distDir });
 
   printSummary(results);
+
+  // Verification markers (revamp, 2026-11-21): content items with
+  // `verified: false` render with a badge on staging and are HIDDEN in
+  // production builds (src/content/verify.ts). Report the count so a launch
+  // never silently drops proof the founder expects to see.
+  try {
+    const contentDir = resolve(repoRoot, "src/content");
+    let unverified = 0;
+    for (const f of readdirSync(contentDir).filter((n) => n.endsWith(".ts"))) {
+      unverified += (readFileSync(resolve(contentDir, f), "utf8").match(/verified:\s*false/g) || []).length;
+    }
+    const env = process.env.VITE_SITE_ENV === "staging" ? "staging (shown with badges)" : "production (hidden)";
+    console.log(`[prerender] VERIFY: ${unverified} unverified content item(s) in src/content, build mode ${env}.`);
+  } catch {
+    /* non-fatal */
+  }
 
   // Exit 0 even on warns/failures so a single bad route doesn't fail the
   // build — the summary is the source of truth for review.

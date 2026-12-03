@@ -123,4 +123,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://inclinedplane.com/sitemap.xml
+Sitemap: https://www.inclinedplane.com/sitemap.xml

@@ -29,8 +29,9 @@
  * ========================================================================== */
 
 import { useEffect } from "react";
+import seoRoutes from "virtual:seo-routes";
 
-const SITE_URL = "https://inclinedplane.com";
+const SITE_URL = "https://www.inclinedplane.com";
 const SITE_NAME = "InclinedPlane";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
@@ -80,30 +81,37 @@ const SEOHead = ({
   noIndex = false,
 }: SEOHeadProps) => {
   useEffect(() => {
-    const fullTitle = path === "/" ? title : `${title} | ${SITE_NAME}`;
+    // Prefer the build-time values (scripts/seo-config.mjs) so the browser
+    // shows exactly what the prerendered HTML carries; page props are the
+    // fallback for routes the config doesn't know (e.g. 404).
+    const known = seoRoutes[path];
+    const fullTitle = known?.title ?? (path === "/" ? title : `${title} | ${SITE_NAME}`);
+    const desc = known?.description ?? description;
+    const image = known?.image ?? ogImage;
+    const hide = known?.noIndex ?? noIndex;
     const canonicalUrl = `${SITE_URL}${path}`;
 
     document.title = fullTitle;
 
-    setMeta("name", "description", description);
+    setMeta("name", "description", desc);
     setMeta("name", "author", SITE_NAME);
 
     setLink("canonical", canonicalUrl);
 
     setMeta("property", "og:title", fullTitle);
-    setMeta("property", "og:description", description);
+    setMeta("property", "og:description", desc);
     setMeta("property", "og:url", canonicalUrl);
-    setMeta("property", "og:image", ogImage);
+    setMeta("property", "og:image", image);
     setMeta("property", "og:type", ogType);
     setMeta("property", "og:site_name", SITE_NAME);
     setMeta("property", "og:locale", "en_US");
 
     setMeta("name", "twitter:card", "summary_large_image");
     setMeta("name", "twitter:title", fullTitle);
-    setMeta("name", "twitter:description", description);
-    setMeta("name", "twitter:image", ogImage);
+    setMeta("name", "twitter:description", desc);
+    setMeta("name", "twitter:image", image);
 
-    if (noIndex) {
+    if (hide) {
       setMeta("name", "robots", "noindex, nofollow");
     } else {
       setMeta(
