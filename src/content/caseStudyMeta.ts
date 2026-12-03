@@ -32,11 +32,11 @@ export interface CaseStudyMeta {
 export const caseStudyMeta: Record<string, CaseStudyMeta> = {
   "erp-unification": {
     id: "erp-unification",
-    title: "Fifteen companies, five ERPs, one sales model.",
+    title: "Eight ERPs, fifteen countries, one sales model.",
     homeSummary:
-      "How we rebuilt a single-ERP Azure platform so three JD Edwards releases, Dynamics, Infor LN and regional systems feed one canonical model. The client named it its highest-impact program, and it is now growing into new data domains and regions.",
+      "How we rebuilt a single-ERP Azure platform so 15 operating companies in 15 countries, on 8 different ERP types, feed one canonical sales model. The client named it its highest-impact program, and more operating companies from other continents are next.",
     steps: ["build", "contextualize"],
-    headline: { value: "15", label: "Operating companies on one canonical model" },
+    headline: { value: "8 → 1", label: "ERP types in one sales model, across 15 countries" },
     secondary: { value: "2–3 wks", label: "To onboard an operating company" },
     region: "EMEA",
     featured: true,

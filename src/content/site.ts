@@ -211,8 +211,8 @@ export const legalNav: NavItem[] = [
 export const recentResults: { label: string; figure: string; line: string; caseStudyId: string }[] = [
   {
     label: "FTSE-listed industrial group, EMEA",
-    figure: "15 companies, 5+ ERPs, 1 model",
-    line: "Sales data from three JD Edwards releases, Dynamics and Infor LN in one canonical model.",
+    figure: "8 ERPs, 15 countries, 1 model",
+    line: "15 operating companies on 8 different ERP types in one sales model, with more continents to come.",
     caseStudyId: "erp-unification",
   },
   {

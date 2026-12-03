@@ -521,13 +521,13 @@ export const caseStudies: CaseStudy[] = [
     title: "A Schema-Agnostic Sales Platform for a FTSE-Listed Industrial Group",
     industry: "Industrial Manufacturing",
     summary:
-      "For a FTSE-listed UK industrial group with revenue in the billions, we rebuilt a single-ERP Azure platform so it takes data from any ERP or CRM. Three JD Edwards releases, Dynamics, Infor LN and regional systems now feed one canonical sales and opportunity model for 15 more EMEA operating companies, at 80M+ rows per ETL cycle.",
+      "For a FTSE-listed UK industrial group with revenue in the billions, we rebuilt a single-ERP Azure platform so it takes data from any ERP or CRM. 15 EMEA operating companies in 15 countries, on 8 distinct ERP types including three JD Edwards releases, now feed one canonical sales and opportunity model at 80M+ rows per ETL cycle, with more to onboard from other continents.",
     icon: Globe,
     image: imgErpUnification,
     stack: "Azure Data Factory, Azure Databricks, Azure Synapse Analytics, Power BI, Azure DevOps, Azure Key Vault",
     metrics: [
-      { value: "15", label: "Operating companies onboarded" },
-      { value: "5+", label: "ERP and CRM systems, 3 JD Edwards releases" },
+      { value: "8", label: "Distinct ERP types in one model" },
+      { value: "15", label: "Operating companies, 15 countries" },
       { value: "80M+", label: "Rows per ETL cycle, 3 to 4 cycles a day" },
       { value: "2–3", suffix: " wks", label: "To onboard a known ERP" },
     ],
@@ -539,7 +539,7 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "The challenge",
         bullets: [
-          "25 to 30 EMEA operating companies on five or more ERP and CRM systems, including JD Edwards 8.11, 9.0 and 9.2, which differ from one another.",
+          "25 to 30 EMEA operating companies, one per country, on many different ERPs: even JD Edwards came in three releases (8.11, 9.0 and 9.2) that differ from one another.",
           "The existing platform was hard-coded to one ERP release, so 10 to 15 operating companies were invisible to it.",
           "Sources never built for analytics: no declared keys, document numbers that change through the order lifecycle, and several legal entities in one database.",
           "Regional leaders assembled sales performance by hand from 15 to 20 dashboards, emailed reports and spreadsheets.",
@@ -552,11 +552,11 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "Business impact",
         bullets: [
-          "Sales and opportunity data from 15 more operating companies, across every ERP release, in one model refreshed three to four times a day.",
+          "15 operating companies in 15 countries, on 8 distinct ERP types, in one sales model refreshed three to four times a day.",
           "80M+ rows per ETL cycle; 15 to 20 reporting surfaces replaced by one governed report.",
           "A new operating company onboards in 2 to 3 weeks on a known ERP, 4 to 6 weeks on a new one.",
           "Named at the client's town hall as its highest-impact program, for business value and for the load it took off engineering.",
-          "Now extending to supplier and product data, and to operating companies in Asia and the Americas.",
+          "More operating companies to onboard from Asia and the Americas, and new data domains: supplier and product data.",
         ],
       },
     ],

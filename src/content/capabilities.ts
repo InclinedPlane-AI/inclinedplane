@@ -112,7 +112,7 @@ export const capabilities: Capability[] = [
     ],
     outcome: "One platform, one set of pipelines, and numbers people stop double-checking.",
     proof: {
-      text: "A schema-agnostic platform for 25 to 30 EMEA operating companies on five-plus ERPs, including three JD Edwards releases, processing 80 million rows or more per ETL cycle, three to four times a day.",
+      text: "A schema-agnostic platform bringing 15 operating companies in 15 countries, on 8 distinct ERP types, into one sales model, processing 80 million rows or more per ETL cycle, three to four times a day.",
       verified: true,
       caseStudyIds: ["erp-unification", "global-lead-time", "fmcg-edible-oil"],
     },

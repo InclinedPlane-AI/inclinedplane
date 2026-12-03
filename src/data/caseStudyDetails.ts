@@ -739,9 +739,9 @@ export const caseStudyDetails: Record<string, CaseStudyDetail> = {
     caseStudyId: "erp-unification",
     videoUrl: "",
     heroEyebrow: "14 · Industrial Manufacturing",
-    heroTitle: "Fifteen companies, five ERPs, one sales model",
+    heroTitle: "Eight ERPs, fifteen countries, one sales model",
     heroSubtitle:
-      "A FTSE-listed UK industrial group with revenue in the billions ran its EMEA operating companies on five or more ERP and CRM systems, including three JD Edwards releases that differ from one another. We rebuilt a platform made for one ERP so it takes all of them, and brought their sales and opportunity data into one canonical model. The client's leadership named it the group's highest-impact program.",
+      "A FTSE-listed UK industrial group with revenue in the billions ran its EMEA operating companies on whichever ERP each country had chosen. We rebuilt a platform made for one ERP so it takes any of them. So far, 15 operating companies in 15 countries, on 8 distinct ERP types including three JD Edwards releases, feed one canonical sales and opportunity model, with more to onboard from other continents. The client's leadership named it the group's highest-impact program.",
     sections: [
       {
         id: "opportunity",
@@ -750,7 +750,7 @@ export const caseStudyDetails: Record<string, CaseStudyDetail> = {
         heading: "Every country chose its own ERP. Nobody could see the whole region.",
         body: "The client operates in 80 to 90 countries through semi-autonomous operating companies, each free to choose its own systems. Over decades, every new operating company adopted whichever ERP was common locally, with no group-wide standard. Its EMEA division, the scope of this engagement, has 25 to 30 operating companies. Ten to fifteen were already unified on an internal Azure platform, but that platform was hard-coded to one JD Edwards release and the current Dynamics 365 CRM. The rest ran on JD Edwards 8.11, 9.0 and 9.2, earlier Dynamics implementations, Infor LN and region-specific systems, some in the cloud and some on on-premises databases. Even JD Edwards was not one system: each release has its own table layouts and codes, and local installations carry their own customizations, so a mapping written for one broke on the next. None of these systems was designed for analytics. Some had no declared primary keys, document numbers changed as a quote became an order and then an invoice, and some databases held more than one legal entity. Extending the platform was not a configuration change: its ingestion, transformation and modeling layers all assumed one source schema. Meanwhile, regional leaders pieced together sales performance by hand from 15 to 20 dashboards, emails and spreadsheets.",
         bullets: [
-          "25 to 30 EMEA operating companies on five or more ERP and CRM systems, each with its own schema and extract mechanics.",
+          "25 to 30 EMEA operating companies, one per country, on many different ERP and CRM systems, each with its own schema and extract mechanics.",
           "Three JD Edwards releases (8.11, 9.0 and 9.2) that differ from one another, alongside Dynamics, Infor LN and regional systems.",
           "10 to 15 operating companies invisible to the existing platform, which assumed a single ERP release.",
           "Sources never built for analytics: missing primary keys, changing document numbers, several legal entities in one database.",
@@ -795,11 +795,11 @@ export const caseStudyDetails: Record<string, CaseStudyDetail> = {
         id: "impact",
         label: "The Impact",
         number: "04",
-        heading: "Fifteen more companies in one model, and the client's highest-impact program",
-        body: "Sales and opportunity data from every EMEA operating company the old platform could not see now lands in one canonical model, whatever ERP or release it comes from. The platform processes 80 million rows or more per ETL cycle across a terabyte-scale estate, three to four cycles a day, and regional leadership works from one governed view instead of 15 to 20 reporting surfaces. Onboarding is a repeatable, sprint-sized job: 2 to 3 weeks for an operating company on an ERP the platform already knows, 4 to 6 weeks for the first instance of a new ERP type. At the client's town hall, leadership named it the program that contributed most, both in business value and in the pressure it took off the engineering teams. The program ran about twelve months from pilot to full EMEA rollout.",
+        heading: "Eight ERP types, fifteen countries, one model, and the client's highest-impact program",
+        body: "Today 15 operating companies in 15 countries, running 8 distinct ERP types, land their sales and opportunity data in one canonical model, whatever ERP or release it comes from, and more are lined up from other continents. The platform processes 80 million rows or more per ETL cycle across a terabyte-scale estate, three to four cycles a day, and regional leadership works from one governed view instead of 15 to 20 reporting surfaces. Onboarding is a repeatable, sprint-sized job: 2 to 3 weeks for an operating company on an ERP the platform already knows, 4 to 6 weeks for the first instance of a new ERP type. At the client's town hall, leadership named it the program that contributed most, both in business value and in the pressure it took off the engineering teams. The program ran about twelve months from pilot to full EMEA rollout.",
         bullets: [
-          "15 previously invisible operating companies onboarded to one canonical sales and opportunity model.",
-          "Five-plus ERP and CRM systems, including three JD Edwards releases, behind one set of definitions.",
+          "15 operating companies in 15 countries onboarded to one canonical sales and opportunity model, so far.",
+          "8 distinct ERP types, including three JD Edwards releases, behind one set of definitions.",
           "80M+ rows per ETL cycle, three to four cycles a day, on a terabyte-scale estate.",
           "15 to 20 reporting surfaces replaced by one governed view with row-level security.",
           "2 to 3 weeks to onboard a known-ERP operating company; 4 to 6 weeks for a new ERP type.",
