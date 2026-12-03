@@ -34,7 +34,7 @@ export const caseStudyMeta: Record<string, CaseStudyMeta> = {
     id: "erp-unification",
     title: "Eight ERPs, fifteen countries, one sales model.",
     homeSummary:
-      "How we rebuilt a single-ERP Azure platform so 15 operating companies in 15 countries, on 8 different ERP types, feed one canonical sales model. The client named it its highest-impact program, and more operating companies from other continents are next.",
+      "How we rebuilt a single-ERP Azure platform so 15 operating companies in 15 countries, on 8 different ERP types, feed one canonical sales model. The client named it its highest-impact program at its town hall; Asia, the Americas and new data domains are planned for 2027.",
     steps: ["build", "contextualize"],
     headline: { value: "8 → 1", label: "ERP types in one sales model, across 15 countries" },
     secondary: { value: "2–3 wks", label: "To onboard an operating company" },

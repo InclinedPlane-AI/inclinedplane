@@ -212,7 +212,7 @@ export const recentResults: { label: string; figure: string; line: string; caseS
   {
     label: "FTSE-listed industrial group, EMEA",
     figure: "8 ERPs, 15 countries, 1 model",
-    line: "15 operating companies on 8 different ERP types in one sales model, with more continents to come.",
+    line: "15 operating companies on 8 different ERP types in one sales model, refreshed four times a day.",
     caseStudyId: "erp-unification",
   },
   {

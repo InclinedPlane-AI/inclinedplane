@@ -27,10 +27,10 @@ export const caseStories: Record<string, CaseStory> = {
     context: "FTSE-listed UK industrial group · revenue in the billions · 80 to 90 countries",
     glance: [
       ["Client", "FTSE-listed UK industrial group, revenue in the billions"],
-      ["Scope", "EMEA division: 15 operating companies in 15 countries onboarded so far, more to come from other continents; sales and opportunity data first"],
+      ["Scope", "EMEA division: 15 operating companies in 15 countries on the platform today; sales and opportunity data first, Asia, the Americas and new domains planned for 2027"],
       ["Sources", "8 distinct ERP types, including JD Edwards (8.11, 9.0 and 9.2), Dynamics, Infor LN and regional systems, in the cloud and on-premises"],
       ["Platform", "Microsoft Azure end to end: Data Factory, Databricks, Synapse, Power BI, DevOps"],
-      ["Program", "About 12 months, pilot to full EMEA rollout; now growing into new data domains and regions"],
+      ["Program", "About 12 months, pilot to full EMEA rollout; 4 refreshes a day in production, 1 a day in dev, test and pre-prod"],
     ],
     highlights: [
       { value: "8", label: "Distinct ERP types in one model" },
@@ -50,7 +50,7 @@ export const caseStories: Record<string, CaseStory> = {
       ["A platform hard-coded to one ERP release", "Kept its medallion structure and governance; removed every assumption about the source schema"],
       ["JD Edwards 8.11, 9.0 and 9.2 differ from one another", "Release-specific mappings inside one framework, so a new release is configuration, not new code"],
       ["Source tables with no declared primary keys", "Business keys inferred from the data and tested for uniqueness and completeness before any merge"],
-      ["Moving only what changed, several times a day", "Last-amended watermarks where reliable, phase-aware watermarks for quotes and orders, full loads where nothing is reliable"],
+      ["Moving only what changed, four times a day in production", "Last-amended watermarks where reliable, phase-aware watermarks for quotes and orders, full loads where nothing is reliable"],
       ["Document numbers that change as a quote becomes an order and an invoice", "Lifecycle phases profiled first; every document linked back to the quote it started as"],
       ["Two legal entities sharing one ERP database", "Inter-company rules in the model: internal transactions excluded, shared costs reported at the agreed share, summary rows ignored"],
       ["Upstream schemas change without warning", "Schema drift detected and handled without failing the pipeline"],
