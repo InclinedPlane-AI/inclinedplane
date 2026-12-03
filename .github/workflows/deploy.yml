@@ -122,24 +122,14 @@ jobs:
         # We already built dist/ above. Do NOT re-run `vercel build` (which
         # would re-execute `npm run build` per vercel.json's buildCommand
         # and waste 3+ minutes redoing the entire Playwright snapshot).
-        # Instead, hand-construct the .vercel/output/ directory per the
-        # Vercel Build Output API spec: static files in static/, plus a
-        # config.json carrying our routing rules from vercel.json.
+        # scripts/vercel-output.mjs writes .vercel/output/ per the Build
+        # Output API v3 and carries vercel.json's redirects and headers into
+        # config.json (`--prebuilt` ignores vercel.json). Switched from the
+        # inline config at the revamp launch (2026-12-03) so the revamp's
+        # redirects (e.g. /services -> /capabilities) apply in production.
+        # No --noindex here: that flag is for staging only.
         # https://vercel.com/docs/build-output-api/v3
-        run: |
-          mkdir -p .vercel/output/static
-          cp -r dist/. .vercel/output/static/
-          cat > .vercel/output/config.json <<'JSON'
-          {
-            "version": 3,
-            "cleanUrls": true,
-            "trailingSlash": false,
-            "routes": [
-              { "handle": "filesystem" },
-              { "src": "/((?!api/).*)", "dest": "/index.html" }
-            ]
-          }
-          JSON
+        run: node scripts/vercel-output.mjs
 
       - name: Deploy prebuilt artifact to Vercel
         run: vercel deploy --prebuilt --prod --token=${VERCEL_TOKEN}

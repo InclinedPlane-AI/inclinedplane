@@ -200,7 +200,7 @@ Legend: [x] done · [~] in progress · [ ] not started
 - [x] `llms.txt`, manifest, icons, new 1200×630 `og-image.png`
 - [ ] Per-page OG images (currently one shared image)
 - [x] SEO entries for the four new routes (Article + FAQPage on /context-engineering; Article with verified citations on /insights; CollectionPage on /resources); llms.txt updated
-- [ ] Switch production `deploy.yml` packaging to `node scripts/vercel-output.mjs` **at launch** (else redirects won't apply in prod)
+- [x] Switch production `deploy.yml` packaging to `node scripts/vercel-output.mjs` **at launch** (else redirects won't apply in prod), done in the launch-config PR
 
 ### Phase 4: QA
 - [x] `VITE_SITE_ENV=staging npm run build`: **46 ok, 0 warn, 0 failed**; all routes have `<noscript>`; sitemap 42 URLs; RSS 7
@@ -274,3 +274,4 @@ Legend: [x] done · [~] in progress · [ ] not started
 | 2026-12-03 | feat/seo-og-performance | SEO/AEO: canonical, sitemap, schema and llms.txt on the www domain; short `<title>`s (`seoTitle` in `caseStudyMeta.ts`); a 1200×630 social card per page, built at prerender (`scripts/og-images.mjs`, `dist/og/`) with og:image size/alt tags; page images in JSON-LD; `SEOHead` reads the build-time values (`virtual:seo-routes`) so it no longer overwrites them in the browser. |
 | 2026-12-03 | feat/seo-og-performance | Case study rows (/case-studies, Industries) show the case photo as a thumbnail. Old case study images (18 files in `src/assets`) and the external case video link removed. |
 | 2026-12-03 | feat/seo-og-performance | Phone speed: pages load as separate chunks, with each page's chunks preloaded from its HTML; demo posters as WebP and only loaded near the viewport; client logos and the founder photo resized. Lighthouse mobile (median of 3, local brotli server): home 75 → 86 (1.4 MB → 0.94 MB), EMEA case study 88 → 91, Industries 92 → 94, IncLever 83 → 90. No horizontal overflow on any page at 360 or 390 px. |
+| 2026-12-03 | chore/launch-deploy-config | Launch: production `deploy.yml` packages with `scripts/vercel-output.mjs` (no `--noindex`), so vercel.json redirects and headers reach production. |

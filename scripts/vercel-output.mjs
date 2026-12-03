@@ -17,10 +17,8 @@
 //   node scripts/vercel-output.mjs --noindex    # staging / previews: adds
 //                                               # X-Robots-Tag: noindex
 //
-// Used by: .github/workflows/deploy-staging.yml (and local manual deploys).
-// Production's deploy.yml still writes config.json inline. Switch it to this
-// script when `revamp` merges to main (tracked in docs/revamp/PROGRESS.md),
-// otherwise the redirects below won't apply in production.
+// Used by: .github/workflows/deploy-staging.yml (with --noindex) and
+// .github/workflows/deploy.yml (production, since the revamp launch).
 // =============================================================================
 
 import fs from "node:fs";
