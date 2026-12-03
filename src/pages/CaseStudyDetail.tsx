@@ -5,6 +5,7 @@
  * Stories come from src/data/caseStudyDetails.ts; tags and titles from
  * src/content/caseStudyMeta.ts.
  */
+import { CaseVisual } from "@/components/site/cases/CaseVisual";
 import { capabilityById } from "@/content/capabilities";
 import { SHOW_UNVERIFIED } from "@/content/verify";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -57,6 +58,15 @@ const CaseStudyDetailPage = () => {
           )}
         </div>
       </section>
+
+      {/* Brand visual: the capability incline for this case study */}
+      <div className="bg-white">
+        <div className="ip-container pt-[clamp(24px,3vw,40px)]">
+          <div className="aspect-[16/9] overflow-hidden rounded-xl sm:aspect-[16/6] lg:aspect-[16/5]">
+            <CaseVisual id={entry.id} steps={meta.steps} />
+          </div>
+        </div>
+      </div>
 
       {/* Key results + meta */}
       <section aria-label="Key results" className="border-b border-ip-rule bg-white">

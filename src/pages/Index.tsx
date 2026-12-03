@@ -9,7 +9,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { recentResults, site } from "@/content/site";
 import { capabilityById } from "@/content/capabilities";
-import { industries } from "@/content/industries";
+import { industries, industryImage } from "@/content/industries";
 import { flags } from "@/content/flags";
 import { SHOW_UNVERIFIED } from "@/content/verify";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -221,6 +221,18 @@ const Index = () => {
                 to={`/industries#${ind.id}`}
                 className="group flex flex-col gap-2.5 border-b border-ip-rule-strong py-7 pr-6 no-underline text-black"
               >
+                <span className="mb-3 block aspect-[4/3] overflow-hidden rounded-lg">
+                  <img
+                    {...industryImage(ind)}
+                    alt=""
+                    sizes="(min-width: 1024px) 240px, (min-width: 640px) 50vw, 100vw"
+                    width={800}
+                    height={500}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover grayscale contrast-[1.05] transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0"
+                  />
+                </span>
                 <span className="text-[22px] font-semibold leading-[1.2] group-hover:underline underline-offset-4 decoration-1">{ind.name}</span>
                 <span className="text-[16px] leading-[1.55] text-ip-body">{ind.short}</span>
               </Link>

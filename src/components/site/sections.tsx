@@ -2,6 +2,7 @@
  * Reusable page sections for the revamp, all derived from the founder's
  * homepage language. Pages compose these; avoid one-off restyling.
  */
+import { CaseVisual } from "@/components/site/cases/CaseVisual";
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { site } from "@/content/site";
@@ -486,8 +487,17 @@ export function CaseStudyCard({ id, size = "default" }: { id: string; size?: "de
       className={cn(
         "group relative flex flex-col gap-[18px] rounded-xl border border-ip-rule-strong border-t-4 border-t-ip-orange bg-white transition-[border-color] duration-200 hover:border-black hover:border-t-ip-orange",
         size === "feature" ? "p-[clamp(24px,3vw,40px)]" : "p-[clamp(22px,2.6vw,32px)]",
+        "overflow-hidden",
       )}
     >
+      <div
+        className={cn(
+          "aspect-[16/7] overflow-hidden",
+          size === "feature" ? "-mx-[clamp(24px,3vw,40px)] -mt-[clamp(24px,3vw,40px)]" : "-mx-[clamp(22px,2.6vw,32px)] -mt-[clamp(22px,2.6vw,32px)]",
+        )}
+      >
+        <CaseVisual id={id} steps={meta.steps} className="transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+      </div>
       <div className="ip-label-sm">
         {cs.industry}
         {meta.region ? `, ${meta.region}` : ""}
