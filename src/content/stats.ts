@@ -15,11 +15,12 @@ export const proofStats: Stat[] = [
   {
     value: "20+",
     label: "Conversational analytics agents deployed",
-    source: "Delivery count across client engagements",
-    verified: false,
+    source: "Delivery count across client engagements (locked by Mohan, 2026-12-03)",
+    verified: true,
   },
-  { value: "550+ TB", label: "Data under management", source: "Sum across managed platforms", verified: false },
-  { value: "600+", label: "Dashboards in production", source: "Client BI estates we built or run", verified: false },
+  // Rounded down to conservative floors for launch (Mohan, 2026-12-03); replace with audited totals later.
+  { value: "500+ TB", label: "Data under management", source: "Sum across managed platforms", verified: true },
+  { value: "500+", label: "Dashboards in production", source: "Client BI estates we built or run", verified: true },
   {
     value: "40+",
     label: "Countries served",
@@ -28,9 +29,9 @@ export const proofStats: Stat[] = [
   },
   {
     value: "2 to 6 wks",
-    label: "New ERP onboarded in",
-    source: "EMEA multi-ERP platform case study",
-    verified: false,
+    label: "New operating company onboarded in",
+    source: "EMEA multi-ERP platform case study: 2 to 3 weeks on a known ERP, 4 to 6 on a new ERP type",
+    verified: true,
   },
 ];
 

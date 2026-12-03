@@ -290,7 +290,7 @@ export const capabilities: Capability[] = [
     outcome: "AI that moves from pilot to production, on data you can trust and govern.",
     proof: {
       text: "20+ conversational analytics agents deployed on governed enterprise data.",
-      verified: false,
+      verified: true,
       caseStudyIds: ["governed-finance-semantic-layer"],
     },
     faq: [

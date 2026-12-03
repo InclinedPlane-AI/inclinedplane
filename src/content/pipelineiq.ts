@@ -41,7 +41,7 @@ export const piqLine = "Know every morning whether your data is safe to use.";
 
 export const piqStatus: Verifiable & { text: string } = {
   text: "MVP, running on an Azure Data Factory, Databricks and Synapse estate.",
-  verified: false,
+  verified: true,
 };
 
 export const piqPillars = [
@@ -118,7 +118,7 @@ export const piqFindings = [
 
 export const piqAlertNoise: Verifiable & { text: string } = {
   text: "In its first deployment, alert rules tuned with the platform team turned 368 raw alerts into a handful of signals.",
-  verified: false,
+  verified: true,
 };
 
 export const piqRoadmap = [

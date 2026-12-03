@@ -1,7 +1,7 @@
 {
-  "_note": "Source for the one-page AI data readiness checklist (public/downloads/*.pdf, built by scripts/build-checklist-pdf.mjs) and the checklist offer on the site. DRAFT v0.1 awaiting founder review. Edit here, then run: node scripts/build-checklist-pdf.mjs",
-  "version": "v0.1 draft, November 2026",
-  "status": "draft",
+  "_note": "Source for the one-page AI data readiness checklist (public/downloads/*.pdf, built by scripts/build-checklist-pdf.mjs) and the checklist offer on the site. v1.0, signed off for launch 2026-12-03. Edit here, then run: node scripts/build-checklist-pdf.mjs",
+  "version": "v1.0, December 2026",
+  "status": "final",
   "file": "/downloads/inclinedplane-ai-data-readiness-checklist.pdf",
   "title": "AI data readiness checklist",
   "subtitle": "Sixteen checks to run before an AI agent touches your data. Tick only what you can show evidence for, not what you believe to be true.",

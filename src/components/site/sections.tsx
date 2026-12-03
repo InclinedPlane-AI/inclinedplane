@@ -336,7 +336,7 @@ export function IncleverCard({ connector = true }: { connector?: boolean }) {
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link to="/products/inclever#demo" className={buttonClass("primary", "md", "px-[22px] py-3.5 text-base")}>
-              Try the interactive demo
+              See the demo
             </Link>
             <Link to="/products/inclever" className="ip-link text-base">
               How IncLever works
@@ -361,7 +361,7 @@ export function IncleverDemoFrame() {
         tag="Demo data · sample data"
         label="Short clip of the IncLever demo: an audit run, the problems it found, and AI questions being checked"
       />
-      <p className="m-0 text-[14px] text-ip-body">Interactive demo, about 5 minutes, sample data, nothing to install.</p>
+      <p className="m-0 text-[14px] text-ip-body">A short clip from the IncLever demo, on sample data. Ask us for a live walkthrough.</p>
     </>
   );
 }

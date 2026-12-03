@@ -27,7 +27,7 @@ export const site = {
 
   /** Plain "what we do" statement for people and AI assistants (brief §11.5). */
   whatWeDo:
-    "InclinedPlane is a data engineering and AI readiness firm. We modernize enterprise data platforms on Microsoft Azure and Fabric, Databricks, AWS and Snowflake, then make the data trusted, contextualized and ready for AI agents. We work with CIOs, CDOs and heads of data at mid-to-large enterprises in the US, UK and Europe, from a delivery base in Bengaluru, India.",
+    "InclinedPlane is a data engineering and AI readiness firm. We modernize enterprise data platforms on Microsoft Azure and Fabric, Databricks, AWS and Snowflake, then make the data trusted, contextualized and ready for AI agents. We work with CIOs, CDOs and heads of data at mid-to-large enterprises in the US, the UK, Europe, the Middle East and Singapore, from a delivery base in Bengaluru, India.",
 
   cta: {
     primary: "Book an AI readiness review",

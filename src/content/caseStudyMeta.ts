@@ -92,7 +92,7 @@ export const caseStudyMeta: Record<string, CaseStudyMeta> = {
     id: "capital-equipment",
     title: "A capital equipment manufacturer lays its data foundation ahead of growth.",
     steps: ["build"],
-    headline: { value: "ERP", label: "Implementation and governance groundwork" },
+    headline: { value: "100%", label: "ERP adoption visible in real time" },
     order: 5,
   },
   "ecom-inventory": {
@@ -114,7 +114,7 @@ export const caseStudyMeta: Record<string, CaseStudyMeta> = {
     id: "pharma-mnc",
     title: "Sales ERP data turned into operational, tactical and strategic views for a pharmaceutical MNC.",
     steps: ["build", "activate"],
-    headline: { value: "3", label: "Decision levels served from one layer" },
+    headline: { value: "Daily", label: "Sales steering, up from monthly reviews" },
     order: 8,
   },
   "energy-audit": {
@@ -128,7 +128,7 @@ export const caseStudyMeta: Record<string, CaseStudyMeta> = {
     id: "solar-bi",
     title: "Project delays and supplier dependencies made visible for a solar infrastructure business.",
     steps: ["build", "activate"],
-    headline: { value: "4", label: "Project functions in one view" },
+    headline: { value: "Hours → mins", label: "Project review preparation" },
     order: 10,
   },
   "ev-battery-predictive": {
@@ -149,14 +149,14 @@ export const caseStudyMeta: Record<string, CaseStudyMeta> = {
     id: "vc-edtech",
     title: "A venture-funded education company gets its first reliable BI foundation.",
     steps: ["build", "activate"],
-    headline: { value: "BI", label: "Foundation from scattered data" },
+    headline: { value: "Weeks → mins", label: "Board and investor reporting" },
     order: 13,
   },
   "cultural-heritage": {
     id: "cultural-heritage",
     title: "Evidence-based planning for cultural sites in the Middle East.",
     steps: ["activate"],
-    headline: { value: "Geo", label: "Population and landmark analysis" },
+    headline: { value: "4", label: "Data layers behind every site decision" },
     region: "Middle East",
     order: 14,
   },

@@ -169,7 +169,7 @@ const About = () => (
         </div>
         <div>
           <Label className="mb-3">Clients</Label>
-          <p className="m-0 text-[20px] font-semibold leading-[1.3]">US, UK and Europe</p>
+          <p className="m-0 text-[20px] font-semibold leading-[1.3]">US, UK, Europe, Middle East and Singapore</p>
           <p className="mt-2 mb-0 text-[16px] leading-[1.55] text-ip-body">Mid-to-large enterprises, many with operating companies in several countries.</p>
         </div>
         <div>

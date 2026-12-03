@@ -204,27 +204,27 @@ Legend: [x] done · [~] in progress · [ ] not started
 ### Phase 4: QA
 - [x] `VITE_SITE_ENV=staging npm run build`: **46 ok, 0 warn, 0 failed**; all routes have `<noscript>`; sitemap 42 URLs; RSS 7
 - [x] Production-mode check: no verify badges, unverified stats hidden, one h1 per page, no runtime errors
-- [ ] Forms tested end to end on staging (assessment form, contact, demo request, referral)
+- [x] Forms tested end to end on staging (assessment form, contact, demo request, referral): confirmed by Mohan 2026-12-03
 - [ ] Full anti-slop pass by a human reviewer on staging
 - [x] Responsive pass (2026-11-22): every route audited at 320/375/414/768/1024 for horizontal overflow (0 remaining), tap targets (≥40px or enlarged invisible hit areas), and iOS input zoom (form text 16px on phones). Phones get a compact header with a Book button, a full-screen booking dialog and a taller calendar.
 - [ ] Lighthouse + accessibility pass; code-split routes with React.lazy (check prerender still waits for content)
 
 ## 6b. Open content items for the team (all badged on staging, hidden in production)
 
-- Founder review of the checklist PDF (`src/content/checklist.json`, draft v0.1).
-- Proof strip figures still open: 20+ agents, 550+ TB, 600+ dashboards, 2 to 6 weeks ERP onboarding (and the same "20+ agents" proof line on the Enable capability). ~~40+ countries~~ (Middle East, Europe, UK, US, Singapore), ~~partner list~~ (Databricks, Microsoft, Anthropic; AWS, Snowflake, dbt shown as "also delivering on"; ISO 27001 removed for now) and ~~founder credentials~~ confirmed by Mohan 2026-12-03. (~~"Offices in the United States and India"~~ confirmed 2026-11-22.)
+- ~~Founder review of the checklist PDF~~: v1.0 signed off 2026-12-03, PDF rebuilt.
+- ~~Proof strip~~: all five locked for launch 2026-12-03 (20+ agents; 500+ TB and 500+ dashboards rounded down from 550+/600+; 40+ countries; "new operating company onboarded in 2 to 6 wks", relabelled to match the EMEA case study). Replace with audited totals later. ~~Partner list~~ (Databricks, Microsoft, Anthropic; AWS, Snowflake, dbt as "also delivering on"; ISO 27001 removed for now) and ~~founder credentials~~ confirmed. Client regions now read US, UK, Europe, Middle East and Singapore (site, About, llms.txt, SEO).
 - ~~Founder quote~~: new quote written at Mohan's request 2026-12-03 (her draft used banned words); Keerthana may reword it. Headshot + team photos (December shoot). Should Mohan Gowda T appear in the delivery bench?
 - Capabilities to verify: MDM, ontologies, knowledge graphs, MCP, vector DBs; every tool in `src/content/tools.ts` is `verified: false` (31 tools: the whole tools table is hidden in production until confirmed). Partner dots now only on Azure, Databricks, Fabric and Claude.
 - ~~A Contextualize/Enable case study~~: the governed finance semantic layer (session 3) now backs both, and the Contextualize proof line. The EMEA platform keeps Contextualize as a proposed tag.
 - **New case study figures** come from the delivery teams' documents (EMEA platform write-up and "Case Studies – Detailed", Nov 2026). The old EMEA page said "~100M rows a day"; the new write-up says 80M+ rows per ETL cycle, three cycles a day, and that figure is now used everywhere. Delivery leads should confirm.
-- Case study headline values that are labels, not results (capital-equipment, vc-edtech, cultural-heritage, pharma-mnc, solar-bi): need measured figures from delivery leads.
-- Learn articles cite Cognizant, Gartner (D&A Summit 2026) and Cloudera/HBR figures from the brief: add source links or remove.
-- IncLever "how it runs" wording (in tenant, read-only); external demo link (claude.ai artifact) must be public.
-- PipelineIQ status line, "368 raw alerts" metric, first-deployment findings: confirm OK to publish.
+- Case study headlines (capital-equipment, vc-edtech, cultural-heritage, pharma-mnc, solar-bi) now state a result taken from each study's own Impact section (2026-12-03); swap in measured figures from delivery leads later.
+- ~~Learn articles~~: the one remaining figure (Cloudera/HBR 7%) now links its source and uses its exact wording (2026-12-03).
+- ~~IncLever "how it runs"~~ confirmed 2026-12-03. The external interactive demo link is removed for launch: the hero asks for a live demo and the clip stays.
+- ~~PipelineIQ status line and "368 raw alerts"~~ confirmed 2026-12-03.
 - Careers: "Remote-first" wording vs the Bengaluru delivery base; careers email; hiring timing.
-- Proposed blocks in `src/content/flags.ts` need founder sign-off (all on for staging).
+- ~~Proposed blocks in `src/content/flags.ts`~~: all five signed off 2026-12-03.
 - ~~**Insights figures**~~ (`src/content/insights.ts`): re-checked against every source page 2026-12-03; 28 verified (22 with wording corrected to match the source), the undated Gartner $12.9M figure dropped. gartner.com and snowflake.com block automated checks, so those figures rest on the secondary report.
-- **PipelineIQ in the Solutions menu:** owner's call, founder sign-off pending.
+- ~~**PipelineIQ in the Solutions menu**~~: signed off 2026-12-03.
 - **Client logos** (`src/content/clients.ts`, files in `public/clients/`): 12 logos. Seven from the companies' own sites (Revlon, Rotimatic, Duroflex, Cocoblu, Kanoria/KCIL, Tarasafe, Masoom); five supplied by Mohan's team on 2026-11-22 (Arenco, Global Development Initiative (GDi), VSM Software, Noble Bioresources, Examly). Supplied files were traced to single-colour SVG silhouettes; GDi's magenta 'G' keeps a knockout gap. Arenco's logo replaced the Golden Sands mark (same client, parent brand). The first VSM file was the wrong company and was replaced the same day. GDi = Global Development Initiative (confirmed by Mohan's team, 2026-11-22). Permission for all 12 confirmed by Mohan's team (2026-11-22): `verified: true`, shown in production.
 - ~~**Testimonials**~~ (`src/content/testimonials.ts`): Sachin Vasanth Shenoy's quote approved 2026-12-03; the two layout placeholders were removed.
 
@@ -259,3 +259,4 @@ Legend: [x] done · [~] in progress · [ ] not started
 | 2026-11-22 | PR #21 | Product pages: PipelineIQ and IncLever rebuilt as stories with interactive chapters; PipelineIQ demo clip on product and Solutions pages |
 | 2026-11-23 | PR #22 | Merge `main` into `revamp`: keeps PR #10's `ubuntu-24.04` pin in `deploy.yml`, so the launch PR doesn't undo it |
 | 2026-12-03 | content/launch-verification | Launch verification: 28 insights figures re-checked and verified (22 reworded to match sources, 1 dropped); partners set to Databricks, Microsoft, Anthropic (ISO and Snowflake Partner removed); founder quote, credentials, Sachin's testimonial and 40+ countries approved; placeholder testimonials removed. |
+| 2026-12-03 | content/launch-verification | Go-live pass: homepage numbers locked, IncLever and PipelineIQ claims confirmed, IncLever external demo link removed, checklist v1.0 + PDF rebuilt, five case study headlines restated from their Impact sections, Learn citation linked, flags signed off, client regions extended. Only capability items and the tools table remain unverified; the About delivery bench stays a staging-only placeholder. |

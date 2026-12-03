@@ -9,7 +9,7 @@
  */
 import { Link } from "react-router-dom";
 import { site } from "@/content/site";
-import { incleverDemoUrl, incleverPains, auditStages, verdicts, answerLevels, tasks, surfaces, personas, comparison, howItRuns, incleverFaq } from "@/content/inclever";
+import { incleverPains, auditStages, verdicts, answerLevels, tasks, surfaces, personas, comparison, howItRuns, incleverFaq } from "@/content/inclever";
 import { SHOW_UNVERIFIED } from "@/content/verify";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { ArrowIcon, Label, Verified, VerifyBadge, buttonClass } from "@/components/site/primitives";
@@ -53,10 +53,11 @@ function ChapterLabel({ n, children, onDark = false }: { n: number; children: st
   );
 }
 
+/** The external interactive demo is offline for launch (Mohan, 2026-12-03): the hero asks for a live demo instead. */
 function DemoLink({ variant = "primary" as "primary" | "secondary" }) {
   return (
-    <a href={incleverDemoUrl} target="_blank" rel="noopener" className={buttonClass(variant)}>
-      Try the interactive demo
+    <a href="#demo-request" className={buttonClass(variant)}>
+      Request a live demo
       <ArrowIcon />
     </a>
   );
