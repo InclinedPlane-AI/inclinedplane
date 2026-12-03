@@ -37,6 +37,13 @@ export const proofStats: Stat[] = [
 
 export interface Partner extends Verifiable {
   name: string;
+  /**
+   * Official partner badge or logo, served from public/partners/ (SVG
+   * preferred, or a PNG at least 96px tall). Use the file each partner
+   * programme issues (Microsoft requires its partner badge, not the corporate
+   * logo). When unset, the strip shows the name as a text pill.
+   */
+  logo?: string;
 }
 
 /**

@@ -206,11 +206,15 @@ export function ProofStrip() {
       {partners.length > 0 && (
         <div className="ip-container flex flex-wrap items-center gap-x-3 gap-y-2.5 pt-1 pb-10">
           <span className="ip-label-sm mr-2">Certified and partnered</span>
-          {partners.map((p) => (
-            <span key={p.name} className="rounded-full border border-ip-rule-strong px-3.5 py-[7px] text-[13px] text-ip-body">
-              {p.name}
-            </span>
-          ))}
+          {partners.map((p) =>
+            p.logo ? (
+              <img key={p.name} src={p.logo} alt={`${p.name} partner`} loading="lazy" className="h-7 w-auto max-w-[160px] object-contain sm:h-8" />
+            ) : (
+              <span key={p.name} className="rounded-full border border-ip-rule-strong px-3.5 py-[7px] text-[13px] text-ip-body">
+                {p.name}
+              </span>
+            ),
+          )}
           {partners.some((p) => !p.verified) && <VerifyBadge />}
           {alsoBuildOn.length > 0 && (
             <span className="text-[13px] text-ip-muted sm:ml-3">

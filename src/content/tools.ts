@@ -1,8 +1,8 @@
 /**
  * "We work with the stack you already have." Grouped by the four steps,
  * as on the founder's homepage. `certified` marks a partner platform (orange
- * dot): only Databricks, Microsoft and Anthropic (Mohan, 2026-12-03). Every entry needs `verified: true` before launch:
- * a delivery lead must confirm we have used it on a real project.
+ * dot): only Databricks, Microsoft and Anthropic (Mohan, 2026-12-03). The whole list was confirmed for launch by Mohan
+ * (2026-12-03). Add a new tool with `{ verified: false }` until confirmed.
  */
 import type { StepId } from "./capabilities";
 import type { Verifiable } from "./verify";
@@ -21,7 +21,7 @@ export interface ToolGroup {
 const t = (name: string, opts: { certified?: boolean; verified?: boolean } = {}): Tool => ({
   name,
   certified: opts.certified ?? false,
-  verified: opts.verified ?? false,
+  verified: opts.verified ?? true,
 });
 
 export const toolGroups: ToolGroup[] = [
