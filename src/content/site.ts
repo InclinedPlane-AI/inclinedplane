@@ -210,15 +210,15 @@ export const legalNav: NavItem[] = [
  */
 export const recentResults: { label: string; figure: string; line: string; caseStudyId: string }[] = [
   {
-    label: "EMEA industrial manufacturer",
-    figure: "20 dashboards → 1 report",
-    line: "One sales view across 25 to 30 companies on 5+ ERPs.",
+    label: "FTSE-listed industrial group, EMEA",
+    figure: "15 companies, 5+ ERPs, 1 model",
+    line: "Sales data from three JD Edwards releases, Dynamics and Infor LN in one canonical model.",
     caseStudyId: "erp-unification",
   },
   {
-    label: "Manufacturer, finance",
-    figure: "Finance AI that won't guess",
-    line: "An AI agent answers from governed metrics, or says why it can't.",
-    caseStudyId: "governed-finance-semantic-layer",
+    label: "Government AI, India",
+    figure: "3 pilots → 1 product",
+    line: "Answers officers can check, on data that stays on government servers.",
+    caseStudyId: "gov-ai-pilots-to-product",
   },
 ];
