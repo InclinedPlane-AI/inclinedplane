@@ -102,8 +102,8 @@ export const site = {
  * Formspree with the booking's IDs, then a confirmation. Fallback for people
  * who can't find a slot: the same questions + name/email, no calendar.
  *
- * Calendly event: the founder's 45-minute "AI Data Readiness Assessment"
- * (connected 2026-11-22). Calendly's free plan is enough: the embed tells the
+ * Calendly event: the founder's free 30-minute "AI Data Readiness Review"
+ * (connected 2026-11-22; the URL slug still says "assessment", keep it). Calendly's free plan is enough: the embed tells the
  * page when a booking is made (no webhooks needed). Each booking carries UTM
  * tags (utm_source=website, utm_medium=cta, utm_content=<button>) so the
  * Calendly booking shows which call to action it came from.

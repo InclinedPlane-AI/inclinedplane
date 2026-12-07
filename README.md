@@ -84,8 +84,9 @@ afterward."
 **The name.** An inclined plane is the simplest machine for moving heavy
 loads with less effort. Data has gravity; we provide the leverage.
 
-**One next step everywhere:** *Book an AI Data Readiness Assessment*: free,
-45 minutes, on the visitor's own data.
+**One next step everywhere:** *Book an AI Data Readiness Review*: free,
+30 minutes, no data access needed. A paid, fixed-scope AI Data Readiness
+Assessment can follow.
 
 ---
 
@@ -100,7 +101,7 @@ what worked and rebuilds the rest around one message.
 |---|---|
 | Dark theme with glass, aurora, orbital and 3D effects | The founder's light, restrained design: one memorable moment per page |
 | Six "layer" service names | Four named capabilities on one path, one page each |
-| "Book a discovery call" on /contact | One action everywhere: the AI Data Readiness Assessment, plus a free checklist for visitors not ready to talk |
+| "Book a discovery call" on /contact | One action everywhere: the free AI Data Readiness Review, plus a free checklist for visitors not ready to talk |
 | Generic industry statistics, unverifiable figures | Only claims tied to delivered work; unconfirmed items are flagged and hidden in production |
 | Case studies behind video and stock-photo heroes | Outcome-led case studies with plain results and capability tags |
 | Placeholder chatbot | Removed |
@@ -129,7 +130,7 @@ reasoning in `DESIGN_NOTES.md`.
 | `/capabilities/context-engineering` | Contextualize, with the "same question, two answers" demo |
 | `/capabilities/ai-agent-readiness` | Enable, with IncLever, the agent fit assessment and the "keep it ready" run service |
 | `/capabilities/agentic-analytics` | Activate |
-| `/assessment` | The AI Data Readiness Assessment: what it covers, a sample findings report, how it works, booking, FAQ |
+| `/assessment` | The free AI Data Readiness Review (and the paid Assessment that can follow): what it covers, a sample findings report, how it works, booking, FAQ |
 | `/products`, `/products/inclever`, `/products/pipelineiq` | Our accelerators ("the trust layer: from pipeline to answer") |
 | `/case-studies`, `/case-studies/:slug` | Featured pair, then every case study, filterable by capability and industry |
 | `/industries` | Manufacturing and distribution first, then FMCG, energy, logistics, retail |

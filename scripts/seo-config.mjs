@@ -370,7 +370,7 @@ const staticRoutes = [
       "We engineer and modernize enterprise data platforms on the stack you already have, then make them trusted, contextualized and ready for AI agents.",
     titleTemplate: "raw", // homepage uses title verbatim, no " | InclinedPlane" suffix
     noscriptSummary:
-      "InclinedPlane is a data engineering and AI readiness firm. We modernize enterprise data platforms on Microsoft Azure and Fabric, Databricks, AWS and Snowflake, then make the data trusted, contextualized and ready for AI agents. Four capabilities on one path: Data Engineering and Governance (Build), Enterprise Context Engineering (Contextualize), AI and Agent Readiness (Enable, accelerated by IncLever) and Agentic Analytics and BI (Activate). We work with CIOs, CDOs and heads of data at mid-to-large enterprises in the US, the UK, Europe, the Middle East and Singapore. Start with a 45-minute AI Data Readiness Assessment.",
+      "InclinedPlane is a data engineering and AI readiness firm. We modernize enterprise data platforms on Microsoft Azure and Fabric, Databricks, AWS and Snowflake, then make the data trusted, contextualized and ready for AI agents. Four capabilities on one path: Data Engineering and Governance (Build), Enterprise Context Engineering (Contextualize), AI and Agent Readiness (Enable, accelerated by IncLever) and Agentic Analytics and BI (Activate). We work with CIOs, CDOs and heads of data at mid-to-large enterprises in the US, the UK, Europe, the Middle East and Singapore. Start with a free 30-minute AI Data Readiness Review.",
     pageJsonLd: [
       {
         "@context": "https://schema.org",
@@ -401,7 +401,7 @@ const staticRoutes = [
     description:
       "Data engineering and governance, context engineering, AI and agent readiness, and agentic analytics: four capabilities on one path to production AI.",
     noscriptSummary:
-      "Four capabilities on one path to production AI, in a recommended order rather than a strict sequence. Build: Data Engineering and Governance. Contextualize: Enterprise Context Engineering. Enable: AI and Agent Readiness, accelerated by IncLever. Activate: Agentic Analytics and BI. Engagements start with a free 45-minute AI data readiness conversation.",
+      "Four capabilities on one path to production AI, in a recommended order rather than a strict sequence. Build: Data Engineering and Governance. Contextualize: Enterprise Context Engineering. Enable: AI and Agent Readiness, accelerated by IncLever. Activate: Agentic Analytics and BI. Engagements start with a free 30-minute AI Data Readiness Review.",
     pageJsonLd: [
       {
         "@context": "https://schema.org",
