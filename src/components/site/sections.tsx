@@ -282,13 +282,28 @@ export function CapabilityFeature({
           </div>
           {proofAsLink && proofLinked ? (
             <Verified item={cap.proof} badge={false}>
-              <p className="m-0 flex flex-wrap items-center gap-2 border-t border-ip-rule-strong pt-[18px] text-[16px] leading-[1.5]">
-                <span className="ip-label-sm">Proof</span>
-                {!cap.proof.verified && <VerifyBadge />}
-                <Link to={`/case-studies/${proofLinked}`} className="ip-link">
-                  Governed finance layer case study →
-                </Link>
-              </p>
+              <div className="border-t border-ip-rule-strong pt-[18px]">
+                <p className="ip-label-sm m-0 mb-2 flex items-center gap-2">
+                  Proof {!cap.proof.verified && <VerifyBadge />}
+                </p>
+                {cap.proof.home ? (
+                  <>
+                    <p className="m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span className="text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-black">
+                        {cap.proof.home.figure}
+                      </span>
+                      <Link to={`/case-studies/${proofLinked}`} className="ip-link text-[15px] font-medium">
+                        Case study →
+                      </Link>
+                    </p>
+                    <p className="mt-1 mb-0 text-[15px] leading-[1.5] text-ip-body">{cap.proof.home.line}</p>
+                  </>
+                ) : (
+                  <Link to={`/case-studies/${proofLinked}`} className="ip-link text-[16px]">
+                    Read the case study →
+                  </Link>
+                )}
+              </div>
             </Verified>
           ) : (
           <Verified item={cap.proof} badge={false}>
