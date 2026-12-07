@@ -236,6 +236,7 @@ export function CapabilityFeature({
   children,
   ctaLabel,
   proofAsLink = false,
+  incleverHref,
 }: {
   cap: Capability;
   tone?: "white" | "grey";
@@ -243,7 +244,22 @@ export function CapabilityFeature({
   ctaLabel: string;
   /** Show the proof as one short text link instead of the bordered card. */
   proofAsLink?: boolean;
+  /** When set, the first "IncLever" in the intro paragraphs links here (e.g. "#accelerators"). */
+  incleverHref?: string;
 }) {
+  const withIncleverLink = (p: string) => {
+    const i = incleverHref ? p.indexOf("IncLever") : -1;
+    if (i < 0) return p;
+    return (
+      <>
+        {p.slice(0, i)}
+        <a href={incleverHref} className="ip-link font-medium text-black">
+          IncLever
+        </a>
+        {p.slice(i + "IncLever".length)}
+      </>
+    );
+  };
   const proofLinked = cap.proof.caseStudyIds[0];
   return (
     <section id={cap.id === "contextualize" ? "context" : "readiness"} className={cn(tone === "grey" ? "bg-ip-grey" : "bg-white border-b border-ip-rule")}>
@@ -256,7 +272,7 @@ export function CapabilityFeature({
           <p className="mt-[22px] mb-0 text-[20px] font-medium leading-[1.5]">{cap.problem}</p>
           {cap.whatWeDo.map((p) => (
             <p key={p} className="mt-3.5 mb-0 text-[17px] leading-[1.6] text-ip-body">
-              {p}
+              {withIncleverLink(p)}
             </p>
           ))}
           <Link to={cap.path} className={buttonClass("secondary", "lg", "mt-7")}>

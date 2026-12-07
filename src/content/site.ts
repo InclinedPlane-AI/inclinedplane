@@ -153,7 +153,8 @@ export interface MainNavItem extends NavItem {
 export const mainNav: MainNavItem[] = [
   { label: "Context Engineering", to: "/context-engineering" },
   { label: "Capabilities", to: "/capabilities", menu: "capabilities" },
-  { label: "Solutions", to: "/products", menu: "solutions" },
+  // Renamed from "Solutions" by the founder, 2026-12-07 (same items and page).
+  { label: "Accelerators", to: "/products", menu: "solutions" },
   { label: "Resources", to: "/resources", menu: "resources" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
@@ -182,9 +183,9 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
     ],
   },
   {
-    title: "Solutions",
+    title: "Accelerators", // renamed from "Solutions" to match the header (founder, 2026-12-07)
     links: [
-      { label: "All solutions", to: "/products" },
+      { label: "All accelerators", to: "/products" },
       { label: "IncLever", to: "/products/inclever" },
       { label: "PipelineIQ", to: "/products/pipelineiq" },
       { label: "AI Data Readiness Review", to: "/assessment" },
