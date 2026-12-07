@@ -282,21 +282,23 @@ export function CapabilityFeature({
           </div>
           {proofAsLink && proofLinked ? (
             <Verified item={cap.proof} badge={false}>
-              <div className="border-t border-ip-rule-strong pt-[18px]">
-                <p className="ip-label-sm m-0 mb-2 flex items-center gap-2">
-                  Proof {!cap.proof.verified && <VerifyBadge />}
+              {/* Founder, 2026-12-07: make this stand out from the surrounding text. */}
+              <div className="rounded-r-lg border-l-4 border-ip-orange bg-ip-grey px-6 py-5">
+                <p className="ip-label-sm m-0 mb-2.5 flex items-center gap-2">
+                  In practice {!cap.proof.verified && <VerifyBadge />}
                 </p>
                 {cap.proof.home ? (
                   <>
-                    <p className="m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <span className="text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-black">
-                        {cap.proof.home.figure}
-                      </span>
-                      <Link to={`/case-studies/${proofLinked}`} className="ip-link text-[15px] font-medium">
-                        Case study →
-                      </Link>
+                    <p className="m-0 text-[clamp(22px,2vw,26px)] font-semibold leading-[1.25] tracking-[-0.015em] text-black">
+                      {cap.proof.home.figure}
                     </p>
-                    <p className="mt-1 mb-0 text-[15px] leading-[1.5] text-ip-body">{cap.proof.home.line}</p>
+                    <p className="mt-2 mb-0 text-[16px] leading-[1.5] text-ip-body">{cap.proof.home.line}</p>
+                    <Link
+                      to={`/case-studies/${proofLinked}`}
+                      className="ip-link mt-3 inline-flex min-h-[44px] items-center text-[15px] font-medium sm:min-h-0"
+                    >
+                      Read the case study →
+                    </Link>
                   </>
                 ) : (
                   <Link to={`/case-studies/${proofLinked}`} className="ip-link text-[16px]">
@@ -309,7 +311,7 @@ export function CapabilityFeature({
           <Verified item={cap.proof} badge={false}>
             <div className="rounded-lg border border-ip-rule-strong border-t-4 border-t-ip-orange bg-white p-[18px]">
               <p className="ip-label-sm m-0 mb-2 flex items-center gap-2">
-                Proof {!cap.proof.verified && <VerifyBadge />}
+                In practice {!cap.proof.verified && <VerifyBadge />}
               </p>
               <p className="m-0 text-[16px] leading-[1.5]">
                 {cap.proof.text}{" "}
