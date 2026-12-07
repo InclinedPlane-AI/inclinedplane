@@ -16,7 +16,7 @@ export function SiteFooter() {
           <img src="/brand/logo-primary.png" alt={site.name} width={101} height={30} className="h-[30px] w-auto self-start" loading="lazy" />
           <p className="m-0 text-[17px] font-semibold text-black">{site.tagline}</p>
           <p className="m-0 text-[14px] leading-[1.6] text-ip-muted">
-            Enterprise data foundations for the AI era.{" "}
+            Data and context foundations for the AI era.{" "}
             <Verified item={site.office}>
               <span>{site.office.line}</span>
             </Verified>

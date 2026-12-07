@@ -46,7 +46,13 @@ export interface Capability {
   process: { title: string; detail: string }[];
   processTitle: string;
   outcome: string;
-  proof: { text: string; verified: boolean; caseStudyIds: string[] };
+  proof: {
+    text: string;
+    verified: boolean;
+    caseStudyIds: string[];
+    /** Short result shown on the homepage instead of `text` (bold figure + one line). */
+    home?: { figure: string; line: string };
+  };
   faq: FaqItem[];
   seo: { title: string; description: string };
 }
@@ -203,6 +209,11 @@ export const capabilities: Capability[] = [
       text: "A governed finance semantic layer for a listed engineering manufacturer: 20 metrics, each claim tied to its evidence, unsafe ones blocked, audited by IncLever.",
       verified: true,
       caseStudyIds: ["governed-finance-semantic-layer", "erp-unification"],
+      // Homepage only (founder, 2026-12-07): the finance result moved here from "Recent results".
+      home: {
+        figure: "Finance AI that won't guess",
+        line: "An AI agent answers from governed metrics, or says why it can't.",
+      },
     },
     faq: [
       {
