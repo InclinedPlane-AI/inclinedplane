@@ -284,11 +284,7 @@ const Index = () => {
             <p className="mt-6 mb-0 text-[16px] text-ip-body">
               <strong className="text-black">{site.founder.name}</strong>, {site.founder.role}
             </p>
-            <Verified item={site.founder.credentials} badge={false}>
-              <span className="mt-1.5 block text-[15px] leading-[1.5] text-ip-muted">
-                {site.founder.credentials.text} {!site.founder.credentials.verified && <VerifyBadge className="ml-1" />}
-              </span>
-            </Verified>
+            {/* Name and title only here (founder, 2026-12-07); credentials stay on /about. */}
             <a href={site.founder.linkedin} target="_blank" rel="noopener" className="ip-link mt-3 inline-flex min-h-[44px] items-center text-[15px]">
               Connect on LinkedIn
             </a>

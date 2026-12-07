@@ -71,9 +71,14 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/keerthanavayyasi/",
     /** Headshot supplied by the founder, 2026-12-02 (square crop, 800px). */
     photo: "/media/keerthana-headshot.jpg",
+    /**
+     * Not shown anywhere: the founder called this line misleading on 2026-12-07
+     * and it was removed from the homepage and /about. Don't re-add it
+     * without her new wording.
+     */
     credentials: {
       text: "Leads platform modernizations for Fortune 500 companies. Databricks and Microsoft Fabric certified.",
-      verified: true, // founder's own wording, confirmed by Mohan 2026-12-03
+      verified: false,
     },
     /**
      * The founder's own words, restored by her on 2026-12-07 (replacing the

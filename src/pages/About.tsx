@@ -129,11 +129,7 @@ const About = () => (
             <p className="mt-5 mb-0 text-[17px] leading-[1.6] text-ip-body">
               Keerthana founded InclinedPlane and sets its direction: the problems the firm takes on, how every engagement is run, and the standard a system has to meet before it ships. She works directly with client leadership to turn data and AI plans into funded, sequenced programs of work.
             </p>
-            <Verified item={site.founder.credentials} badge={false}>
-              <p className="mt-4 mb-0 text-[16px] leading-[1.55] text-black">
-                {site.founder.credentials.text} {!site.founder.credentials.verified && <VerifyBadge className="ml-1" />}
-              </p>
-            </Verified>
+            {/* Credentials line removed (founder, 2026-12-07: "misleading"). */}
             <a href={site.founder.linkedin} target="_blank" rel="noopener" className="ip-link mt-4 inline-flex min-h-[44px] items-center text-[15px]">
               Keerthana on LinkedIn
             </a>
