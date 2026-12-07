@@ -206,6 +206,9 @@ with us.
 | Capability link | Accelerator for Contextualize and Enable | Keeps watch under Build |
 
 ### IncLever
+Proof to cite: the governed finance semantic layer case study (20 finance
+metrics, each with evidence), now linked from the top of the IncLever page.
+
 IncLever "audits, remediates and continuously monitors datasets, semantic
 layers and metrics, so AI agents and BI tools can rely on the data they work
 with." Four functions: **Audit, Remediate, Monitor, Intelligent Routing.**
@@ -244,6 +247,9 @@ nothing."
   Databricks and Synapse estate.** Roadmap of four questions after a failed
   night: *What failed?* (live today), *Why?* (in development), *What does it
   break?* (planned), *How do we fix it?* (planned).
+  The homepage card now says this too: "Today it shows what failed; explaining
+  why, and what it breaks, is on the roadmap." Always pair a PipelineIQ
+  description with that caveat.
 - **Error index:** merges failures from every tool, separates root causes from
   cascaded parents, fingerprints errors so the same fault groups together.
 - **Alerts:** "Signals, not noise." Each table judged against its own history;

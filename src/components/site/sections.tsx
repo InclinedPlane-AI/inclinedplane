@@ -17,7 +17,7 @@ import { useBooking } from "./booking/BookingProvider";
 import { ArrowIcon, Button, Label, SectionIntro, StepTag, Verified, VerifyBadge, buttonClass } from "./primitives";
 import { cn } from "@/lib/utils";
 import { DemoVideo } from "./products/demoKit";
-import { piqLine, piqVideo } from "@/content/pipelineiq";
+import { piqLine, piqStatus, piqVideo } from "@/content/pipelineiq";
 
 /* ------------------------------------------------------------ Page hero */
 
@@ -387,6 +387,15 @@ export function PipelineiqCard({ connector = true }: { connector?: boolean }) {
           <p className="mt-2.5 mb-0 text-[20px] font-medium leading-[1.4]">{piqLine}</p>
           <p className="mt-4 mb-0 text-[16px] leading-[1.6] text-ip-body">
             Read-only monitoring, alerting and ETL debugging that turns hundreds of pipeline failures into a handful of root causes. It installs nothing and writes nothing.
+          </p>
+          {/* Same caveat as the product page's roadmap (2026-12-07 review: the homepage described
+              PipelineIQ without saying what isn't live yet). */}
+          <p className="mt-3 mb-0 text-[14px] leading-[1.55] text-ip-muted">
+            {piqStatus.text} Today it shows what failed; explaining why, and what it breaks, is{" "}
+            <Link to="/products/pipelineiq#heading" className="ip-link">
+              on the roadmap
+            </Link>
+            .
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link to="/products/pipelineiq#demo" className={buttonClass("secondary", "md", "px-[22px] py-3.5 text-base")}>
