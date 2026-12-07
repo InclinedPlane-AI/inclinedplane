@@ -253,7 +253,8 @@ const Index = () => {
 
       {/* CEO note */}
       <section id="about" className="bg-white border-t border-ip-rule">
-        <div className="ip-container ip-section flex flex-wrap items-center gap-12">
+        {/* Photo top-aligned with the "A note from our CEO" label (founder, 2026-12-07). */}
+        <div className="ip-container ip-section flex flex-wrap items-start gap-12">
           <img
             src={site.founder.photo}
             alt={`${site.founder.name}, ${site.founder.role} of InclinedPlane`}
@@ -291,7 +292,9 @@ const Index = () => {
             <a href={site.founder.linkedin} target="_blank" rel="noopener" className="ip-link mt-3 inline-flex min-h-[44px] items-center text-[15px]">
               Connect on LinkedIn
             </a>
-            <p className="mt-8 mb-0 max-w-[640px] border-t border-ip-rule pt-6 text-[15px] leading-[1.6] text-ip-body">{site.whatWeDo}</p>
+            <div className="mt-8 border-t border-ip-rule pt-6">
+              <p className="m-0 max-w-[640px] text-[15px] leading-[1.6] text-ip-body">{site.whatWeDo}</p>
+            </div>
           </div>
         </div>
       </section>

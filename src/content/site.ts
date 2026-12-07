@@ -76,14 +76,15 @@ export const site = {
       verified: true, // founder's own wording, confirmed by Mohan 2026-12-03
     },
     /**
-     * Written for the founder on 2026-12-03 at Mohan's request, replacing her
-     * homepage draft (which used the banned "unlock", "empower", "harness the
-     * full potential"). Keerthana can reword it freely; keep it in her voice.
+     * The founder's own words, restored by her on 2026-12-07 (replacing the
+     * 2026-12-03 rewrite "Everyone wants AI agents…"). She chose to keep
+     * "unlock", "empower" and "harness the full potential" despite the
+     * banned-words list. Change only with her sign-off.
      */
     quote: {
       text: [
-        "Everyone wants AI agents. Very few have data an agent can be trusted with.",
-        "That’s the work we do. We get the foundations, the context and the controls right first, so when your AI answers, you can stand behind it.",
+        "We’re excited about the possibilities the agentic enterprise will unlock.",
+        "We’re committed to building the right data foundations that empower our clients to harness the full potential of this new era.",
       ],
       verified: true,
     },
