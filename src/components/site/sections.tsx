@@ -267,9 +267,14 @@ export function CapabilityFeature({
         <div className="flex basis-[420px] grow flex-col gap-5">
           <div className="border-t-2 border-black pt-[18px]">
             <p className="ip-label-sm m-0 mb-3">What’s included</p>
-            <ul className="m-0 grid grid-cols-1 gap-x-6 gap-y-2 pl-[18px] text-[16px] leading-[1.45] sm:grid-cols-2">
+            {/* Founder, 2026-12-07: small orange markers sit on the label's left edge, and the
+                two columns flow independently so a long item doesn't leave a gap beside it. */}
+            <ul className="m-0 list-none gap-x-6 p-0 text-[16px] leading-[1.45] sm:columns-2">
               {visible(cap.included).map((it) => (
-                <li key={it.label}>
+                <li
+                  key={it.label}
+                  className="relative mb-2 break-inside-avoid pl-[18px] before:absolute before:left-0 before:top-[0.6em] before:h-[6px] before:w-[6px] before:bg-ip-orange before:content-['']"
+                >
                   {it.label}
                   {!it.verified && <VerifyBadge className="ml-1.5" />}
                 </li>
