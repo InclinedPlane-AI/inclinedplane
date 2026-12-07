@@ -23,7 +23,8 @@ export const site = {
 
   // Founder-confirmed (brief §3.1)
   tagline: "Data Engineered. Intelligence Deployed.",
-  headline: "Modernizing Enterprise Data Foundations for the AI Era.",
+  // Changed by the founder, 2026-12-07 (was "Modernizing Enterprise Data Foundations for the AI Era.").
+  headline: "Modernizing Data and Context Foundations for the AI Era.",
   supportingLine:
     "We engineer and modernize enterprise data platforms on the stack you already have, then make them trusted, contextualized and ready for AI agents.",
   sequenceLine:
