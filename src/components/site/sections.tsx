@@ -17,7 +17,7 @@ import { useBooking } from "./booking/BookingProvider";
 import { ArrowIcon, Button, Label, SectionIntro, StepTag, Verified, VerifyBadge, buttonClass } from "./primitives";
 import { cn } from "@/lib/utils";
 import { DemoVideo } from "./products/demoKit";
-import { piqLine, piqVideo } from "@/content/pipelineiq";
+import { piqLine, piqStatus, piqVideo } from "@/content/pipelineiq";
 
 /* ------------------------------------------------------------ Page hero */
 
@@ -236,6 +236,7 @@ export function CapabilityFeature({
   children,
   ctaLabel,
   proofAsLink = false,
+  incleverHref,
 }: {
   cap: Capability;
   tone?: "white" | "grey";
@@ -243,7 +244,22 @@ export function CapabilityFeature({
   ctaLabel: string;
   /** Show the proof as one short text link instead of the bordered card. */
   proofAsLink?: boolean;
+  /** When set, the first "IncLever" in the intro paragraphs links here (e.g. "#accelerators"). */
+  incleverHref?: string;
 }) {
+  const withIncleverLink = (p: string) => {
+    const i = incleverHref ? p.indexOf("IncLever") : -1;
+    if (i < 0) return p;
+    return (
+      <>
+        {p.slice(0, i)}
+        <a href={incleverHref} className="ip-link font-medium text-black">
+          IncLever
+        </a>
+        {p.slice(i + "IncLever".length)}
+      </>
+    );
+  };
   const proofLinked = cap.proof.caseStudyIds[0];
   return (
     <section id={cap.id === "contextualize" ? "context" : "readiness"} className={cn(tone === "grey" ? "bg-ip-grey" : "bg-white border-b border-ip-rule")}>
@@ -256,7 +272,7 @@ export function CapabilityFeature({
           <p className="mt-[22px] mb-0 text-[20px] font-medium leading-[1.5]">{cap.problem}</p>
           {cap.whatWeDo.map((p) => (
             <p key={p} className="mt-3.5 mb-0 text-[17px] leading-[1.6] text-ip-body">
-              {p}
+              {withIncleverLink(p)}
             </p>
           ))}
           <Link to={cap.path} className={buttonClass("secondary", "lg", "mt-7")}>
@@ -267,9 +283,14 @@ export function CapabilityFeature({
         <div className="flex basis-[420px] grow flex-col gap-5">
           <div className="border-t-2 border-black pt-[18px]">
             <p className="ip-label-sm m-0 mb-3">What’s included</p>
-            <ul className="m-0 grid grid-cols-1 gap-x-6 gap-y-2 pl-[18px] text-[16px] leading-[1.45] sm:grid-cols-2">
+            {/* Founder, 2026-12-07: small orange markers sit on the label's left edge, and the
+                two columns flow independently so a long item doesn't leave a gap beside it. */}
+            <ul className="m-0 list-none gap-x-6 p-0 text-[16px] leading-[1.45] sm:columns-2">
               {visible(cap.included).map((it) => (
-                <li key={it.label}>
+                <li
+                  key={it.label}
+                  className="relative mb-2 break-inside-avoid pl-[18px] before:absolute before:left-0 before:top-[0.6em] before:h-[6px] before:w-[6px] before:bg-ip-orange before:content-['']"
+                >
                   {it.label}
                   {!it.verified && <VerifyBadge className="ml-1.5" />}
                 </li>
@@ -282,19 +303,36 @@ export function CapabilityFeature({
           </div>
           {proofAsLink && proofLinked ? (
             <Verified item={cap.proof} badge={false}>
-              <p className="m-0 flex flex-wrap items-center gap-2 border-t border-ip-rule-strong pt-[18px] text-[16px] leading-[1.5]">
-                <span className="ip-label-sm">Proof</span>
-                {!cap.proof.verified && <VerifyBadge />}
-                <Link to={`/case-studies/${proofLinked}`} className="ip-link">
-                  Governed finance layer case study →
-                </Link>
-              </p>
+              {/* Founder, 2026-12-07: make this stand out from the surrounding text. */}
+              <div className="rounded-r-lg border-l-4 border-ip-orange bg-ip-grey px-6 py-5">
+                <p className="ip-label-sm m-0 mb-2.5 flex items-center gap-2">
+                  In practice {!cap.proof.verified && <VerifyBadge />}
+                </p>
+                {cap.proof.home ? (
+                  <>
+                    <p className="m-0 text-[clamp(22px,2vw,26px)] font-semibold leading-[1.25] tracking-[-0.015em] text-black">
+                      {cap.proof.home.figure}
+                    </p>
+                    <p className="mt-2 mb-0 text-[16px] leading-[1.5] text-ip-body">{cap.proof.home.line}</p>
+                    <Link
+                      to={`/case-studies/${proofLinked}`}
+                      className="ip-link mt-3 inline-flex min-h-[44px] items-center text-[15px] font-medium sm:min-h-0"
+                    >
+                      Read the case study →
+                    </Link>
+                  </>
+                ) : (
+                  <Link to={`/case-studies/${proofLinked}`} className="ip-link text-[16px]">
+                    Read the case study →
+                  </Link>
+                )}
+              </div>
             </Verified>
           ) : (
           <Verified item={cap.proof} badge={false}>
             <div className="rounded-lg border border-ip-rule-strong border-t-4 border-t-ip-orange bg-white p-[18px]">
               <p className="ip-label-sm m-0 mb-2 flex items-center gap-2">
-                Proof {!cap.proof.verified && <VerifyBadge />}
+                In practice {!cap.proof.verified && <VerifyBadge />}
               </p>
               <p className="m-0 text-[16px] leading-[1.5]">
                 {cap.proof.text}{" "}
@@ -349,6 +387,15 @@ export function PipelineiqCard({ connector = true }: { connector?: boolean }) {
           <p className="mt-2.5 mb-0 text-[20px] font-medium leading-[1.4]">{piqLine}</p>
           <p className="mt-4 mb-0 text-[16px] leading-[1.6] text-ip-body">
             Read-only monitoring, alerting and ETL debugging that turns hundreds of pipeline failures into a handful of root causes. It installs nothing and writes nothing.
+          </p>
+          {/* Same caveat as the product page's roadmap (2026-12-07 review: the homepage described
+              PipelineIQ without saying what isn't live yet). */}
+          <p className="mt-3 mb-0 text-[14px] leading-[1.55] text-ip-muted">
+            {piqStatus.text} Today it shows what failed; explaining why, and what it breaks, is{" "}
+            <Link to="/products/pipelineiq#heading" className="ip-link">
+              on the roadmap
+            </Link>
+            .
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link to="/products/pipelineiq#demo" className={buttonClass("secondary", "md", "px-[22px] py-3.5 text-base")}>

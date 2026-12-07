@@ -100,6 +100,17 @@ const ProductInclever = () => (
                 </span>
               ))}
             </div>
+            {/* Proof up front (2026-12-07 review: the page read as having no proof because the
+                case study only appears in chapter 07). */}
+            {proof && (
+              <p className="mt-6 mb-0 max-w-[580px] border-l-4 border-ip-orange pl-4 text-[15px] leading-[1.55] text-ip-body">
+                <span className="ip-label-sm mb-1 block">In production</span>
+                <Link to={`/case-studies/${proof.id}`} className="ip-link font-medium text-black">
+                  {proof.meta.title.replace(/\.$/, "")}
+                </Link>
+                {proof.meta.headline ? ` · ${proof.meta.headline.value} ${proof.meta.headline.label.charAt(0).toLowerCase()}${proof.meta.headline.label.slice(1)}` : ""}
+              </p>
+            )}
           </div>
           <div id="demo" className="flex min-w-0 scroll-mt-32 flex-col gap-3">
             <IncleverDemoFrame />

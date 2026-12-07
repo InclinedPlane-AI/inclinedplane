@@ -76,7 +76,7 @@ transitions; `prefers-reduced-motion` respected.
 - **Bookings made outside the site** (someone opens the Calendly link from an email) still see Calendly's confirmation. Optional: in Calendly's event settings, set the confirmation page to redirect to `https://inclinedplane.com/assessment/thank-you` with "pass event details" on (may need a paid Calendly plan; only useful after launch, since that URL only exists on production then). The page pre-fills from Calendly's `invitee_email` / `invitee_full_name`.
 - **Fallback:** "Can't find a time? Send us your details instead" → name, email, the three questions, a note → Formspree.
 - **Second offer for people not ready to talk:** the one-page *AI data readiness checklist* (draft v0.1, `src/content/checklist.json` → `public/downloads/…pdf` via `scripts/build-checklist-pdf.mjs`). Work email → Formspree lead → instant download. Entry points: mid-page band, /assessment, footer, thank-you page, `?checklist=1`.
-- Founder's reassurance line "Free · 45 minutes · on your own data" under the hero, final CTA, capability heroes and the /assessment booking block.
+- Reassurance line "Free AI Data Readiness Review · 30 minutes · no data access needed" (was "Free · 45 minutes · on your own data" before the Review rename) under the hero, final CTA, capability heroes and the /assessment booking block.
 - Rejected: form-first then redirect to Calendly (puts friction before the calendar, which the founder removed); Calendly's popup widget snippet (can't hand back to our flow); HubSpot (not needed).
 - `?book=1` opens the booking, `?checklist=1` the checklist; `?name=&email=&role=&platform=&blocker=` prefill.
 

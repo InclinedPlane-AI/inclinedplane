@@ -18,9 +18,10 @@ export const proofStats: Stat[] = [
     source: "Delivery count across client engagements (locked by Mohan, 2026-12-03)",
     verified: true,
   },
-  // Rounded down to conservative floors for launch (Mohan, 2026-12-03); replace with audited totals later.
-  { value: "500+ TB", label: "Data under management", source: "Sum across managed platforms", verified: true },
-  { value: "500+", label: "Dashboards in production", source: "Client BI estates we built or run", verified: true },
+  // Restored to 550+ TB and 600+ by the founder (2026-12-07), reverting Mohan's 2026-12-03
+  // rounding down to 500+ / 500+. Replace with audited totals when available.
+  { value: "550+ TB", label: "Data under management", source: "Sum across managed platforms", verified: true },
+  { value: "600+", label: "Dashboards in production", source: "Client BI estates we built or run", verified: true },
   {
     value: "40+",
     label: "Countries served",

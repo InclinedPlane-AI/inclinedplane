@@ -23,7 +23,8 @@ export const site = {
 
   // Founder-confirmed (brief §3.1)
   tagline: "Data Engineered. Intelligence Deployed.",
-  headline: "Modernizing Enterprise Data Foundations for the AI Era.",
+  // Changed by the founder, 2026-12-07 (was "Modernizing Enterprise Data Foundations for the AI Era.").
+  headline: "Modernizing Data and Context Foundations for the AI Era.",
   supportingLine:
     "We engineer and modernize enterprise data platforms on the stack you already have, then make them trusted, contextualized and ready for AI agents.",
   sequenceLine:
@@ -70,19 +71,25 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/keerthanavayyasi/",
     /** Headshot supplied by the founder, 2026-12-02 (square crop, 800px). */
     photo: "/media/keerthana-headshot.jpg",
+    /**
+     * Not shown anywhere: the founder called this line misleading on 2026-12-07
+     * and it was removed from the homepage and /about. Don't re-add it
+     * without her new wording.
+     */
     credentials: {
       text: "Leads platform modernizations for Fortune 500 companies. Databricks and Microsoft Fabric certified.",
-      verified: true, // founder's own wording, confirmed by Mohan 2026-12-03
+      verified: false,
     },
     /**
-     * Written for the founder on 2026-12-03 at Mohan's request, replacing her
-     * homepage draft (which used the banned "unlock", "empower", "harness the
-     * full potential"). Keerthana can reword it freely; keep it in her voice.
+     * The founder's own words, restored by her on 2026-12-07 (replacing the
+     * 2026-12-03 rewrite "Everyone wants AI agents…"). She chose to keep
+     * "unlock", "empower" and "harness the full potential" despite the
+     * banned-words list. Change only with her sign-off.
      */
     quote: {
       text: [
-        "Everyone wants AI agents. Very few have data an agent can be trusted with.",
-        "That’s the work we do. We get the foundations, the context and the controls right first, so when your AI answers, you can stand behind it.",
+        "We’re excited about the possibilities the agentic enterprise will unlock.",
+        "We’re committed to building the right data foundations that empower our clients to harness the full potential of this new era.",
       ],
       verified: true,
     },
@@ -95,8 +102,8 @@ export const site = {
  * Formspree with the booking's IDs, then a confirmation. Fallback for people
  * who can't find a slot: the same questions + name/email, no calendar.
  *
- * Calendly event: the founder's 45-minute "AI Data Readiness Assessment"
- * (connected 2026-11-22). Calendly's free plan is enough: the embed tells the
+ * Calendly event: the founder's free 30-minute "AI Data Readiness Review"
+ * (connected 2026-11-22; the URL slug still says "assessment", keep it). Calendly's free plan is enough: the embed tells the
  * page when a booking is made (no webhooks needed). Each booking carries UTM
  * tags (utm_source=website, utm_medium=cta, utm_content=<button>) so the
  * Calendly booking shows which call to action it came from.
@@ -146,7 +153,8 @@ export interface MainNavItem extends NavItem {
 export const mainNav: MainNavItem[] = [
   { label: "Context Engineering", to: "/context-engineering" },
   { label: "Capabilities", to: "/capabilities", menu: "capabilities" },
-  { label: "Solutions", to: "/products", menu: "solutions" },
+  // Renamed from "Solutions" by the founder, 2026-12-07 (same items and page).
+  { label: "Accelerators", to: "/products", menu: "solutions" },
   { label: "Resources", to: "/resources", menu: "resources" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
@@ -175,9 +183,9 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
     ],
   },
   {
-    title: "Solutions",
+    title: "Accelerators", // renamed from "Solutions" to match the header (founder, 2026-12-07)
     links: [
-      { label: "All solutions", to: "/products" },
+      { label: "All accelerators", to: "/products" },
       { label: "IncLever", to: "/products/inclever" },
       { label: "PipelineIQ", to: "/products/pipelineiq" },
       { label: "AI Data Readiness Review", to: "/assessment" },

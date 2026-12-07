@@ -2,7 +2,8 @@
  * Home — the founder's homepage design, ported into the codebase and refined
  * (brief §7.1). Structure, in the founder's order:
  * hero (+ recent results) → proof strip + client logos → the incline →
- * Contextualize → Enable + IncLever → mid CTA → Build/Activate → case studies
+ * Contextualize → Enable → mid CTA → Build/Activate → our accelerators
+ * (IncLever, PipelineIQ; founder, 2026-12-07) → case studies
  * → testimonials → industries → tools → CEO note → final CTA (order set by the
  * founder, 2026-11-28). The incline's rise-in is the page's one orchestrated motion.
  */
@@ -133,14 +134,13 @@ const Index = () => {
 
       <CapabilityFeature cap={capabilityById.contextualize} ctaLabel="Explore Context Engineering" proofAsLink />
 
-      <CapabilityFeature cap={capabilityById.enable} tone="grey" ctaLabel="Explore AI Readiness">
+      {/* IncLever and PipelineIQ moved to their own "Our accelerators" section below (founder, 2026-12-07). */}
+      <CapabilityFeature cap={capabilityById.enable} tone="grey" ctaLabel="Explore AI Readiness" incleverHref="#accelerators">
         {flags.agentNeutrality && (
           <div className="basis-full border-l-[3px] border-ip-orange pl-5">
             <p className="m-0 text-[18px] font-medium leading-[1.5]">{site.agentNeutralityLine}</p>
           </div>
         )}
-        <IncleverCard />
-        <PipelineiqCard />
       </CapabilityFeature>
 
       <CtaBand source="mid-home" />
@@ -183,6 +183,19 @@ const Index = () => {
           <Link to="/capabilities" className="ip-link mt-6 inline-flex min-h-[44px] items-center text-base">
             All capabilities
           </Link>
+        </div>
+      </section>
+
+      {/* Our accelerators: IncLever then PipelineIQ, unchanged cards (founder, 2026-12-07) */}
+      <section id="accelerators" className="bg-white border-b border-ip-rule">
+        <div className="ip-container ip-section">
+          <SectionIntro label="Our accelerators" title="Products that speed up the work, and keep watch after.">
+            <p className="m-0">IncLever checks the data is ready for any agent. PipelineIQ checks it arrives.</p>
+          </SectionIntro>
+          <div className="flex flex-col gap-8">
+            <IncleverCard connector={false} />
+            <PipelineiqCard connector={false} />
+          </div>
         </div>
       </section>
 
@@ -253,7 +266,8 @@ const Index = () => {
 
       {/* CEO note */}
       <section id="about" className="bg-white border-t border-ip-rule">
-        <div className="ip-container ip-section flex flex-wrap items-center gap-12">
+        {/* Photo top-aligned with the "A note from our CEO" label (founder, 2026-12-07). */}
+        <div className="ip-container ip-section flex flex-wrap items-start gap-12">
           <img
             src={site.founder.photo}
             alt={`${site.founder.name}, ${site.founder.role} of InclinedPlane`}
@@ -283,15 +297,13 @@ const Index = () => {
             <p className="mt-6 mb-0 text-[16px] text-ip-body">
               <strong className="text-black">{site.founder.name}</strong>, {site.founder.role}
             </p>
-            <Verified item={site.founder.credentials} badge={false}>
-              <span className="mt-1.5 block text-[15px] leading-[1.5] text-ip-muted">
-                {site.founder.credentials.text} {!site.founder.credentials.verified && <VerifyBadge className="ml-1" />}
-              </span>
-            </Verified>
+            {/* Name and title only here (founder, 2026-12-07); credentials stay on /about. */}
             <a href={site.founder.linkedin} target="_blank" rel="noopener" className="ip-link mt-3 inline-flex min-h-[44px] items-center text-[15px]">
               Connect on LinkedIn
             </a>
-            <p className="mt-8 mb-0 max-w-[640px] border-t border-ip-rule pt-6 text-[15px] leading-[1.6] text-ip-body">{site.whatWeDo}</p>
+            <div className="mt-8 border-t border-ip-rule pt-6">
+              <p className="m-0 max-w-[640px] text-[15px] leading-[1.6] text-ip-body">{site.whatWeDo}</p>
+            </div>
           </div>
         </div>
       </section>
