@@ -52,7 +52,7 @@ export const industries: Industry[] = [
   {
     id: "energy",
     // Renamed from "Energy and utilities" by the founder, 2026-12-09; EV case studies added (they also stay under Logistics).
-    name: "Energy & Sustainability",
+    name: "Energy & sustainability",
     short: "Plant, clean-energy project and EV fleet data brought together for reliable planning.",
     problems: [
       "Decades of asset and maintenance records live in formats no current system reads.",
@@ -67,7 +67,7 @@ export const industries: Industry[] = [
   {
     // Added by the founder, 2026-12-09. Problems drawn only from the two public-sector case studies.
     id: "government",
-    name: "Government and Public Sector",
+    name: "Government and public sector",
     short: "Answers officers can check, on data that stays on government servers.",
     problems: [
       "Promising AI pilots get rebuilt for every department and never become one product.",
