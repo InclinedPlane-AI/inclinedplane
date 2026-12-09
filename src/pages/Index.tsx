@@ -271,10 +271,10 @@ const Index = () => {
           <img
             src={site.founder.photo}
             alt={`${site.founder.name}, ${site.founder.role} of InclinedPlane`}
-            width={800}
-            height={800}
+            width={750}
+            height={1000}
             loading="lazy"
-            className="aspect-square w-full max-w-[300px] basis-[300px] shrink rounded-xl object-cover"
+            className="aspect-[3/4] object-top w-full max-w-[300px] basis-[300px] shrink rounded-xl object-cover"
           />
           <div className="basis-[420px] grow">
             <Label className="mb-4">A note from our CEO</Label>

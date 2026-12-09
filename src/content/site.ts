@@ -69,7 +69,7 @@ export const site = {
     name: "Keerthana Vayyasi",
     role: "Founder and CEO",
     linkedin: "https://www.linkedin.com/in/keerthanavayyasi/",
-    /** Headshot supplied by the founder, 2026-12-08 (new photo, square head-and-shoulders crop, 800px). */
+    /** Portrait supplied by the founder, 2026-12-08: 3:4 crop showing face and hands (750x1000); shown 3:4 on the homepage and /about. */
     photo: "/media/keerthana-headshot.jpg",
     /**
      * Not shown anywhere: the founder called this line misleading on 2026-12-07
