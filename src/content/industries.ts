@@ -51,15 +51,17 @@ export const industries: Industry[] = [
   },
   {
     id: "energy",
-    name: "Energy and utilities",
-    short: "Asset, plant and operations data brought together for reliable planning.",
+    // Renamed from "Energy and utilities" by the founder, 2026-12-09; EV case studies added (they also stay under Logistics).
+    name: "Energy & Sustainability",
+    short: "Plant, clean-energy project and EV fleet data brought together for reliable planning.",
     problems: [
       "Decades of asset and maintenance records live in formats no current system reads.",
       "Equipment losses are found after the fact instead of predicted.",
-      "Project, procurement and construction data never meet in one view.",
+      "Project, procurement and construction data for solar builds never meet in one view.",
+      "EV battery telemetry streams in real time while scheduling and reporting run on yesterday's data.",
     ],
     steps: ["build", "activate"],
-    caseStudyIds: ["energy-audit", "solar-bi"],
+    caseStudyIds: ["energy-audit", "solar-bi", "ev-battery-predictive", "ev-fleet-scheduling"],
     image: { name: "energy", alt: "Rows of solar panels stretching to the horizon", source: "https://unsplash.com/photos/hYfOeNvDXWg" },
   },
   {

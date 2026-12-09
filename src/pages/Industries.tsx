@@ -1,6 +1,6 @@
 ﻿/**
  * /industries (brief §7.8). Manufacturing and distribution leads (flag
- * leadVertical), then FMCG, energy and utilities, logistics and retail. Each
+ * leadVertical), then FMCG, energy and sustainability, logistics and retail. Each
  * industry is an anchored section (home links to /industries#<id>): the data
  * problems specific to it, the capabilities that address them, related work.
  */
