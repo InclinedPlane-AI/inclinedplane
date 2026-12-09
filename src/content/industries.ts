@@ -65,6 +65,21 @@ export const industries: Industry[] = [
     image: { name: "energy", alt: "Rows of solar panels stretching to the horizon", source: "https://unsplash.com/photos/hYfOeNvDXWg" },
   },
   {
+    // Added by the founder, 2026-12-09. Problems drawn only from the two public-sector case studies.
+    id: "government",
+    name: "Government and Public Sector",
+    short: "Answers officers can check, on data that stays on government servers.",
+    problems: [
+      "Promising AI pilots get rebuilt for every department and never become one product.",
+      "Data has to stay on government servers, and each officer may see only their own area.",
+      "Officers need answers they can check, with a record of every question asked.",
+      "Decisions on public sites and services rest on precedent, not on population and access data.",
+    ],
+    steps: ["build", "contextualize", "enable", "activate"],
+    caseStudyIds: ["gov-ai-pilots-to-product", "cultural-heritage"],
+    image: { name: "government", alt: "A sunlit colonnade of fluted stone columns outside a civic building", source: "https://unsplash.com/photos/zCuUvqeQ9Mg" },
+  },
+  {
     id: "logistics",
     name: "Logistics and supply chain",
     short: "Inventory, routes and orders in one view, refreshed through the day.",

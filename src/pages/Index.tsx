@@ -227,7 +227,7 @@ const Index = () => {
       <section id="industries" className="bg-white border-t border-ip-rule">
         <div className="ip-container ip-section">
           <SectionIntro label="Industries" title="Built for complex, multi-entity businesses." />
-          <div className="grid grid-cols-1 border-t-2 border-black sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 border-t-2 border-black sm:grid-cols-2 lg:grid-cols-3">
             {industries.map((ind) => (
               <Link
                 key={ind.id}
