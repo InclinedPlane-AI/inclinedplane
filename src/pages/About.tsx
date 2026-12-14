@@ -118,10 +118,10 @@ const About = () => (
           <img
             src={site.founder.photo}
             alt={`${site.founder.name}, ${site.founder.role} of InclinedPlane`}
-            width={800}
-            height={800}
+            width={750}
+            height={1000}
             loading="lazy"
-            className="aspect-square w-full max-w-[280px] basis-[280px] shrink rounded-xl object-cover"
+            className="aspect-[3/4] object-top w-full max-w-[280px] basis-[280px] shrink rounded-xl object-cover"
           />
           <div className="max-w-[680px] basis-[420px] grow">
             <h3 className="m-0 text-[clamp(26px,2.6vw,32px)] font-semibold leading-[1.15] tracking-[-0.015em]">{site.founder.name}</h3>

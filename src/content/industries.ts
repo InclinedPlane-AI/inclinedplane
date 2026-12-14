@@ -51,16 +51,33 @@ export const industries: Industry[] = [
   },
   {
     id: "energy",
-    name: "Energy and utilities",
-    short: "Asset, plant and operations data brought together for reliable planning.",
+    // Renamed from "Energy and utilities" by the founder, 2026-12-09; EV case studies added (they also stay under Logistics).
+    name: "Energy & sustainability",
+    short: "Plant, clean-energy project and EV fleet data brought together for reliable planning.",
     problems: [
       "Decades of asset and maintenance records live in formats no current system reads.",
       "Equipment losses are found after the fact instead of predicted.",
-      "Project, procurement and construction data never meet in one view.",
+      "Project, procurement and construction data for solar builds never meet in one view.",
+      "EV battery telemetry streams in real time while scheduling and reporting run on yesterday's data.",
     ],
     steps: ["build", "activate"],
-    caseStudyIds: ["energy-audit", "solar-bi"],
+    caseStudyIds: ["energy-audit", "solar-bi", "ev-battery-predictive", "ev-fleet-scheduling"],
     image: { name: "energy", alt: "Rows of solar panels stretching to the horizon", source: "https://unsplash.com/photos/hYfOeNvDXWg" },
+  },
+  {
+    // Added by the founder, 2026-12-09. Problems drawn only from the two public-sector case studies.
+    id: "government",
+    name: "Government and public sector",
+    short: "Answers officers can check, on data that stays on government servers.",
+    problems: [
+      "Promising AI pilots get rebuilt for every department and never become one product.",
+      "Data has to stay on government servers, and each officer may see only their own area.",
+      "Officers need answers they can check, with a record of every question asked.",
+      "Decisions on public sites and services rest on precedent, not on population and access data.",
+    ],
+    steps: ["build", "contextualize", "enable", "activate"],
+    caseStudyIds: ["gov-ai-pilots-to-product", "cultural-heritage"],
+    image: { name: "government", alt: "A sunlit colonnade of fluted stone columns outside a civic building", source: "https://unsplash.com/photos/zCuUvqeQ9Mg" },
   },
   {
     id: "logistics",

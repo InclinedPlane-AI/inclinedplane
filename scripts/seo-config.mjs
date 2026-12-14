@@ -547,7 +547,7 @@ const staticRoutes = [
     description:
       "Data engineering and AI readiness for multi-entity businesses in manufacturing and distribution, FMCG, energy, logistics and retail.",
     noscriptSummary:
-      "InclinedPlane works with multi-entity businesses where enterprise data is hardest: many operating companies, many ERPs, years of acquisitions. Manufacturing and distribution comes first, followed by FMCG, energy and utilities, logistics and supply chain, and retail. For each industry the page lists the typical data problems, the capabilities that apply and related case studies.",
+      "InclinedPlane works with multi-entity businesses where enterprise data is hardest: many operating companies, many ERPs, years of acquisitions. Manufacturing and distribution comes first, followed by FMCG, energy and sustainability, government and public sector, logistics and supply chain, and retail. For each industry the page lists the typical data problems, the capabilities that apply and related case studies.",
   },
   {
     path: "/case-studies",
