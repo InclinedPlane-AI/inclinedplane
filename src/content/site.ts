@@ -23,8 +23,8 @@ export const site = {
 
   // Founder-confirmed (brief §3.1)
   tagline: "Data Engineered. Intelligence Deployed.",
-  // Changed by the founder, 2026-12-07 (was "Modernizing Enterprise Data Foundations for the AI Era.").
-  headline: "Modernizing Data and Context Foundations for the AI Era.",
+  // Changed by the founder, 2026-12-07 (was "Modernizing Enterprise Data Foundations for the AI Era."); "&" per founder.
+  headline: "Modernizing Data & Context Foundations for the AI Era.",
   supportingLine:
     "We engineer and modernize enterprise data platforms on the stack you already have, then make them trusted, contextualized and ready for AI agents.",
   sequenceLine:
@@ -69,7 +69,7 @@ export const site = {
     name: "Keerthana Vayyasi",
     role: "Founder and CEO",
     linkedin: "https://www.linkedin.com/in/keerthanavayyasi/",
-    /** Headshot supplied by the founder, 2026-12-02 (square crop, 800px). */
+    /** Portrait supplied by the founder, 2026-12-08: 3:4 crop showing face and hands (750x1000); shown 3:4 on the homepage and /about. */
     photo: "/media/keerthana-headshot.jpg",
     /**
      * Not shown anywhere: the founder called this line misleading on 2026-12-07

@@ -227,7 +227,7 @@ const Index = () => {
       <section id="industries" className="bg-white border-t border-ip-rule">
         <div className="ip-container ip-section">
           <SectionIntro label="Industries" title="Built for complex, multi-entity businesses." />
-          <div className="grid grid-cols-1 border-t-2 border-black sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 border-t-2 border-black sm:grid-cols-2 lg:grid-cols-3">
             {industries.map((ind) => (
               <Link
                 key={ind.id}
@@ -271,10 +271,10 @@ const Index = () => {
           <img
             src={site.founder.photo}
             alt={`${site.founder.name}, ${site.founder.role} of InclinedPlane`}
-            width={800}
-            height={800}
+            width={750}
+            height={1000}
             loading="lazy"
-            className="aspect-square w-full max-w-[300px] basis-[300px] shrink rounded-xl object-cover"
+            className="aspect-[3/4] object-top w-full max-w-[300px] basis-[300px] shrink rounded-xl object-cover"
           />
           <div className="basis-[420px] grow">
             <Label className="mb-4">A note from our CEO</Label>
