@@ -13,7 +13,8 @@ export interface Testimonial extends Verifiable {
   quote: string;
   /** Named person, shown in bold before the role. */
   name?: string;
-  role: string;
+  /** Job title. Optional: a named person may be shown with the company only. */
+  role?: string;
   company: string;
   placeholder: boolean;
 }
@@ -27,5 +28,15 @@ export const testimonials: Testimonial[] = [
     company: "listed engineering and mobility manufacturer",
     placeholder: false,
     verified: true, // approved for launch by Mohan, 2026-12-03
+  },
+  {
+    // Added by the founder, 2026-12-23, word for word. No title, by her choice.
+    // verified: false keeps it off production until the written OK is on file.
+    quote:
+      "The team's technical expertise, responsiveness, and coordination have been valuable in ensuring smooth implementation of analytics and automation solutions, addressing challenges along the way.",
+    name: "Sanchit Agrawal",
+    company: "Greaves Retail",
+    placeholder: false,
+    verified: false,
   },
 ];

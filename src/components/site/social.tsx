@@ -111,9 +111,7 @@ export function Testimonials({ tone = "white" }: { tone?: "white" | "grey" }) {
       {t.name ? (
         <span>
           <span className="block font-semibold text-black">{t.name}</span>
-          <span className="text-ip-muted">
-            {t.role}, {t.company}
-          </span>
+          <span className="text-ip-muted">{[t.role, t.company].filter(Boolean).join(", ")}</span>
         </span>
       ) : (
         <span>
