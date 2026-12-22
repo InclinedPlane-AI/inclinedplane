@@ -97,23 +97,20 @@ export function TrustedBy() {
 }
 
 /**
- * Testimonials: one large quote and two smaller ones, separated by rules
+ * Testimonials: each quote in the same format, with an orange rule on the left
  * (no cards, no photos, no quote-mark flourishes).
  */
 export function Testimonials({ tone = "white" }: { tone?: "white" | "grey" }) {
   // Placeholders stay hidden everywhere until real quotes replace them.
   const shown = testimonials.filter((t) => canShow(t) && !t.placeholder);
   if (!shown.length) return null;
-  const [lead, ...rest] = shown;
 
   const Attribution = ({ t }: { t: (typeof shown)[number] }) => (
     <figcaption className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] leading-[1.45]">
       {t.name ? (
         <span>
           <span className="block font-semibold text-black">{t.name}</span>
-          <span className="text-ip-muted">
-            {t.role}, {t.company}
-          </span>
+          <span className="text-ip-muted">{[t.role, t.company].filter(Boolean).join(", ")}</span>
         </span>
       ) : (
         <span>
@@ -133,23 +130,17 @@ export function Testimonials({ tone = "white" }: { tone?: "white" | "grey" }) {
     <section aria-label="Testimonials" className={cn(tone === "grey" ? "bg-ip-grey" : "bg-white")}>
       <div className="ip-container ip-section">
         <SectionIntro label="In their words" title="What working with us is like." />
-        <div className={cn("grid gap-x-12 gap-y-10 border-t-2 border-black pt-10", rest.length && "lg:grid-cols-[1.35fr_1fr]")}>
-          <figure className="m-0 border-l-[3px] border-ip-orange pl-6">
-            <blockquote className="m-0 text-[clamp(22px,2.5vw,32px)] font-medium leading-[1.3] tracking-[-0.01em] text-black">
-              “{lead.quote}”
-            </blockquote>
-            <Attribution t={lead} />
-          </figure>
-          {rest.length > 0 && (
-            <div className="flex flex-col">
-              {rest.map((t, i) => (
-                <figure key={t.quote} className={cn("m-0", i > 0 && "mt-8 border-t border-ip-rule-strong pt-8")}>
-                  <blockquote className="m-0 text-[18px] leading-[1.5] text-black">“{t.quote}”</blockquote>
-                  <Attribution t={t} />
-                </figure>
-              ))}
-            </div>
-          )}
+        {/* Founder, 2026-12-23: every quote gets the same format (orange line,
+            same size), side by side on desktop, stacked on mobile, in list order. */}
+        <div className={cn("grid gap-x-12 gap-y-10 border-t-2 border-black pt-10", shown.length > 1 && "lg:grid-cols-2")}>
+          {shown.map((t) => (
+            <figure key={t.quote} className="m-0 border-l-[3px] border-ip-orange pl-6">
+              <blockquote className="m-0 text-[clamp(22px,2.5vw,32px)] font-medium leading-[1.3] tracking-[-0.01em] text-black">
+                “{t.quote}”
+              </blockquote>
+              <Attribution t={t} />
+            </figure>
+          ))}
         </div>
       </div>
     </section>
