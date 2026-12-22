@@ -6,6 +6,7 @@
  * `verified: true` once the person's written OK is on file.
  * `placeholder: true` + `verified: false` shows a "Placeholder" badge on
  * staging and never renders in production.
+ * List order is display order (founder, 2026-12-23: Sanchit first).
  */
 import type { Verifiable } from "./verify";
 
@@ -21,15 +22,6 @@ export interface Testimonial extends Verifiable {
 
 export const testimonials: Testimonial[] = [
   {
-    quote:
-      "What stood out was how quickly they understood our business, not just our data. They asked the right questions early and kept the work tied to what our teams actually needed. They also helped us think ahead on how AI could fit into our operations, without the hype.",
-    name: "Sachin Vasanth Shenoy",
-    role: "Former Head of Product and Technology",
-    company: "listed engineering and mobility manufacturer",
-    placeholder: false,
-    verified: true, // approved for launch by Mohan, 2026-12-03
-  },
-  {
     // Added by the founder, 2026-12-23, word for word. No title, by her choice.
     // verified: false keeps it off production until the written OK is on file.
     quote:
@@ -38,5 +30,14 @@ export const testimonials: Testimonial[] = [
     company: "Greaves Retail",
     placeholder: false,
     verified: false,
+  },
+  {
+    quote:
+      "What stood out was how quickly they understood our business, not just our data. They asked the right questions early and kept the work tied to what our teams actually needed. They also helped us think ahead on how AI could fit into our operations, without the hype.",
+    name: "Sachin Vasanth Shenoy",
+    role: "Former Head of Product and Technology",
+    company: "listed engineering and mobility manufacturer",
+    placeholder: false,
+    verified: true, // approved for launch by Mohan, 2026-12-03
   },
 ];
